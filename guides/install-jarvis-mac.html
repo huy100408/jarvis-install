@@ -20,6 +20,7 @@
   "supply": [{"@type": "HowToSupply", "name": "Apple Silicon (M-series) Mac"}],
   "step": [
     {"@type": "HowToStep", "name": "Check your Mac", "text": "Run uname -m in Terminal. It must print arm64."},
+    {"@type": "HowToStep", "name": "Install Google Antigravity", "text": "Download Google Antigravity from antigravity.google/download, open it and sign in with your Google account."},
     {"@type": "HowToStep", "name": "Install", "text": "Open Jarvis.dmg and drag Jarvis to Applications, or run curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash in Terminal."},
     {"@type": "HowToStep", "name": "Grant permissions", "text": "Turn on Screen Recording and Accessibility for Jarvis in System Settings > Privacy & Security."},
     {"@type": "HowToStep", "name": "Sign in", "text": "Open Jarvis and sign in with Google."}
@@ -53,14 +54,22 @@
 <main>
   <p class="eyebrow">GUIDE · MAC</p>
   <h1>How to install JARVIS on a Mac</h1>
-  <p class="lead">JARVIS is an AI assistant that sees your screen, moves the cursor, runs tools and answers out loud. Installing it on a Mac takes about two minutes, and you don't need an API key.</p>
+  <p class="lead">JARVIS is an AI assistant that sees your screen, moves the cursor, runs tools and answers out loud. Installing it on a Mac takes about two minutes, and you don't need an API key. You do need Google Antigravity.</p>
 
   <h2>1. Check that your Mac is supported</h2>
   <p>JARVIS runs only on Macs with an <strong>Apple M-series chip</strong>. The installer stops if it detects an Intel Mac. Open Terminal and run:</p>
   <pre>uname -m</pre>
   <p>If it prints <code>arm64</code>, you're good.</p>
 
-  <h2>2. Install JARVIS</h2>
+  <h2>2. Install Google Antigravity and sign in</h2>
+  <p>JARVIS runs its AI through Google Antigravity, so it is required.</p>
+  <ol>
+    <li><a href="https://antigravity.google/download" target="_blank" rel="noopener">Download Google Antigravity</a> and move it to Applications.</li>
+    <li>Open it and sign in with your Google account.</li>
+  </ol>
+  <p>The JARVIS installer finds that sign-in and links it automatically. If you install Antigravity after JARVIS, run <code>jarvis link</code>.</p>
+
+  <h2>3. Install JARVIS</h2>
   <h3>Option A: the DMG installer (easiest)</h3>
   <ol>
     <li>Download <a href="../downloads/Jarvis.dmg" download>Jarvis.dmg</a>.</li>
@@ -72,7 +81,7 @@
   <pre>curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</pre>
   <p>If Python 3.12 or Node.js is missing, the installer adds them with Homebrew. If you don't have Homebrew, install it first from <a href="https://brew.sh" rel="noopener">brew.sh</a>. Every download is checked against its sha256 before it is installed.</p>
 
-  <h2>3. Grant Screen Recording and Accessibility</h2>
+  <h2>4. Grant Screen Recording and Accessibility</h2>
   <p>JARVIS needs to see the screen and control the mouse and keyboard. When macOS asks, open <strong>System Settings → Privacy &amp; Security</strong> and turn Jarvis on under both:</p>
   <ul>
     <li><strong>Screen Recording</strong></li>
@@ -82,7 +91,7 @@
   <pre>open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"
 open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"</pre>
 
-  <h2>4. Sign in and give it a task</h2>
+  <h2>5. Sign in and give it a task</h2>
   <ol>
     <li>Sign in with Google. The free plan includes 5 cloud messages a day, 30 a month.</li>
     <li>Type or push to talk, for example: “Open Safari and find the latest version of Expo.”</li>
