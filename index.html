@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="0eaT-yYGF56r9P5nDzxKtPU4tmOkKDHQwNYFPlMa94U" />
 <title>JARVIS — Autonomous AI Assistant for Mac & Windows</title>
 <meta name="description" content="JARVIS is an autonomous desktop AI assistant for Mac and Windows. It sees your screen, moves your cursor, executes terminal tools, answers out loud, and verifies sensitive actions via iPhone gatekeeper.">
@@ -115,6 +115,12 @@
 <link rel="icon" type="image/svg+xml" href="assets/jarvis-logo.svg">
 <link rel="icon" type="image/png" sizes="256x256" href="assets/jarvis-icon-256.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -237,6 +243,64 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
   html{scroll-behavior:auto}
   .js [data-reveal],.js [data-intro]{opacity:1;transform:none;filter:none;transition:none}
 }
+
+/* ---- phones & tablets: native feel ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+a,button,summary,label{touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+nav{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
+.hero{height:100svh}
+footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!important}
+.menu-btn{display:none;width:44px;height:44px;margin:-4px -4px -4px 0;border:0;border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s}
+.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu-sheet{position:absolute;top:calc(100% - 4px);left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));padding:8px;border-radius:24px;background:rgba(12,15,21,.92);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;transform-origin:top center;animation:sheetIn .22s cubic-bezier(.2,.7,.2,1)}
+.menu-sheet[hidden]{display:none}
+.menu-sheet a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:16px;color:#fff;font-size:17px;font-weight:500}
+.menu-sheet a+a{border-top:1px solid rgba(255,255,255,.05)}
+.menu-sheet a:active{background:rgba(255,255,255,.07)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:560px){
+  .menu-btn{display:flex}
+  .navbar{gap:10px;padding:6px 8px 6px 16px}
+  .btn-white{margin-left:auto;padding:10px 16px}
+  .hero{min-height:620px}
+  .hero-text{gap:22px;padding:0 20px}
+  .cta-row{flex-direction:column;align-items:stretch;width:100%;max-width:360px}
+  .cta-row a{justify-content:center;text-align:center}
+  .reveal{height:170vh}
+  .reveal-pin{padding:84px 16px 16px}
+  .features,.themes,.install{padding-left:16px;padding-right:16px}
+  #pricing,#faq{padding-left:16px!important;padding-right:16px!important}
+  .themes{padding-top:100px}
+  .install{padding-top:100px}
+  .terminal,.card{border-radius:14px}
+}
+/* touch screens: real tap targets, readable labels, press feedback instead of hover */
+@media (pointer:coarse){
+  .btn-copy-sm{min-height:40px;min-width:64px;padding:8px 14px;font-size:13px}
+  #reqDone,#reqNext,#copyInstall,#copyInstallWin{min-height:44px;min-width:64px}
+  .brand{min-height:44px}
+  #reqTag{font-size:12px!important}
+  .theme-btn{min-height:44px;padding:10px 18px 10px 14px}
+  .tab{min-height:44px}
+  .btn-white{min-height:40px;display:inline-flex;align-items:center}
+  .navlinks a{padding:10px 0}
+  footer a{display:inline-flex;align-items:center;min-height:40px}
+  details summary{min-height:44px}
+  .cmd-head span,.dl .mono,.scroll-hint,.pill{font-size:12px}
+  .btn-accent,.btn-ghost,.btn-white,.theme-btn,.tab,.dl,.btn-copy-sm,.menu-btn,details summary{transition:transform .12s,opacity .12s,background-color .2s}
+  .btn-accent:active,.btn-ghost:active,.btn-white:active,.theme-btn:active,.dl:active,.btn-copy-sm:active,.menu-btn:active,#reqDone:active,#reqNext:active,#copyInstall:active,#copyInstallWin:active{transform:scale(.97);opacity:.85}
+}
+@media (hover:none){
+  .navlinks a:hover{color:var(--muted)}
+  .btn-accent:hover{transform:none;color:var(--bg)}
+  .btn-ghost:hover{background:transparent;color:var(--fg)}
+  .btn-white:hover{opacity:1}
+  .dl:hover{border-color:var(--line);color:var(--fg)}
+  .btn-copy-sm:hover{color:var(--muted);border-color:rgba(255,255,255,.12)}
+}
 </style>
 </head>
 <body>
@@ -254,6 +318,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
       <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
     </div>
     <a href="#install" class="btn-white">Download</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuSheet"><span></span><span></span></button>
+  </div>
+  <div class="menu-sheet" id="menuSheet" hidden>
+    <a href="#features">Features</a>
+    <a href="#themes">Themes</a>
+    <a href="#install">Install</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
   </div>
 </nav>
 
@@ -533,7 +606,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
         <div style="font-size:20px;font-weight:600">Unlimited Requests</div>
         <div style="font-size:15px;line-height:1.55;color:var(--muted)">Invite up to 5 family members (3,000 tasks/mo pool). Pro owner gets unlimited tasks.</div>
         <a href="#install" style="margin-top:auto;padding:13px;border-radius:12px;background:#ff9f0a;text-align:center;color:#1a0f00;font-weight:600">Get Pro</a>
-        <div class="mono" style="font-size:11px;color:var(--dim);text-align:center">Install, sign in with Google, then upgrade in the app · MoMo · VietQR · Napas 247</div>
+        <div class="mono" style="font-size:12px;color:var(--dim);text-align:center">Install, sign in with Google, then upgrade in the app · MoMo · VietQR · Napas 247</div>
       </div>
     </div>
   </div>
@@ -884,6 +957,48 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+// Phone menu: opens a sheet under the nav bar; closes on link tap, outside tap, Esc or scroll.
+(function () {
+  var btn = document.getElementById('menuBtn'), sheet = document.getElementById('menuSheet');
+  if (!btn || !sheet) return;
+  function set(open) {
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { set(sheet.hidden); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!sheet.hidden && !e.target.closest('nav')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
+  var y0 = 0;
+  addEventListener('scroll', function () { if (!sheet.hidden && Math.abs(scrollY - y0) > 80) set(false); if (sheet.hidden) y0 = scrollY; }, { passive: true });
+  matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+
+  // In-page links: the install terminal grows while the page scrolls past it, so a plain
+  // anchor jump can land short. Scroll, then re-aim once the scroll settles.
+  var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    var target = a.getAttribute('href') === '#top' ? document.getElementById('top') : document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    var tries = 0;
+    (function go() {
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      var last = -1, still = 0, t = setInterval(function () {
+        still = Math.abs(scrollY - last) < 1 ? still + 1 : 0; last = scrollY;
+        if (still < 3) return;
+        clearInterval(t);
+        var off = target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+        if (Math.abs(off) > 4 && ++tries < 4) go();
+      }, 60);
+    })();
+  });
 })();
 </script>
 <script src="assets/terms-gate.js"></script>
