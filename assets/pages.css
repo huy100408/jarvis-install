@@ -72,3 +72,6 @@ details[open] summary::after{transform:rotate(45deg)}
   .btn-ghost:hover{background:transparent;color:var(--fg)}
   .navlinks a:hover{color:var(--muted)}
 }
+.dl-stat{margin:14px 0 0;font-family:var(--mono);font-size:13px;color:var(--dim)}
+.dl-stat b{font-weight:500;color:var(--fg)}
+.dl-stat[hidden]{display:none}

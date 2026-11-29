@@ -103,15 +103,7 @@
           "name": "Does JARVIS require an API key to get started?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No API key is needed, but you do need Google Antigravity installed and signed in on the same computer. Signing in to JARVIS with Google also gives you the free plan (5 messages per day, 30 per month), and you can add your own Anthropic Claude or OpenAI key in Settings at any time."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do I need Google Antigravity to use JARVIS?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. JARVIS runs its AI through Google Antigravity. Before installing JARVIS, download Antigravity from antigravity.google/download, open it and sign in with your Google account. The JARVIS installer links that sign-in automatically. If you install Antigravity later, run jarvis link."
+            "text": "No. JARVIS includes free built-in AI (DeepSeek V4.1 Flash), so there is nothing to install or link. Sign in with Google and start. The free plan includes 5 messages per day and 30 per month; Pro is unlimited. You can add your own provider key in Settings at any time."
           }
         }
       ]
@@ -269,12 +261,12 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
 .menu-sheet a+a{border-top:1px solid rgba(255,255,255,.05)}
 .menu-sheet a:active{background:rgba(255,255,255,.07)}
 @keyframes sheetIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
-.req-note{margin:0;display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-size:14px;color:var(--muted);text-align:left}
-.req-note a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(var(--accent-rgb),.6)}
-.req-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 10px #fbbf24}
+.dl-stat{margin:-8px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--dim)}
+.dl-stat b{font-weight:500;color:var(--fg)}
+.dl-count{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.dl-count[hidden],.dl-stat[hidden]{display:none}
 @media (max-width:560px){
-  .req-note{border-radius:16px;align-items:flex-start;padding:10px 14px}
-  .req-dot{margin-top:6px}
+  .scroll-hint{display:none}
   .menu-btn{display:flex}
   .navbar{gap:10px;padding:6px 8px 6px 16px}
   .btn-white{margin-left:auto;padding:10px 16px}
@@ -355,7 +347,7 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
       <a href="downloads/Jarvis-Setup.exe" download class="btn-ghost">Download for Windows (.exe) <span style="font-size:18px;line-height:1">↓</span></a>
       <a href="#features" class="btn-ghost">See how it works</a>
     </div>
-    <p class="req-note" data-intro="4"><span class="req-dot"></span><span>Requires <a href="https://antigravity.google/download" target="_blank" rel="noopener">Google Antigravity</a>. Install it and sign in first.</span></p>
+    <p class="dl-stat" data-dl-box data-intro="5" hidden><b data-dl-total>0</b> downloads and counting</p>
   </div>
   <div class="scroll-hint" id="scrollHint">SCROLL<span></span></div>
 </header>
@@ -495,7 +487,7 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
     <div data-reveal style="text-align:center;max-width:720px;margin:0 auto 48px;display:flex;flex-direction:column;gap:16px;align-items:center">
       <p class="eyebrow">INSTALL</p>
       <h2 class="h2" style="font-size:clamp(36px,5vw,68px);letter-spacing:-.04em;line-height:1">One command. About two minutes.</h2>
-      <p class="lead" style="max-width:540px">First <a href="https://antigravity.google/download" target="_blank" rel="noopener">install Google Antigravity</a> and sign in to it. Then paste this into Terminal on an Apple Silicon Mac. It installs everything, links Antigravity, starts the background services and opens Jarvis.app.</p>
+      <p class="lead" style="max-width:540px">Paste this into Terminal on an Apple Silicon Mac. It installs everything, starts the background services and opens Jarvis.app. AI is built in, so there is nothing else to set up.</p>
     </div>
 
     <div data-reveal class="card">
@@ -545,11 +537,13 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
         <b>Mac installer</b>
         <span class="sub">Jarvis.dmg · drag Jarvis to Applications</span>
         <span class="mono" id="dlDmgSha">sha256 checked on download</span>
+        <span class="dl-count" data-dl-count="mac" hidden></span>
       </a>
       <a data-reveal class="dl" id="dlIpa" href="downloads/Jarvis.ipa" download>
         <b>iPhone &amp; iPad app</b>
         <span class="sub">Jarvis.ipa · sideload with AltStore, SideStore or Sideloadly</span>
         <span class="mono">Connect on port 20129</span>
+        <span class="dl-count" data-dl-count="ios" hidden></span>
       </a>
     </div>
     <p class="mono" style="text-align:center;margin:22px 0 0;font-size:12px;color:var(--dim)">Already installed? Run <span style="color:var(--muted)">jarvis update</span></p>
@@ -557,7 +551,7 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
     <div id="windows" data-reveal style="scroll-margin-top:90px;text-align:center;max-width:720px;margin:96px auto 32px;display:flex;flex-direction:column;gap:14px;align-items:center">
       <p class="eyebrow">WINDOWS</p>
       <h2 class="h2" style="font-size:clamp(30px,4vw,52px)">Jarvis for Windows 10 and 11.</h2>
-      <p class="lead" style="max-width:580px">Download the installer and double-click it, or paste the command into PowerShell. It adds Python 3.12 if needed, installs Jarvis for your user account without administrator rights, and puts Jarvis in the Start Menu and on the desktop. You need <a href="https://antigravity.google/download" target="_blank" rel="noopener">Google Antigravity</a> installed and signed in first; Jarvis links it automatically.</p>
+      <p class="lead" style="max-width:580px">Download the installer and double-click it, or paste the command into PowerShell. It adds Python 3.12 if needed, installs Jarvis for your user account without administrator rights, and puts Jarvis in the Start Menu and on the desktop. AI is built in, so there is nothing else to install.</p>
     </div>
     <div data-reveal class="terminal">
       <div style="display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06)">
@@ -576,15 +570,17 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
         <b>Windows setup</b>
         <span class="sub">Jarvis-Setup.exe · guided installer</span>
         <span class="mono" id="dlExeSha">sha256 checked on download</span>
+        <span class="dl-count" data-dl-count="windows" hidden></span>
       </a>
       <a data-reveal class="dl" href="downloads/Install-Jarvis.cmd" download>
         <b>Windows installer</b>
         <span class="sub">Install-Jarvis.cmd · double-click to install</span>
         <span class="mono" id="dlWinSha">sha256 checked by the installer</span>
+        <span class="dl-count" data-dl-count="windows_cmd" hidden></span>
       </a>
       <div data-reveal class="dl">
         <b>Good to know</b>
-        <span class="sub">If Windows shows “Windows protected your PC”, choose More info, then Run anyway. Just sign in with Google and start chatting (Free: 5 messages a day, 30 a month. Pro: unlimited). You can also use your own AI provider key in Settings. Jarvis opens in its own window and asks before any sensitive action.</span>
+        <span class="sub">If Windows shows “Windows protected your PC”, choose More info, then Run anyway. <span data-plans-faq>Just sign in with Google and start chatting (Free: 5 messages a day, 30 a month. Pro: unlimited).</span> You can also use your own AI provider key in Settings. Jarvis opens in its own window and asks before any sensitive action.</span>
         <span class="mono">Update with: jarvis update</span>
       </div>
     </div>
@@ -606,9 +602,9 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
   <div class="wrap">
     <div data-reveal style="text-align:center;margin-bottom:44px">
       <p class="eyebrow" style="margin-bottom:12px">PLANS</p>
-      <h2 class="h2" style="font-size:clamp(32px,4.2vw,54px)">Start free. Upgrade when it's doing real work.</h2>
+      <h2 data-plans-head class="h2" style="font-size:clamp(32px,4.2vw,54px)">Start free. Upgrade when it's doing real work.</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;max-width:900px;margin:0 auto">
+    <div data-pricing-grid data-pricing-plan style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;max-width:900px;margin:0 auto">
       <div data-reveal class="plan">
         <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono" style="font-size:12px;letter-spacing:.14em;color:var(--muted)">FREE</span><span style="font-size:30px;font-weight:600;letter-spacing:-.02em">0đ</span></div>
         <div style="font-size:20px;font-weight:600">5 cloud messages / day · 30 / month</div>
@@ -647,11 +643,7 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
       </details>
       <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
         <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">Does JARVIS require an API key to get started?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">No API key is needed, but you do need Google Antigravity installed and signed in on the same computer (see the next question). Signing in to JARVIS with Google also gives you the free plan: 5 messages a day, 30 a month. You can add your own Anthropic Claude or OpenAI key in Settings at any time.</p>
-      </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">Do I need Google Antigravity to use JARVIS?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">Yes. JARVIS runs its AI through Google Antigravity. Before you install JARVIS, <a href="https://antigravity.google/download" target="_blank" rel="noopener">download Antigravity</a>, open it and sign in with your Google account. The JARVIS installer then links that sign-in automatically, without asking you to type or copy anything. If you install Antigravity after JARVIS, run <code>jarvis link</code>.</p>
+        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">No. JARVIS includes free built-in AI (DeepSeek V4.1 Flash), so there is nothing to install or link. Sign in with Google and start. <span data-plans-faq>The free plan is 5 messages a day and 30 a month; Pro is unlimited.</span> You can add your own provider key (Anthropic Claude, OpenAI) in Settings at any time.</p>
       </details>
       <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
         <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">Can I control my desktop from my iPhone?<span style="color:var(--accent);font-size:20px">+</span></summary>
@@ -698,9 +690,6 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
     { name: 'Mac', title: 'Apple Silicon Mac', tag: 'REQUIRED',
       body: 'JARVIS runs only on Macs with an M-series chip. The installer stops if it detects an Intel Mac. If the check below prints arm64, you are good.',
       cmds: [['CHECK', 'uname -m']] },
-    { name: 'Antigravity', title: 'Google Antigravity', tag: 'REQUIRED',
-      body: 'JARVIS runs its AI through Google Antigravity. Install it, open it and sign in with your Google account before installing JARVIS. The installer links that sign-in automatically. If you install Antigravity later, run jarvis link.',
-      cmds: [['CHECK', 'ls -d /Applications/Antigravity.app'], ['DOWNLOAD', 'open https://antigravity.google/download'], ['LINK LATER', 'jarvis link']] },
     { name: 'Homebrew', title: 'Homebrew', tag: 'REQUIRED IF PYTHON OR NODE IS MISSING',
       body: 'The installer uses Homebrew to fetch Python 3.12 and Node.js when they are not already on your Mac. If you already have both, you can skip this.',
       cmds: [['CHECK', 'brew --version'], ['INSTALL', '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"']] },
@@ -1023,5 +1012,7 @@ footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!importa
 })();
 </script>
 <script src="assets/terms-gate.js"></script>
+<script src="assets/downloads.js"></script>
+<script src="assets/config.js"></script>
 </body>
 </html>

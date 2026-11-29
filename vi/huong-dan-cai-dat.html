@@ -20,7 +20,6 @@
   "inLanguage": "vi",
   "totalTime": "PT2M",
   "step": [
-    {"@type": "HowToStep", "name": "Cài Google Antigravity", "text": "Tải Google Antigravity tại antigravity.google/download, mở và đăng nhập bằng tài khoản Google."},
     {"@type": "HowToStep", "name": "Tải bộ cài", "text": "Tải Jarvis.dmg cho Mac hoặc Jarvis-Setup.exe cho Windows từ trang JARVIS."},
     {"@type": "HowToStep", "name": "Chạy bộ cài", "text": "Mở bộ cài và làm theo hướng dẫn. Hoặc dùng lệnh cài đặt trong Terminal (Mac) hay PowerShell (Windows)."},
     {"@type": "HowToStep", "name": "Cấp quyền", "text": "Trên Mac, bật Ghi màn hình và Trợ năng cho Jarvis trong Cài đặt hệ thống > Quyền riêng tư & Bảo mật."},
@@ -56,13 +55,12 @@
 <main>
   <p class="eyebrow">HƯỚNG DẪN</p>
   <h1>Hướng dẫn cài đặt JARVIS trên Mac và Windows</h1>
-  <p class="lead">Cài trợ lý AI JARVIS mất khoảng hai phút. Bạn không cần API key, nhưng cần cài Google Antigravity và đăng nhập trước. Sau đó đăng nhập JARVIS bằng Google để dùng gói miễn phí 5 tin nhắn mỗi ngày.</p>
+  <p class="lead">Cài trợ lý AI JARVIS mất khoảng hai phút. Bạn không cần API key và không cần cài thêm gì: JARVIS có sẵn AI miễn phí (DeepSeek V4.1 Flash). Chỉ cần đăng nhập bằng Google (miễn phí 5 tin nhắn mỗi ngày).</p>
 
   <h2 id="mac">Cài JARVIS trên Mac</h2>
   <h3>Yêu cầu</h3>
   <ul>
     <li><strong>Mac dùng chip Apple M-series.</strong> JARVIS không chạy trên Mac Intel. Để kiểm tra, mở Terminal và gõ <code>uname -m</code>. Nếu kết quả là <code>arm64</code> thì máy bạn dùng được.</li>
-    <li><strong>Google Antigravity, đã đăng nhập.</strong> JARVIS chạy AI thông qua Antigravity. <a href="https://antigravity.google/download" target="_blank" rel="noopener">Tải Antigravity</a>, mở và đăng nhập bằng tài khoản Google trước khi cài JARVIS. Nếu cài Antigravity sau, hãy chạy <code>jarvis link</code>.</li>
     <li>Kết nối Internet trong lúc cài.</li>
   </ul>
   <h3>Cách 1: dùng bộ cài .dmg (dễ nhất)</h3>
@@ -83,7 +81,6 @@
   </ul>
 
   <h2 id="windows">Cài JARVIS trên Windows 10 và 11</h2>
-  <div class="note"><p><strong>Trước tiên:</strong> <a href="https://antigravity.google/download" target="_blank" rel="noopener">tải Google Antigravity</a>, mở và đăng nhập bằng tài khoản Google. Jarvis sẽ tự liên kết khi khởi động. Nếu cài Antigravity sau, hãy chạy <code>jarvis link</code> hoặc bấm <strong>Link Antigravity</strong> trong Jarvis.</p></div>
   <h3>Cách 1: dùng bộ cài .exe</h3>
   <ol>
     <li>Tải <a href="../downloads/Jarvis-Setup.exe" download>Jarvis-Setup.exe</a> và nhấp đúp để chạy.</li>
@@ -128,5 +125,6 @@
   </div>
 </footer>
 <script src="../assets/terms-gate.js"></script>
+<script src="../assets/downloads.js"></script>
 </body>
 </html>
