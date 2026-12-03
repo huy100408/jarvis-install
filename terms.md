@@ -1,4 +1,4 @@
-Version: 2026-11-13
+Version: 2026-12-03
 # JARVIS Terms of Service and Privacy Policy
 
 These terms apply to every version of JARVIS: the Mac app, the Windows app, the iPhone and iPad app, the command-line tools, the cloud service behind them and the download website. Please read them before you install or use JARVIS. By choosing **I Agree**, or by downloading, installing or using JARVIS, you accept these terms. If you do not agree, do not download or use JARVIS.
@@ -62,7 +62,7 @@ JARVIS works with services run by other companies, including Google (sign-in), S
 ## 9. Software, updates and integrity checks
 
 - We give you a personal, non-exclusive, non-transferable right to install and use JARVIS on devices you own or control. We keep all other rights to JARVIS, its name, logo and design.
-- The Mac app checks for updates at most once a day and installs them automatically. You can also run **jarvis update** yourself.
+- The Mac app checks for updates when it starts and tells you when a newer version is published. It never installs an update without your action; you download it from the official site and open it yourself. You can also run **jarvis update** yourself.
 - JARVIS checks that its own files have not been changed. If they have, it may send us an integrity report (see Part 2).
 - Some downloads are not signed by Apple or Microsoft, so your system may warn you before opening them. Only download JARVIS from the official site: https://huy100408.github.io/jarvis-install/
 
@@ -94,14 +94,15 @@ Questions, payment problems, account deletion or privacy requests: open an issue
 
 ## 16. The short version
 
-- Most of JARVIS runs on your own computer. Your chat history, settings and keys stay there.
-- Our cloud stores only what is needed to run your account: your Google email and name, your plan, usage counts, family membership, payment records and integrity reports.
+- Most of JARVIS runs on your own computer. When cloud synchronization is enabled for your signed-in account, the cloud also stores the synchronized text history described below.
+- Our cloud stores what is needed to run your account: your Google email and name, your plan, usage counts, family membership, payment records, integrity reports and, when sync is enabled, your account-linked chat history.
+- Chat synchronization includes your messages and JARVIS's final text replies. It does not include passwords, credentials, tokens, approval secrets, raw screen data, tool output or attachments by default.
 - When you use AI features, your message, and sometimes a screenshot, is sent to an AI provider to get an answer.
 - We do not sell your data and we do not show ads.
 
 ## 17. What stays on your device
 
-- Chat history, settings, your chosen name and theme.
+- Your local chat cache, settings, your chosen name and theme. If you sign in and enable synchronization, the approved chat text is also copied to your account cloud so your other signed-in devices can read it.
 - AI provider keys you add yourself. On Mac they are kept in the macOS Keychain.
 - Screen recordings and the live screen stream. The stream goes from your computer to your own iPhone or iPad, over your local network or Tailscale, not through our servers.
 - Passwords and other secrets you type in the **Secure Input** box. They go straight to the field that needs them and are never sent to the AI model or written to logs.
@@ -116,7 +117,9 @@ When you sign in, our account service (hosted on Supabase) stores:
 - payment records: amount, bank transfer reference, status and the date it was checked. We do not receive your bank login or card details;
 - integrity reports: your app version and the names of any JARVIS files that were changed.
 
-Our cloud chat service keeps short technical logs (for example, your account ID and whether a request succeeded or was refused). It does not save the content of your messages.
+- chat synchronization data: the text of user messages and final JARVIS assistant replies, together with thread titles and sync metadata, when synchronization is enabled. We exclude credentials, approval secrets, tokens, raw screen data, tool output and attachments from this sync projection by default. Deleting a synced chat sends a cloud tombstone so an offline device does not restore it; the tombstone is retained with the account's sync data. Use the account's cloud-history deletion control, or contact us under section 15, to request deletion of cloud chat history.
+
+Our cloud chat service keeps short technical logs (for example, your account ID and whether a request succeeded or was refused). It does not save the content of your messages except for the account-linked synchronized chat history described above.
 
 ## 19. What is sent to other services when you use JARVIS
 
@@ -143,7 +146,7 @@ We use your data only to run JARVIS: to sign you in, apply your plan and limits,
 
 ## 22. How long we keep it
 
-We keep account data while your account exists. Payment records may be kept longer where the law requires it. Data on your device stays until you delete it or uninstall JARVIS. **jarvis uninstall** removes the app, logs, settings, sign-in and saved keys from that computer.
+We keep account data while your account exists. Synced cloud chat is retained with that account unless you delete it or request deletion. Deleting a synced thread propagates a tombstone so stale offline copies do not come back. Payment records may be kept longer where the law requires it. Data on your device stays until you delete it or uninstall JARVIS. **jarvis uninstall** removes the app, logs, settings, sign-in and saved keys from that computer; it does not by itself delete cloud account data.
 
 ## 23. Your rights
 
