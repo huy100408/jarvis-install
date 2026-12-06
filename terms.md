@@ -1,4 +1,4 @@
-Version: 2026-12-03
+Version: 2026-12-03.2
 # JARVIS Terms of Service and Privacy Policy
 
 These terms apply to every version of JARVIS: the Mac app, the Windows app, the iPhone and iPad app, the command-line tools, the cloud service behind them and the download website. Please read them before you install or use JARVIS. By choosing **I Agree**, or by downloading, installing or using JARVIS, you accept these terms. If you do not agree, do not download or use JARVIS.
@@ -103,7 +103,7 @@ Questions, payment problems, account deletion or privacy requests: open an issue
 ## 17. What stays on your device
 
 - Your local chat cache, settings, your chosen name and theme. If you sign in and enable synchronization, the approved chat text is also copied to your account cloud so your other signed-in devices can read it.
-- AI provider keys you add yourself. On Mac they are kept in the macOS Keychain.
+- AI provider keys you add yourself. On Mac they are kept in the macOS Keychain, and on iPhone in the iPhone Keychain. The Fish Audio key is the one exception: when you are signed in, it is also stored in your account (see section 18).
 - Screen recordings and the live screen stream. The stream goes from your computer to your own iPhone or iPad, over your local network or Tailscale, not through our servers.
 - Passwords and other secrets you type in the **Secure Input** box. They go straight to the field that needs them and are never sent to the AI model or written to logs.
 
@@ -116,6 +116,7 @@ When you sign in, our account service (hosted on Supabase) stores:
 - your family group, invite codes and members, if you use Family;
 - payment records: amount, bank transfer reference, status and the date it was checked. We do not receive your bank login or card details;
 - integrity reports: your app version and the names of any JARVIS files that were changed.
+- your Fish Audio API key, if you save one while signed in, so your other signed-in devices can use it. It is encrypted at rest with a key we hold. Other users cannot read it, and only your signed-in account can retrieve it through the app. Removing the key in Settings deletes it from your account. Other provider keys are not stored in our cloud.
 
 - chat synchronization data: the text of user messages and final JARVIS assistant replies, together with thread titles and sync metadata, when synchronization is enabled. We exclude credentials, approval secrets, tokens, raw screen data, tool output and attachments from this sync projection by default. Deleting a synced chat sends a cloud tombstone so an offline device does not restore it; the tombstone is retained with the account's sync data. Use the account's cloud-history deletion control, or contact us under section 15, to request deletion of cloud chat history.
 
