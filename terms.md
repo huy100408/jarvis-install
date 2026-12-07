@@ -1,4 +1,4 @@
-Version: 2026-12-03.2
+Version: 2026-12-07.1
 # JARVIS Terms of Service and Privacy Policy
 
 These terms apply to every version of JARVIS: the Mac app, the Windows app, the iPhone and iPad app, the command-line tools, the cloud service behind them and the download website. Please read them before you install or use JARVIS. By choosing **I Agree**, or by downloading, installing or using JARVIS, you accept these terms. If you do not agree, do not download or use JARVIS.
@@ -29,7 +29,8 @@ You must be at least 16 years old, or have permission from a parent or guardian 
 
 ## 4. Accounts
 
-- You sign in with your Google account, or continue as a guest where the app allows it.
+- You sign in with your Apple or Google account, or continue as a guest where the app allows it.
+- You can delete your account at any time in the iPhone app: Account, then Delete Account. This permanently deletes your account and everything stored with it in our cloud (profile, plan and usage, family membership, synchronized chats, saved keys and payment records). Contact us (see section 15) if you cannot use the app.
 - Keep your account and devices secure. You are responsible for activity on your account.
 - One account is for one person. Do not share, sell or transfer it, except through the Family feature described below.
 
@@ -110,7 +111,7 @@ Questions, payment problems, account deletion or privacy requests: open an issue
 ## 18. What we store in our cloud
 
 When you sign in, our account service (hosted on Supabase) stores:
-- your Google account email and name;
+- the email and name from the Apple or Google account you sign in with (with Sign in with Apple you can hide your email; we then only see an Apple relay address);
 - your plan, Pro expiry date, and whether your account is banned and why;
 - usage counts, such as cloud messages used today and this month, and family task counts;
 - your family group, invite codes and members, if you use Family;
@@ -127,7 +128,8 @@ Our cloud chat service keeps short technical logs (for example, your account ID 
 - **AI providers.** Your messages, the conversation so far, and, when JARVIS needs to look at the screen, screenshots and on-screen text are sent to an AI model to produce an answer. With the free cloud chat, this goes through our cloud service to our AI gateway. With your own key, it goes straight to the provider you chose.
 - **Voice.** On Mac, speech recognition uses Apple's speech services. If you use a cloud voice service for spoken replies, the text of the reply is sent to it.
 - **Web, weather, maps and location.** Web searches, weather lookups, maps and approximate location from your IP address are sent to the services that answer them.
-- **Sign-in.** Google handles sign-in and shares your email and name with us.
+- **Sign-in.** Apple or Google handles sign-in and shares your email (or an Apple relay address) and name with us.
+- **Vietnamese voice.** When replies are spoken in Vietnamese on iPhone without your computer, the text of the reply is sent, with your sign-in token, to the JARVIS voice server we run to read it aloud. It is not stored after the audio is made.
 - **Downloads and updates** come from GitHub, which can see your IP address.
 
 Each of these services handles your data under its own privacy policy.
@@ -151,7 +153,7 @@ We keep account data while your account exists. Synced cloud chat is retained wi
 
 ## 23. Your rights
 
-You can ask us to show, correct or delete your personal data, to withdraw your consent, or to stop using your data, including your rights under Vietnam's Decree 13/2023/ND-CP on personal data protection. Withdrawing consent or deleting your account means you can no longer use the cloud features. To make a request, contact us (see section 15).
+You can ask us to show, correct or delete your personal data, to withdraw your consent, or to stop using your data, including your rights under Vietnam's Decree 13/2023/ND-CP on personal data protection. Withdrawing consent or deleting your account means you can no longer use the cloud features. You can delete your account yourself in the iPhone app (Account, then Delete Account). For any other request, contact us (see section 15).
 
 ## 24. Security
 
