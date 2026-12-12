@@ -1,32 +1,31 @@
-/* BroBuddy site. One stylesheet for every page. Palette comes from the mascot art:
-   cream, beige, warm white, navy, plus one accent (a deepened version of the cheek blush). */
+/* BroBuddy documentation pages (guides, terms). The home page is the WebGL showcase and has its own
+   stylesheet (src/style.css); this one shares its palette and typefaces. */
+@import url("fonts/fonts.css");
 :root{
   color-scheme:light dark;
-  --bg:#F2EAD7; --surface:#FBF7EE; --beige:#E6D5B7; --line:#D3C09C;
-  --ink:#1F2A44; --muted:#4C566D; --accent:#9A3824;
-  --btn-bg:#1F2A44; --btn-fg:#FBF7EE;
-  --band-bg:#1F2A44; --band-fg:#F2EAD7; --band-muted:#C6CBD8; --band-line:#3B4766;
-  --screen:#18213A; --win:#27324F; --win-2:#33405F; --win-fg:#F2EAD7; --win-muted:#BAC1D1;
-  --sky:#8FD0FF; --on:#8FD0FF; --focus:#1F2A44;
-  --head:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --bg:#F4F9FF; --surface:#FFFFFF; --beige:#E6D5B7; --line:#D3E2F7;
+  --ink:#0B1221; --muted:#3A4A6B; --accent:#0B5BD8;
+  --btn-bg:#0B5BD8; --btn-fg:#FFFFFF;
+  --band-bg:#0B1221; --band-fg:#F4F9FF; --band-muted:#B7C6E6; --band-line:#26345C;
+  --screen:#18213A; --win:#27324F; --win-2:#33405F; --win-fg:#F4F9FF; --win-muted:#BAC1D1;
+  --sky:#8FC0FF; --on:#8FC0FF; --focus:#1F85FF;
+  --head:"Bricolage Grotesque",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --wrap:1120px; --pad:clamp(20px,5vw,40px); --r:18px;
-  /* a cream sticker edge, so the navy headphones read on navy surfaces */
-  --sticker:drop-shadow(1.5px 0 0 #F2EAD7) drop-shadow(-1.5px 0 0 #F2EAD7) drop-shadow(0 1.5px 0 #F2EAD7) drop-shadow(0 -1.5px 0 #F2EAD7);
+  --sticker:drop-shadow(1.5px 0 0 #F4F9FF) drop-shadow(-1.5px 0 0 #F4F9FF) drop-shadow(0 1.5px 0 #F4F9FF) drop-shadow(0 -1.5px 0 #F4F9FF);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#141A2B; --surface:#1C2540; --beige:#28324F; --line:#3B4766;
-    --ink:#F2EAD7; --muted:#BAC1D1; --accent:#F3B9B2;
-    --btn-bg:#F2EAD7; --btn-fg:#1F2A44;
-    --band-bg:#1C2540; --screen:#0E1322; --focus:#F2EAD7;
+    --bg:#0B1221; --surface:#131D3A; --beige:#1B274A; --line:#26345C;
+    --ink:#F4F9FF; --muted:#B7C6E6; --accent:#8FC0FF;
+    --btn-bg:#F4F9FF; --btn-fg:#0B1221;
+    --band-bg:#131D3A; --screen:#0E1322; --focus:#8FC0FF;
   }
-  .mascot svg{filter:var(--sticker)}
-  .bb-shadow{display:none}   /* the sticker filter would outline it as a pale blob */
   /* the pose art has a cream floor baked in; fade it out instead of showing a pale patch on navy */
   .art{-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%)}
 }
+h1,h2,h3,.brand{font-weight:800;letter-spacing:-.03em}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}

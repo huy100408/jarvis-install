@@ -1,4 +1,4 @@
-Version: 2026-12-12.1
+Version: 2026-12-12.2
 # BroBuddy Terms of Service and Privacy Policy
 
 These terms apply to every version of BroBuddy: the Mac app, the Windows app, the iPhone and iPad app, the command-line tools, the cloud service behind them and the download website. Please read them before you install or use BroBuddy. By choosing **I Agree**, or by downloading, installing or using BroBuddy, you accept these terms. If you do not agree, do not download or use BroBuddy.
@@ -38,7 +38,7 @@ You must be at least 16 years old, or have permission from a parent or guardian 
 
 - **Free:** 5 cloud messages per day and 30 per month. Limits may change; the app always shows your current limit.
 - **Pro & Family:** 300.000đ. Pro gives the owner unlimited requests for the period shown in the app when you pay. The owner can invite up to 5 family members, who share a pool of 3,000 tasks per month. The owner is responsible for the members they invite.
-- You pay by bank transfer through MoMo, VietQR or Napas 247, using the transfer reference shown in the app. We check each payment and turn on Pro after it is confirmed. A payment with a wrong amount or reference may take longer to confirm or may be rejected.
+- You pay by bank transfer, using the payment details and transfer reference shown in the desktop app. The iPhone app does not sell plans or take payments. We check each payment and turn on Pro after it is confirmed. A payment with a wrong amount or reference may take longer to confirm or may be rejected.
 - Payments are not refundable, except when we could not turn on Pro for a confirmed payment, or where the law requires a refund. If something went wrong with a payment, contact us (see section 15).
 - If you use your own AI provider key, that provider bills you directly under its own terms. We do not see or control those charges.
 
