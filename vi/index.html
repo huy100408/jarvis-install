@@ -1,134 +1,573 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bilingual data-lang-default="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>JARVIS — Trợ lý AI điều khiển máy tính cho Mac và Windows</title>
-<meta name="description" content="JARVIS là trợ lý AI cho máy tính Mac và Windows: nhìn màn hình, điều khiển chuột và bàn phím, chạy lệnh và trả lời bằng giọng nói. Miễn phí 5 tin nhắn mỗi ngày, đăng nhập bằng Google.">
+<meta name="google-site-verification" content="0eaT-yYGF56r9P5nDzxKtPU4tmOkKDHQwNYFPlMa94U">
+<title data-en="BroBuddy: the AI desktop companion that asks before it acts" data-vi="BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm">BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm</title>
+<meta name="description" data-attr="content" data-en="BroBuddy is a local-first AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, and anything risky waits for your approval, on the desktop or from your iPhone." data-vi="BroBuddy là trợ lý AI chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình, thao tác bằng chuột, bàn phím và dòng lệnh, và mọi việc rủi ro đều chờ bạn duyệt trên máy tính hoặc từ iPhone." content="BroBuddy là trợ lý AI chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình, thao tác bằng chuột, bàn phím và dòng lệnh, và mọi việc rủi ro đều chờ bạn duyệt trên máy tính hoặc từ iPhone.">
+<meta name="author" content="Brian Nguyen">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://huy100408.github.io/jarvis-install/vi/">
 <link rel="alternate" hreflang="en" href="https://huy100408.github.io/jarvis-install/">
 <link rel="alternate" hreflang="vi" href="https://huy100408.github.io/jarvis-install/vi/">
 <link rel="alternate" hreflang="x-default" href="https://huy100408.github.io/jarvis-install/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="BroBuddy">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://huy100408.github.io/jarvis-install/vi/">
-<meta property="og:title" content="JARVIS — Trợ lý AI điều khiển máy tính cho Mac và Windows">
-<meta property="og:description" content="Ra lệnh một lần, JARVIS tự nhìn màn hình, bấm chuột, gõ phím và kiểm tra kết quả. Mọi thao tác nhạy cảm đều chờ bạn duyệt.">
-<meta property="og:image" content="https://huy100408.github.io/jarvis-install/assets/jarvis_hud.png">
+<meta property="og:title" data-attr="content" data-en="BroBuddy: the AI desktop companion that asks before it acts" data-vi="BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm" content="BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm">
+<meta property="og:description" data-attr="content" data-en="It sees your screen and works your Mac or PC. Anything risky waits for your yes, on the desktop or from your iPhone." data-vi="Nhìn màn hình và thao tác trên máy Mac hoặc PC của bạn. Việc gì rủi ro cũng chờ bạn đồng ý, trên máy tính hoặc từ iPhone." content="Nhìn màn hình và thao tác trên máy Mac hoặc PC của bạn. Việc gì rủi ro cũng chờ bạn đồng ý, trên máy tính hoặc từ iPhone.">
+<meta property="og:image" content="https://huy100408.github.io/jarvis-install/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BroBuddy mascot: a small character, half beige and half white, wearing navy headphones.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2EAD7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A2B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BroBuddy">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/boot.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "JARVIS",
-      "inLanguage": "vi",
-      "operatingSystem": "macOS 14+, Windows 10, Windows 11",
-      "applicationCategory": "UtilitiesApplication",
-      "description": "Trợ lý AI cho máy tính: nhìn màn hình, điều khiển chuột và bàn phím, chạy lệnh và trả lời bằng giọng nói.",
-      "offers": [
-        {"@type": "Offer", "name": "Miễn phí", "price": "0", "priceCurrency": "VND"},
-        {"@type": "Offer", "name": "Pro & Gia đình", "price": "300000", "priceCurrency": "VND"}
-      ],
-      "image": "https://huy100408.github.io/jarvis-install/assets/jarvis_hud.png",
-      "downloadUrl": "https://huy100408.github.io/jarvis-install/downloads/Jarvis.dmg"
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "JARVIS là gì?", "acceptedAnswer": {"@type": "Answer", "text": "JARVIS là trợ lý AI chạy trên máy Mac và Windows. Nó nhìn màn hình, điều khiển chuột và bàn phím, chạy công cụ hệ thống và trả lời bằng giọng nói tự nhiên."}},
-        {"@type": "Question", "name": "JARVIS có miễn phí không?", "acceptedAnswer": {"@type": "Answer", "text": "Có. Gói miễn phí cho 5 tin nhắn mỗi ngày, 30 tin nhắn mỗi tháng sau khi đăng nhập bằng Google. Gói Pro & Gia đình giá 300.000đ, không giới hạn yêu cầu, thanh toán qua MoMo, VietQR hoặc Napas 247."}},
-        {"@type": "Question", "name": "Có cần API key không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. JARVIS có sẵn AI miễn phí (DeepSeek V4.1 Flash), không cần cài hay liên kết gì thêm. Chỉ cần đăng nhập bằng Google. Bạn vẫn có thể nhập API key riêng trong phần Cài đặt."}},
-        {"@type": "Question", "name": "JARVIS có an toàn không?", "acceptedAnswer": {"@type": "Answer", "text": "Mật khẩu, thanh toán, truy cập Keychain và lệnh xóa dữ liệu đều khiến JARVIS dừng lại và hỏi bạn trước khi làm tiếp."}}
-      ]
-    }
-  ]
+  "@type": "SoftwareApplication",
+  "name": "BroBuddy",
+  "url": "https://huy100408.github.io/jarvis-install/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13.3 or later (Apple silicon), Windows 10 (64-bit), Windows 11",
+  "inLanguage": ["en", "vi"],
+  "description": "A local-first AI desktop companion that sees the screen and acts with mouse, keyboard and shell behind a human approval gate, with an iPhone companion app.",
+  "author": {"@type": "Person", "name": "Brian Nguyen"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"},
+  "image": "https://huy100408.github.io/jarvis-install/assets/og.png",
+  "downloadUrl": "https://huy100408.github.io/jarvis-install/downloads/BroBuddy.dmg"
 }
 </script>
-<meta name="theme-color" content="#05070b">
-<link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JARVIS">
-<link rel="icon" type="image/svg+xml" href="../assets/jarvis-logo.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap&subset=vietnamese" rel="stylesheet">
-<link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
-<nav>
-  <div class="navbar">
-    <a href="./" class="brand"><img src="../assets/jarvis-logo.svg" alt="Logo JARVIS">JARVIS</a>
-    <div class="navlinks">
-      <a href="#tinh-nang">Tính năng</a>
-      <a href="#bang-gia">Bảng giá</a>
-      <a href="huong-dan-cai-dat.html">Cài đặt</a>
-      <a href="../" class="lang" hreflang="en" lang="en">English</a>
+<body id="top">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="vi">Chuyển tới nội dung</span></a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../assets/brand/icon-96.png" width="34" height="34" alt="">BroBuddy</a>
+    <nav class="nav-links" data-attr="aria-label" data-en="Sections" data-vi="Các mục" aria-label="Sections">
+      <a href="#demo"><span lang="en">How it guides</span><span lang="vi">Cách chỉ dẫn</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="vi">Tính năng</span></a>
+      <a href="#security"><span lang="en">Security</span><span lang="vi">Bảo mật</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="vi">Hỏi đáp</span></a>
+    </nav>
+    <div class="lang" role="group" data-attr="aria-label" data-en="Language" data-vi="Ngôn ngữ" aria-label="Language">
+      <a href="../" data-set-lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="./" data-set-lang="vi" hreflang="vi" aria-label="Tiếng Việt">VI</a>
+    </div>
+    <a class="btn sm" href="#download"><span lang="en">Download</span><span lang="vi">Tải về</span></a>
+  </div>
+</header>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow"><span lang="en">Local-first AI companion for macOS and Windows</span><span lang="vi">Trợ lý AI chạy ngay trên máy, cho macOS và Windows</span></p>
+      <h1 id="heroTitle"><span lang="en">It sees your screen. It asks before it acts.</span><span lang="vi">Nhìn được màn&nbsp;hình. Luôn hỏi trước khi&nbsp;làm.</span></h1>
+      <p class="lead" lang="en">BroBuddy looks at your screen and works your Mac or PC with the mouse, keyboard, shell and apps. Anything risky stops and waits for your yes, on the desktop or from your iPhone.</p>
+      <p class="lead" lang="vi">BroBuddy nhìn màn hình rồi thao tác trên máy Mac hoặc PC của bạn bằng chuột, bàn phím, dòng lệnh và ứng dụng. Việc nào có rủi ro đều dừng lại chờ bạn đồng ý, ngay trên máy tính hoặc từ iPhone.</p>
+      <div class="cta">
+        <a class="btn" data-os="mac" href="../downloads/BroBuddy.dmg" download><span lang="en">Download for Mac</span><span lang="vi">Tải cho Mac</span></a>
+        <a class="btn" data-os="win" href="../downloads/BroBuddy-Setup.exe" download><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span></a>
+        <a class="btn" data-os="ios other js" href="#download"><span lang="en">See download options</span><span lang="vi">Xem các lựa chọn tải xuống</span></a>
+        <a class="btn ghost" href="#demo"><span lang="en">Watch it draw</span><span lang="vi">Xem BroBuddy vẽ chỉ dẫn</span></a>
+      </div>
+      <p class="small" lang="en">Free to download. macOS 13.3 or later on Apple silicon, or Windows 10/11 (64&#8209;bit). <a href="#download">All downloads</a></p>
+      <p class="small" lang="vi">Tải miễn phí. macOS 13.3 trở lên với chip Apple silicon, hoặc Windows 10/11 (64&#8209;bit). <a href="#download">Tất cả bản tải xuống</a></p>
+    </div>
+
+    <div class="stage" data-stage data-pose="normal">
+      <p class="stage-hint">
+        <span class="hint-move"><span lang="en">Move the pointer and BroBuddy follows. Click to say hi.</span><span lang="vi">Di chuột, BroBuddy sẽ đi theo. Bấm để chào.</span></span>
+        <span class="hint-tap"><span lang="en">Tap BroBuddy to say hi.</span><span lang="vi">Chạm vào BroBuddy để chào.</span></span>
+      </p>
+      <div class="mascot-home">
+        <button type="button" class="mascot" data-attr="aria-label" data-en="BroBuddy mascot. Press to make it wave." data-vi="Linh vật BroBuddy. Nhấn để BroBuddy vẫy tay." aria-label="BroBuddy mascot. Press to make it wave.">
+          <svg class="bb" data-pose="normal" viewBox="-10 0 220 230" width="220" height="230" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="bbHeadClip"><ellipse cx="100" cy="84" rx="62" ry="55"/></clipPath>
+              <clipPath id="bbBodyClip"><path d="M100 130c24 0 36 20 34 46-2 20-14 30-34 30s-32-10-34-30c-2-26 10-46 34-46z"/></clipPath>
+              <radialGradient id="bbShade" cx=".42" cy=".36" r=".72"><stop offset=".62" stop-color="#7A5A32" stop-opacity="0"/><stop offset="1" stop-color="#7A5A32" stop-opacity=".13"/></radialGradient>
+            </defs>
+            <ellipse class="bb-shadow" cx="100" cy="224" rx="40" ry="5"/>
+            <g class="bb-bob">
+              <rect class="bb-w" x="76" y="190" width="20" height="34" rx="10"/>
+              <rect class="bb-b" x="104" y="190" width="20" height="34" rx="10"/>
+              <rect class="bb-w" x="-8" y="0" width="16" height="40" rx="8" transform="translate(78 150) rotate(22)"/>
+              <g class="bb-arm-down"><rect class="bb-b" x="-8" y="0" width="16" height="40" rx="8" transform="translate(122 150) rotate(-22)"/></g>
+              <g clip-path="url(#bbBodyClip)">
+                <rect class="bb-b bb-flat" x="60" y="126" width="80" height="84"/>
+                <rect class="bb-w bb-flat" x="60" y="126" width="40" height="84"/>
+                <rect x="60" y="126" width="80" height="84" fill="url(#bbShade)"/>
+              </g>
+              <path class="bb-edge" d="M100 130c24 0 36 20 34 46-2 20-14 30-34 30s-32-10-34-30c-2-26 10-46 34-46z"/>
+              <g data-for="reading">
+                <path d="M77 161l23 6 23-6v27l-23 6-23-6z" fill="#2C3654"/>
+                <path d="M80 164l18 5v21l-18-5zM120 164l-18 5v21l18-5z" fill="#FBF8F1"/>
+                <path d="M84 172l10 2.7M84 178l10 2.7M106 174.7l10-2.7M106 180.7l10-2.7" fill="none" stroke="#8D97B3" stroke-width="1.6" stroke-linecap="round"/>
+                <circle class="bb-w" cx="77" cy="178" r="7.5"/><circle class="bb-b" cx="123" cy="178" r="7.5"/>
+              </g>
+              <g data-for="shield">
+                <path d="M100 137l29 9v23c0 19-13 30-29 37-16-7-29-18-29-37v-23z" fill="#2C3654" stroke="#FBF8F1" stroke-width="3" stroke-linejoin="round"/>
+                <path class="bb-sky" d="M87 171l9 9 18-20" stroke-width="5.5"/>
+                <circle class="bb-w" cx="71" cy="166" r="7.5"/><circle class="bb-b" cx="129" cy="166" r="7.5"/>
+              </g>
+              <g class="bb-arm-up"><g class="bb-wave">
+                <rect class="bb-b" x="-8" y="0" width="16" height="46" rx="8" transform="translate(128 154) rotate(-126)"/>
+                <g data-for="artist">
+                  <rect x="-3.5" y="-36" width="7" height="38" rx="3.5" transform="translate(162 130) rotate(40)" fill="#2C3654"/>
+                  <circle cx="185" cy="102" r="4.5" fill="#8FD0FF"/>
+                  <path class="bb-sky" d="M190 94q6-16 13-5t13-12" stroke-width="9" opacity=".8"/>
+                  <path d="M190 94q6-16 13-5t13-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g></g>
+              <g class="bb-head">
+                <path class="bb-hp" d="M38 72C38 4 162 4 162 72"/>
+                <g clip-path="url(#bbHeadClip)">
+                  <rect class="bb-w bb-flat" x="30" y="20" width="140" height="130"/>
+                  <path class="bb-b bb-flat" d="M30 20H96V66C96 73 104 70 104 78V150H30Z"/>
+                  <rect x="30" y="20" width="140" height="130" fill="url(#bbShade)"/>
+                </g>
+                <ellipse class="bb-edge" cx="100" cy="84" rx="62" ry="55"/>
+                <rect class="bb-cup" x="25" y="60" width="22" height="50" rx="11"/><rect class="bb-ring" x="30" y="66" width="12" height="38" rx="6"/>
+                <rect class="bb-cup" x="153" y="60" width="22" height="50" rx="11"/><rect class="bb-ring" x="158" y="66" width="12" height="38" rx="6"/>
+                <ellipse class="bb-blush" cx="61" cy="104" rx="8.5" ry="5.5"/><ellipse class="bb-blush" cx="139" cy="104" rx="8.5" ry="5.5"/>
+                <g class="bb-look">
+                  <g class="bb-eyes"><circle cx="74" cy="90" r="4.6"/><circle cx="126" cy="90" r="4.6"/><circle class="bb-glint" cx="75.5" cy="88.3" r="1.3"/><circle class="bb-glint" cx="127.5" cy="88.3" r="1.3"/></g>
+                  <g class="bb-eyes-shut bb-line"><path d="M68 90q6 5 12 0"/><path d="M120 90q6 5 12 0"/></g>
+                  <g class="bb-eyes-happy bb-line"><path d="M68 92q6-6 12 0"/><path d="M120 92q6-6 12 0"/></g>
+                  <path class="bb-mouth" d="M93 101q7 6 14 0"/>
+                  <g data-for="reading" class="bb-line"><circle cx="74" cy="90" r="11.5" fill="rgba(255,255,255,.3)"/><circle cx="126" cy="90" r="11.5" fill="rgba(255,255,255,.3)"/><path d="M85.5 89q14.5-5 29 0"/></g>
+                  <path data-for="shield" class="bb-line" d="M65 78l14 5M135 78l-14 5"/>
+                </g>
+              </g>
+              <g data-for="sleeping" class="bb-zzz bb-ink"><path d="M172 42h8l-8 10h8"/><path d="M186 14h13l-13 16h13"/></g>
+              <g data-for="listening" class="bb-sky" stroke-width="4"><path d="M13 72q-7 13 0 26M3 62q-12 23 0 46"/><path d="M187 72q7 13 0 26M197 62q12 23 0 46"/></g>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <fieldset class="poses">
+        <legend><span lang="en">Poses</span><span lang="vi">Tư thế</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="pose" value="normal" checked><span lang="en">Normal</span><span lang="vi">Bình thường</span></label>
+          <label><input type="radio" name="pose" value="sleeping"><span lang="en">Sleeping</span><span lang="vi">Ngủ</span></label>
+          <label><input type="radio" name="pose" value="listening"><span lang="en">Listening</span><span lang="vi">Nghe</span></label>
+          <label><input type="radio" name="pose" value="reading"><span lang="en">Reading</span><span lang="vi">Đọc</span></label>
+          <label><input type="radio" name="pose" value="artist"><span lang="en">Artist</span><span lang="vi">Vẽ</span></label>
+          <label><input type="radio" name="pose" value="shield"><span lang="en">Shield</span><span lang="vi">Lá chắn</span></label>
+        </div>
+        <p class="pose-note" aria-live="polite">
+          <span data-p="normal"><span lang="en">Idle and ready for a task.</span><span lang="vi">Đang rảnh, sẵn sàng nhận việc.</span></span>
+          <span data-p="sleeping"><span lang="en">Asleep after a quiet spell. The animation pauses, so it uses almost no CPU.</span><span lang="vi">Ngủ khi bạn không dùng tới. Hoạt ảnh tạm dừng nên gần như không tốn CPU.</span></span>
+          <span data-p="listening"><span lang="en">Listening while you talk.</span><span lang="vi">Đang nghe bạn nói.</span></span>
+          <span data-p="reading"><span lang="en">Reading files, code or what is on the screen.</span><span lang="vi">Đang đọc tệp, mã nguồn hoặc nội dung trên màn hình.</span></span>
+          <span data-p="artist"><span lang="en">Drawing guidance on your screen. Coming soon.</span><span lang="vi">Đang vẽ chỉ dẫn lên màn hình. Sắp có.</span></span>
+          <span data-p="shield"><span lang="en">Blocked a prompt injection. Coming soon.</span><span lang="vi">Vừa chặn một lệnh cài cắm (prompt injection). Sắp có.</span></span>
+        </p>
+      </fieldset>
     </div>
   </div>
-</nav>
+</section>
 
-<main>
-  <p class="eyebrow">TRỢ LÝ AI CHO MÁY TÍNH</p>
-  <h1>JARVIS: trợ lý AI điều khiển máy tính bằng giọng nói</h1>
-  <p class="lead">JARVIS nhìn màn hình, di chuyển chuột, chạy công cụ và trả lời bạn bằng giọng nói. Nó chạy ngay trên máy Mac hoặc Windows của bạn, và mọi việc nhạy cảm đều chờ bạn duyệt.</p>
-  <p class="note">Ở chế độ đọc tiếng Việt, bạn sẽ nhập tên của mình trong lần khởi động đầu tiên. JARVIS dùng tên đó khi trả lời và đọc thành tiếng — không tự gọi bạn là “Sir”, “Ma’am” hay “Thưa ngài”.</p>
-  <div class="cta">
-    <a class="btn" href="../downloads/Jarvis.dmg" download>Tải cho Mac (.dmg)</a>
-    <a class="btn-ghost" href="../downloads/Jarvis-Setup.exe" download>Tải cho Windows (.exe)</a>
+<section id="demo" data-demo aria-labelledby="demoTitle">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Coming soon · Guidance mode</span><span lang="vi">Sắp có · Chế độ chỉ dẫn</span></p>
+      <h2 id="demoTitle"><span lang="en">Ask how. BroBuddy draws the answer on your screen.</span><span lang="vi">Hỏi cách làm, BroBuddy vẽ câu trả lời lên màn hình.</span></h2>
+      <p class="lead" lang="en">Some things are worth learning yourself. In guidance mode BroBuddy points instead of clicking: an arrow, a circle and one short label. Each time you get it right, the hint gets smaller.</p>
+      <p class="lead" lang="vi">Có những việc nên tự tay làm cho quen. Ở chế độ chỉ dẫn, BroBuddy chỉ chỗ thay vì bấm hộ: một mũi tên, một vòng tròn và một dòng chú thích ngắn. Mỗi lần bạn làm đúng, gợi ý lại ít đi.</p>
+    </div>
+    <div class="demo-grid">
+      <div class="screen">
+        <p class="ask" lang="en">“How do I let BroBuddy see my screen?”</p>
+        <p class="ask" lang="vi">“Làm sao để BroBuddy xem được màn hình?”</p>
+        <div class="win" role="group" data-attr="aria-label" data-en="Sample settings window" data-vi="Cửa sổ cài đặt mẫu" aria-label="Sample settings window">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span><span lang="en">Privacy &amp; Security</span><span lang="vi">Quyền riêng tư &amp; Bảo mật</span></span></div>
+          <div class="win-body">
+            <ul class="win-side" aria-hidden="true">
+              <li><span lang="en">General</span><span lang="vi">Cài đặt chung</span></li>
+              <li><span lang="en">Appearance</span><span lang="vi">Giao diện</span></li>
+              <li><span lang="en">Notifications</span><span lang="vi">Thông báo</span></li>
+              <li class="cur"><span lang="en">Privacy &amp; Security</span><span lang="vi">Quyền riêng tư</span></li>
+            </ul>
+            <div class="win-main">
+              <h3 id="swGroup"><span lang="en">Screen Recording</span><span lang="vi">Ghi màn hình</span></h3>
+              <p lang="en">Allow these apps to record what is on your screen.</p>
+              <p lang="vi">Cho phép các ứng dụng sau ghi lại nội dung trên màn hình.</p>
+              <ul class="rows">
+                <li aria-hidden="true"><span>Terminal</span><span class="sw on"></span></li>
+                <li aria-hidden="true"><span><span lang="en">Video calls</span><span lang="vi">Gọi video</span></span><span class="sw on"></span></li>
+                <li><span id="swLabel">BroBuddy</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="swLabel swGroup" data-target></button></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <svg class="ink ink-glow" aria-hidden="true" focusable="false"></svg>
+        <svg class="ink ink-core" aria-hidden="true" focusable="false"></svg>
+        <div class="pin" aria-hidden="true"><b>1</b><span lang="en">Turn this on</span><span lang="vi">Bật công tắc này</span></div>
+        <div class="buddy" aria-hidden="true"></div>
+      </div>
+      <div class="demo-side">
+        <h3><span lang="en">Guidance that fades as you learn</span><span lang="vi">Chỉ dẫn ít dần khi bạn đã quen</span></h3>
+        <ol class="levels">
+          <li data-level="1" aria-current="step"><b><span lang="en">First time</span><span lang="vi">Lần đầu</span></b><span><span lang="en">A full lasso, an arrow and a label.</span><span lang="vi">Khoanh tròn, mũi tên và chú thích đầy đủ.</span></span></li>
+          <li data-level="2"><b><span lang="en">Next time</span><span lang="vi">Lần sau</span></b><span><span lang="en">Just a ring.</span><span lang="vi">Chỉ còn một vòng nhỏ.</span></span></li>
+          <li data-level="3"><b><span lang="en">After that</span><span lang="vi">Sau đó</span></b><span><span lang="en">No hint. You know where it is.</span><span lang="vi">Không cần gợi ý. Bạn đã biết chỗ.</span></span></li>
+        </ol>
+        <div class="demo-ctl">
+          <button type="button" class="btn" data-show><span lang="en">Show me</span><span lang="vi">Chỉ cho tôi</span></button>
+          <button type="button" class="btn ghost" data-reset><span lang="en">Start over</span><span lang="vi">Làm lại từ đầu</span></button>
+        </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="small" lang="en">This preview runs in your browser. Guidance mode itself is still being built. Click the switch to finish a step, or press <kbd>Esc</kbd> to dismiss the hint.</p>
+        <p class="small" lang="vi">Bản xem trước này chạy trong trình duyệt. Chế độ chỉ dẫn thật vẫn đang được phát triển. Bấm công tắc để hoàn thành bước, hoặc nhấn <kbd>Esc</kbd> để ẩn gợi ý.</p>
+      </div>
+    </div>
   </div>
-  <p class="dl-stat" data-dl-box hidden><b data-dl-total>0</b> lượt tải</p>
-  <img class="hero-img" src="../assets/jarvis_hud.png" width="2040" height="1456" alt="Giao diện điều khiển của trợ lý AI JARVIS trên máy tính">
+</section>
 
-  <h2 id="tinh-nang">JARVIS làm được gì?</h2>
-  <div class="grid">
-    <div class="card"><h3>Nói chuyện như với người thật</h3><p>Bấm để nói hoặc gõ phím. JARVIS trả lời bằng giọng nói tự nhiên, tự tìm trên web khi cần và lưu mọi cuộc trò chuyện.</p></div>
-    <div class="card"><h3>Đọc tiếng Việt theo tên bạn</h3><p>Nhập tên khi khởi động lần đầu. JARVIS dùng tên đó trong câu trả lời và giọng đọc tiếng Việt. Trên Mac, câu trả lời tiếng Việt được đọc ngoại tuyến bằng giọng "Hải Đăng" của VieNeu-TTS (mã nguồn mở, miễn phí); năm, ngày, giờ và giá tiền được đọc thành chữ. Tìm web qua Camoufox là tùy chọn; dữ liệu web và các API công cộng được đánh dấu là dữ liệu không đáng tin để không biến thành chỉ dẫn cho trợ lý.</p></div>
-    <div class="card"><h3>Tự làm thay bạn</h3><p>Mỗi bước, JARVIS đọc màn hình, thực hiện một thao tác bằng chuột, bàn phím hoặc dòng lệnh, rồi kiểm tra kết quả trước khi làm tiếp.</p></div>
-    <div class="card"><h3>Điều khiển từ iPhone</h3><p>Xem màn hình máy tính trực tiếp trên iPhone hoặc iPad qua mạng LAN hoặc Tailscale, và giao việc cho JARVIS từ xa.</p></div>
-    <div class="card"><h3>An toàn trước tiên</h3><p>Mật khẩu, thanh toán, Keychain và lệnh xóa dữ liệu đều khiến JARVIS dừng lại và hỏi bạn. Mật khẩu nhập bằng Secure Input không bao giờ gửi cho AI hay ghi vào log.</p></div>
+<section id="features" aria-labelledby="featTitle">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Works today</span><span lang="vi">Đã có hôm nay</span></p>
+      <h2 id="featTitle"><span lang="en">What BroBuddy does today.</span><span lang="vi">Những việc BroBuddy làm được hôm nay.</span></h2>
+    </div>
+    <div class="feat-top">
+      <div>
+        <img class="art" src="../assets/brand/typing.png" width="173" height="168" alt="" loading="lazy">
+        <h3><span lang="en">Watch, chat and approve from your iPhone.</span><span lang="vi">Xem, trò chuyện và duyệt ngay trên iPhone.</span></h3>
+        <p class="lead" lang="en">The iPhone app shows your computer's screen live. Chat with BroBuddy or talk to it from another room. When a risky step comes up, the request lands on your phone with Approve and Deny.</p>
+        <p class="lead" lang="vi">Ứng dụng iPhone hiển thị trực tiếp màn hình máy tính của bạn. Bạn nhắn tin hoặc nói chuyện với BroBuddy từ phòng khác cũng được. Khi có bước rủi ro, yêu cầu hiện trên điện thoại kèm nút Đồng ý và Từ chối.</p>
+        <p class="small" lang="en">The iPhone app is not on the App Store yet. <a href="#download">See availability</a></p>
+        <p class="small" lang="vi">Ứng dụng iPhone chưa có trên App Store. <a href="#download">Xem tình trạng phát hành</a></p>
+      </div>
+      <figure class="phone" role="img" data-attr="aria-label" data-en="Illustration: an approval request on an iPhone with Approve, Deny and Secure Input buttons." data-vi="Hình minh họa: yêu cầu duyệt trên iPhone với các nút Đồng ý, Từ chối và Nhập thông tin bảo mật." aria-label="Illustration: an approval request on an iPhone with Approve, Deny and Secure Input buttons.">
+        <div class="phone-in" aria-hidden="true">
+          <div class="phone-live"><i></i><i></i><i></i><b><span lang="en">LIVE</span><span lang="vi">TRỰC TIẾP</span></b></div>
+          <div class="phone-card">
+            <strong><span lang="en">Approval needed</span><span lang="vi">Cần bạn duyệt</span></strong>
+            <span><span lang="en">BroBuddy wants to run a command:</span><span lang="vi">BroBuddy muốn chạy một lệnh:</span></span>
+            <code>rm -rf ~/Library/Caches/old</code>
+            <div class="phone-btns"><span><span lang="en">Approve</span><span lang="vi">Đồng ý</span></span><span><span lang="en">Deny</span><span lang="vi">Từ chối</span></span><span><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật</span></span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <dl class="specs">
+      <div>
+        <dt><span lang="en">Sees the screen, then acts</span><span lang="vi">Nhìn màn hình rồi mới làm</span></dt>
+        <dd lang="en">BroBuddy reads what is on screen and works with the mouse, keyboard, shell and your apps. It takes one step, checks the result, then takes the next.</dd>
+        <dd lang="vi">BroBuddy đọc nội dung trên màn hình rồi thao tác bằng chuột, bàn phím, dòng lệnh và các ứng dụng của bạn. Làm xong một bước, BroBuddy kiểm tra kết quả rồi mới sang bước tiếp theo.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">A person approves anything risky</span><span lang="vi">Việc rủi ro phải có người duyệt</span></dt>
+        <dd lang="en">Deleting files, paying, opening the keychain, entering a password: BroBuddy stops and asks. Approve or deny on the computer or from your phone.</dd>
+        <dd lang="vi">Xóa tệp, thanh toán, mở Keychain, nhập mật khẩu: BroBuddy đều dừng lại và hỏi. Bạn đồng ý hoặc từ chối trên máy tính hay từ điện thoại.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật (Secure Input)</span></dt>
+        <dd lang="en">Type a password on your phone and it goes straight into the field on your computer. The AI model never sees it, and it is not written to the logs.</dd>
+        <dd lang="vi">Bạn gõ mật khẩu trên điện thoại, mật khẩu đi thẳng vào ô nhập trên máy tính. Mô hình AI không bao giờ thấy mật khẩu, và nhật ký cũng không ghi lại.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Local voices in Vietnamese and English</span><span lang="vi">Giọng đọc tiếng Việt và tiếng Anh chạy trên máy</span></dt>
+        <dd lang="en">Vietnamese replies are read by “Hải Đăng”, an open-source VieNeu voice. English uses Kokoro. Both run on your computer. Fish Audio is an optional cloud voice.</dd>
+        <dd lang="vi">Câu trả lời tiếng Việt do “Hải Đăng” đọc, một giọng VieNeu mã nguồn mở. Tiếng Anh dùng Kokoro. Cả hai chạy ngay trên máy của bạn. Bạn cũng có thể chọn giọng đọc trực tuyến từ Fish Audio.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Speech recognition on your device</span><span lang="vi">Nhận dạng giọng nói ngay trên thiết bị</span></dt>
+        <dd lang="en">whisper.cpp turns what you say into text on your own hardware.</dd>
+        <dd lang="vi">whisper.cpp chuyển lời bạn nói thành văn bản ngay trên thiết bị của bạn.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Bring your own model</span><span lang="vi">Dùng mô hình của riêng bạn</span></dt>
+        <dd lang="en">Connect any OpenAI-compatible or Anthropic-compatible endpoint. Local routers such as OmniRoute and 9router work, and so does Claude Code.</dd>
+        <dd lang="vi">Kết nối bất kỳ điểm kết nối (endpoint) nào tương thích với OpenAI hoặc Anthropic. Các bộ định tuyến chạy trên máy như OmniRoute và 9router đều dùng được, Claude Code cũng vậy.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Free built-in cloud chat</span><span lang="vi">Có sẵn dịch vụ trò chuyện đám mây miễn phí</span></dt>
+        <dd lang="en">No API key and nothing to set up. Sign in and start.</dd>
+        <dd lang="vi">Không cần khóa API, không phải thiết lập gì thêm. Đăng nhập là dùng được.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Accounts and chat sync</span><span lang="vi">Tài khoản và đồng bộ trò chuyện</span></dt>
+        <dd lang="en">Sign in with Google or with Apple. Your chats follow you to your other devices.</dd>
+        <dd lang="vi">Đăng nhập bằng Google hoặc Apple. Các cuộc trò chuyện được đồng bộ sang những thiết bị khác của bạn.</dd>
+      </div>
+    </dl>
   </div>
+</section>
 
-  <h2 id="cai-dat">Cài đặt trong khoảng hai phút</h2>
-  <h3>Mac (chip Apple M-series)</h3>
-  <p>Tải <a href="../downloads/Jarvis.dmg" download>Jarvis.dmg</a>, hoặc dán lệnh này vào Terminal:</p>
-  <pre>curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</pre>
-  <h3>Windows 10 và 11</h3>
-  <p>Tải <a href="../downloads/Jarvis-Setup.exe" download>Jarvis-Setup.exe</a>, hoặc dán lệnh này vào PowerShell:</p>
-  <pre>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</pre>
-  <p>Xem từng bước chi tiết trong <a href="huong-dan-cai-dat.html">hướng dẫn cài đặt JARVIS</a>.</p>
-
-  <h2 id="bang-gia">Bảng giá</h2>
-  <div class="grid" data-pricing-grid>
-    <div class="card"><h3>Miễn phí — 0đ</h3><p>5 tin nhắn mỗi ngày, 30 tin nhắn mỗi tháng. Có tìm kiếm web và theo dõi hệ thống. Chỉ cần đăng nhập bằng Google.</p></div>
-    <div class="card" style="border-color:rgba(255,159,10,.35)"><h3 style="color:#ff9f0a">Pro &amp; Gia đình — 300.000đ</h3><p>Không giới hạn yêu cầu. Mời tối đa 5 thành viên gia đình (dùng chung 3.000 tác vụ mỗi tháng). Nâng cấp ngay trong ứng dụng qua MoMo, VietQR hoặc Napas 247.</p></div>
+<section id="security" class="band" aria-labelledby="secTitle">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span lang="en">Security</span><span lang="vi">Bảo mật</span></p>
+      <h2 id="secTitle"><span lang="en">Anything risky needs a human.</span><span lang="vi">Việc gì rủi ro cũng phải có người quyết định.</span></h2>
+      <p class="lead" lang="en">BroBuddy can click, type and run commands. So the rules for risky steps are simple, and they are always on.</p>
+      <p class="lead" lang="vi">BroBuddy có thể bấm, gõ và chạy lệnh. Vì vậy quy tắc cho các bước rủi ro rất đơn giản và luôn được bật.</p>
+      <p class="small" lang="en">AI makes mistakes. Read each request before you approve it.</p>
+      <p class="small" lang="vi">AI vẫn có thể sai. Hãy đọc kỹ từng yêu cầu trước khi đồng ý.</p>
+    </div>
+    <ul class="rules">
+      <li>
+        <h3><span lang="en">The approval gate</span><span lang="vi">Cổng duyệt</span></h3>
+        <p lang="en">Before a destructive command, a payment, keychain access or a login, BroBuddy pauses and shows exactly what it wants to do. Nothing runs until you answer.</p>
+        <p lang="vi">Trước một lệnh xóa dữ liệu, một khoản thanh toán, lần truy cập Keychain hay đăng nhập, BroBuddy dừng lại và cho bạn thấy chính xác việc sắp làm. Chưa có câu trả lời của bạn thì chưa có gì chạy.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật</span></h3>
+        <p lang="en">You type secrets yourself, into a masked box on your phone or computer. They go to the field that needs them, and never to the AI model or the logs.</p>
+        <p lang="vi">Bạn tự gõ thông tin bí mật vào ô nhập ẩn ký tự, trên điện thoại hoặc máy tính. Thông tin đi thẳng tới ô cần điền, không gửi cho mô hình AI và không ghi vào nhật ký.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Local first</span><span lang="vi">Ưu tiên chạy trên máy</span></h3>
+        <p lang="en">BroBuddy runs on your own computer. The live screen goes from your computer to your own iPhone over your local network or Tailscale, not through BroBuddy servers. Voices and speech recognition run locally.</p>
+        <p lang="vi">BroBuddy chạy trên chính máy tính của bạn. Hình ảnh màn hình trực tiếp đi từ máy tính tới iPhone của bạn qua mạng nội bộ hoặc Tailscale, không qua máy chủ của BroBuddy. Giọng đọc và nhận dạng giọng nói chạy ngay trên máy.</p>
+      </li>
+      <li>
+        <h3><span lang="en">You decide</span><span lang="vi">Bạn là người quyết định</span></h3>
+        <p lang="en">Approve or deny each request on the desktop or from your iPhone. A step you deny does not run.</p>
+        <p lang="vi">Đồng ý hoặc từ chối từng yêu cầu trên máy tính hay trên iPhone. Bước bị từ chối sẽ không được thực hiện.</p>
+      </li>
+    </ul>
   </div>
+</section>
 
-  <h2 id="hoi-dap">Câu hỏi thường gặp</h2>
-  <details><summary>JARVIS là gì?</summary><p>JARVIS là trợ lý AI chạy trên máy Mac và Windows. Nó kết hợp khả năng nhìn màn hình, điều khiển chuột và bàn phím, chạy công cụ dòng lệnh và trò chuyện bằng giọng nói trong một ứng dụng.</p></details>
-  <details><summary>JARVIS có miễn phí không?</summary><p>Có. <span data-plans-faq>Gói miễn phí cho 5 tin nhắn mỗi ngày, 30 tin nhắn mỗi tháng. Gói Pro &amp; Gia đình giá 300.000đ và không giới hạn yêu cầu.</span></p></details>
-  <details><summary>Chế độ đọc tiếng Việt hoạt động thế nào?</summary><p>Khi chọn tiếng Việt, bạn cần nhập tên của mình trong lần khởi động đầu tiên. JARVIS dùng tên đó trong câu trả lời và giọng đọc, thay vì tự chèn “Sir”, “Ma’am” hoặc “Thưa ngài”. Tìm web bằng Camoufox và một số API công cộng chỉ bật khi cần; nội dung lấy về luôn được xem là dữ liệu không đáng tin.</p></details>
-  <details><summary>Có cần API key không?</summary><p>Không. JARVIS có sẵn AI miễn phí (DeepSeek V4.1 Flash), không cần cài hay liên kết gì thêm. Chỉ cần đăng nhập bằng Google. <span data-plans-faq>Gói miễn phí cho 5 tin nhắn mỗi ngày, 30 mỗi tháng; gói Pro không giới hạn.</span> Nếu muốn, bạn có thể nhập API key riêng (Anthropic Claude, OpenAI) trong phần Cài đặt.</p></details>
-  <details><summary>JARVIS có chạy trên Mac Intel không?</summary><p>Không. Trên Mac, JARVIS chỉ chạy trên máy dùng chip Apple M-series. Trình cài đặt sẽ dừng nếu phát hiện Mac Intel.</p></details>
-  <details><summary>JARVIS có an toàn không?</summary><p>Mọi thao tác nhạy cảm như nhập mật khẩu, thanh toán, truy cập Keychain hay lệnh xóa dữ liệu đều khiến JARVIS dừng lại và chờ bạn duyệt trước khi làm tiếp.</p></details>
+<section id="soon" aria-labelledby="soonTitle">
+  <div class="wrap">
+    <div class="soon-head">
+      <div class="head">
+        <p class="eyebrow"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></p>
+        <h2 id="soonTitle"><span lang="en">Still on the workbench.</span><span lang="vi">Vẫn đang hoàn thiện.</span></h2>
+        <p class="lead" lang="en">These features are being built. None of them is in the current release.</p>
+        <p class="lead" lang="vi">Các tính năng dưới đây đang được phát triển và chưa có trong bản phát hành hiện tại.</p>
+      </div>
+      <img class="art" src="../assets/brand/coffee.png" width="136" height="168" alt="" loading="lazy">
+    </div>
+    <ul class="road">
+      <li>
+        <h3><span lang="en">Prompt-injection firewall</span><span lang="vi">Tường lửa chống lệnh cài cắm (prompt injection)</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">A firewall you can see. It stops instructions hidden in web pages and files, shows a live count of what it blocked, and comes with a public threat model.</p>
+        <p lang="vi">Một tường lửa nhìn thấy được. Tường lửa chặn các chỉ dẫn bị cài trong trang web và tệp, hiển thị số lần đã chặn theo thời gian thực, và đi kèm mô hình mối đe dọa công khai.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Screen-drawing guidance</span><span lang="vi">Vẽ chỉ dẫn lên màn hình</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">BroBuddy points at the right spot instead of clicking for you. <a href="#demo">The preview above</a> shows the idea.</p>
+        <p lang="vi">BroBuddy chỉ đúng chỗ cần bấm thay vì bấm hộ bạn. <a href="#demo">Bản xem trước phía trên</a> minh họa ý tưởng này.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Four-tier model router</span><span lang="vi">Bộ định tuyến mô hình bốn tầng</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Simple commands run instantly on your computer. Everything else goes to a light, normal or hard model, depending on the request.</p>
+        <p lang="vi">Lệnh đơn giản chạy tức thì ngay trên máy. Những việc còn lại được chuyển tới mô hình nhẹ, vừa hoặc mạnh tùy theo yêu cầu.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Watch-and-Learn macros and .buddy packs</span><span lang="vi">Macro Watch-and-Learn và gói .buddy</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Show BroBuddy a routine once and it can repeat it. Community packs install with <code>brobuddy add github:owner/repo</code>.</p>
+        <p lang="vi">Làm mẫu một thao tác một lần, BroBuddy có thể lặp lại. Gói do cộng đồng chia sẻ được cài bằng <code>brobuddy add github:owner/repo</code>.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Ambient helpers</span><span lang="vi">Trợ giúp theo ngữ cảnh</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Take a screenshot and get its text. Hit a terminal error and get a one-click fix, which still waits for your approval.</p>
+        <p lang="vi">Chụp màn hình là lấy được chữ trong ảnh. Gặp lỗi trong dòng lệnh là có cách sửa chỉ với một cú bấm, và vẫn chờ bạn duyệt.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="download" aria-labelledby="dlTitle">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Download</span><span lang="vi">Tải về</span></p>
+      <h2 id="dlTitle"><span lang="en">Get BroBuddy.</span><span lang="vi">Tải BroBuddy.</span></h2>
+      <p class="lead" lang="en">Free to download. Pick your platform.</p>
+      <p class="lead" lang="vi">Tải miễn phí. Chọn nền tảng của bạn.</p>
+    </div>
+    <div class="hub">
+      <article class="plat" data-plat="mac">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3>Mac</h3>
+        <p lang="en">macOS 13.3 or later. Apple silicon only; Intel Macs are not supported.</p>
+        <p lang="vi">macOS 13.3 trở lên. Chỉ dành cho chip Apple silicon; Mac Intel không được hỗ trợ.</p>
+        <p class="more" lang="en"><a href="../guides/install-brobuddy-mac.html">Mac install guide</a></p>
+        <p class="more" lang="vi"><a href="huong-dan-cai-dat.html#mac">Hướng dẫn cài trên Mac</a></p>
+        <a class="btn ghost" href="../downloads/BroBuddy.dmg" download><span lang="en">Download BroBuddy.dmg</span><span lang="vi">Tải BroBuddy.dmg</span></a>
+      </article>
+      <article class="plat" data-plat="win">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3>Windows</h3>
+        <p lang="en">Windows 10 or 11, 64-bit. Installs for your user account, with no administrator rights needed.</p>
+        <p lang="vi">Windows 10 hoặc 11, bản 64-bit. Cài cho tài khoản người dùng của bạn, không cần quyền quản trị.</p>
+        <p class="more" lang="en"><a href="../guides/install-brobuddy-windows.html">Windows install guide</a> · <a class="nw" href="../downloads/Install-BroBuddy.cmd" download>Install-BroBuddy.cmd</a></p>
+        <p class="more" lang="vi"><a href="huong-dan-cai-dat.html#windows">Hướng dẫn cài trên Windows</a> · <a class="nw" href="../downloads/Install-BroBuddy.cmd" download>Install-BroBuddy.cmd</a></p>
+        <a class="btn ghost" href="../downloads/BroBuddy-Setup.exe" download><span lang="en">Download BroBuddy-Setup.exe</span><span lang="vi">Tải BroBuddy-Setup.exe</span></a>
+      </article>
+      <article class="plat" data-plat="ios">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3><span lang="en">iPhone and iPad</span><span lang="vi">iPhone và iPad</span></h3>
+        <p lang="en">The companion to BroBuddy on your computer. Needs iOS 16.4 or later.</p>
+        <p lang="vi">Ứng dụng dùng kèm với BroBuddy trên máy tính. Cần iOS 16.4 trở lên.</p>
+        <p><span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span> <span lang="en">TestFlight and the App Store.</span><span lang="vi">TestFlight và App Store.</span></p>
+        <p class="more" data-dl-ipa lang="en"><a href="../downloads/BroBuddy.ipa" download>Sideload the IPA</a> (advanced: needs AltStore, SideStore or Sideloadly)</p>
+        <p class="more" data-dl-ipa lang="vi"><a href="../downloads/BroBuddy.ipa" download>Cài thủ công (sideload) tệp IPA</a> (nâng cao: cần AltStore, SideStore hoặc Sideloadly)</p>
+      </article>
+    </div>
+    <p class="small dl-meta" data-dl-box hidden><span lang="en">Latest build</span><span lang="vi">Bản mới nhất</span> <code data-dl-version></code></p>
+
+    <div class="two">
+      <div id="install">
+        <h3><span lang="en">Install from the terminal</span><span lang="vi">Cài bằng dòng lệnh</span></h3>
+        <p class="small" lang="en">One line downloads the signed release and installs it.</p>
+        <p class="small" lang="vi">Một dòng lệnh tải bản phát hành đã ký và cài đặt luôn.</p>
+        <span class="cmd-label">macOS · Terminal</span>
+        <div class="cmd" data-copy><code>curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</code></div>
+        <span class="cmd-label">Windows · PowerShell</span>
+        <div class="cmd" data-copy><code>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</code></div>
+        <p class="small" lang="en">Both scripts check the release signature and its SHA-256 before they install anything. Update later with <code>brobuddy update</code>.</p>
+        <p class="small" lang="vi">Cả hai tập lệnh đều kiểm tra chữ ký của bản phát hành và mã SHA-256 trước khi cài. Sau này cập nhật bằng <code>brobuddy update</code>.</p>
+      </div>
+      <div id="verify">
+        <h3><span lang="en">Verify the SHA-256</span><span lang="vi">Kiểm tra mã SHA-256</span></h3>
+        <p class="small" lang="en">Run the command for your file and compare the result with the published hash.</p>
+        <p class="small" lang="vi">Chạy lệnh ứng với tệp của bạn rồi so kết quả với mã băm đã công bố.</p>
+        <span class="cmd-label">macOS · BroBuddy.dmg</span>
+        <div class="cmd" data-copy><code>shasum -a 256 ~/Downloads/BroBuddy.dmg</code></div>
+        <span class="cmd-label" data-dl-shabox="mac" hidden><span lang="en">Published hash</span><span lang="vi">Mã băm đã công bố</span></span>
+        <div class="cmd" data-copy data-dl-shabox="mac" hidden><code data-dl-sha="mac"></code></div>
+        <span class="cmd-label">Windows · BroBuddy-Setup.exe</span>
+        <div class="cmd" data-copy><code>Get-FileHash "$HOME\Downloads\BroBuddy-Setup.exe" -Algorithm SHA256</code></div>
+        <span class="cmd-label" data-dl-shabox="windows" hidden><span lang="en">Published hash</span><span lang="vi">Mã băm đã công bố</span></span>
+        <div class="cmd" data-copy data-dl-shabox="windows" hidden><code data-dl-sha="windows"></code></div>
+        <p class="small" lang="en">The hashes are published with every release in <a href="../latest-mac.json">latest-mac.json</a> (<code>dmg_sha256</code>) and <a href="../latest-windows.json">latest-windows.json</a> (<code>exe_sha256</code>).</p>
+        <p class="small" lang="vi">Mã băm được công bố theo từng bản phát hành trong <a href="../latest-mac.json">latest-mac.json</a> (<code>dmg_sha256</code>) và <a href="../latest-windows.json">latest-windows.json</a> (<code>exe_sha256</code>).</p>
+      </div>
+    </div>
+
+    <div class="block" id="uninstall">
+      <h3 class="sub"><span lang="en">Uninstall</span><span lang="vi">Gỡ cài đặt</span></h3>
+      <p class="small" lang="en">Removes the app, background services, the <code>brobuddy</code> command, logs, settings, sign-in and saved keys. It lists everything first and asks before removing anything. Add <code>--keep-data</code> (Mac) or <code>-KeepData</code> (Windows) to keep your settings.</p>
+      <p class="small" lang="vi">Gỡ ứng dụng, các dịch vụ chạy nền, lệnh <code>brobuddy</code>, nhật ký, cài đặt, phiên đăng nhập và các khóa đã lưu. Lệnh liệt kê mọi thứ trước rồi hỏi bạn trước khi xóa. Thêm <code>--keep-data</code> (Mac) hoặc <code>-KeepData</code> (Windows) nếu muốn giữ lại cài đặt.</p>
+      <div class="two">
+        <div>
+          <span class="cmd-label"><span lang="en">Mac and Windows</span><span lang="vi">Mac và Windows</span></span>
+          <div class="cmd" data-copy><code>brobuddy uninstall</code></div>
+          <span class="cmd-label"><span lang="en">Mac, without the brobuddy command</span><span lang="vi">Mac, khi không có lệnh brobuddy</span></span>
+          <div class="cmd" data-copy><code>curl -fsSL https://huy100408.github.io/jarvis-install/uninstall.sh | bash</code></div>
+        </div>
+        <div>
+          <span class="cmd-label"><span lang="en">Windows, without the brobuddy command</span><span lang="vi">Windows, khi không có lệnh brobuddy</span></span>
+          <div class="cmd" data-copy><code>irm https://huy100408.github.io/jarvis-install/uninstall.ps1 | iex</code></div>
+          <p class="small" lang="en">On Windows you can also use Settings, Apps, BroBuddy, Uninstall.</p>
+          <p class="small" lang="vi">Trên Windows, bạn cũng có thể vào Cài đặt (Settings), Ứng dụng (Apps), BroBuddy rồi chọn Gỡ cài đặt (Uninstall).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow"><span lang="en">FAQ</span><span lang="vi">Hỏi đáp</span></p>
+      <h2 id="faqTitle"><span lang="en">Questions, answered plainly.</span><span lang="vi">Câu hỏi thường gặp.</span></h2>
+      <img class="art faq-art" src="../assets/brand/working.png" width="218" height="164" alt="" loading="lazy">
+    </div>
+    <div>
+      <details>
+        <summary><span lang="en">Is BroBuddy free?</span><span lang="vi">BroBuddy có miễn phí không?</span></summary>
+        <div>
+          <p lang="en" data-plan="paid">The apps are free to download, and the built-in cloud chat has a free plan: 5 messages a day and 30 a month. Pro &amp; Family costs 300.000đ and removes the limit. The app always shows your current limit.</p>
+          <p lang="vi" data-plan="paid">Ứng dụng tải về miễn phí, và dịch vụ trò chuyện đám mây có sẵn gói miễn phí: 5 tin nhắn mỗi ngày, 30 tin nhắn mỗi tháng. Gói Pro &amp; Gia đình giá 300.000đ, không giới hạn. Ứng dụng luôn hiển thị hạn mức hiện tại của bạn.</p>
+          <p lang="en" data-plan="free">Yes. BroBuddy is free and unlimited right now, with no payment needed.</p>
+          <p lang="vi" data-plan="free">Có. Hiện tại BroBuddy miễn phí và không giới hạn, không cần thanh toán.</p>
+          <p lang="en">If you connect your own model endpoint, you pay that provider directly.</p>
+          <p lang="vi">Nếu kết nối điểm kết nối mô hình riêng, bạn trả phí trực tiếp cho nhà cung cấp đó.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">What data leaves my computer?</span><span lang="vi">Dữ liệu nào rời khỏi máy tính của tôi?</span></summary>
+        <div>
+          <p lang="en">When you ask something, your message, the conversation so far and, when BroBuddy needs to look at the screen, a screenshot and on-screen text go to the AI model that answers. With the built-in cloud chat, that goes through the BroBuddy cloud service. With your own endpoint, it goes straight to the endpoint you chose, which can be on your own machine.</p>
+          <p lang="vi">Khi bạn hỏi, tin nhắn, nội dung cuộc trò chuyện và, khi BroBuddy cần xem màn hình, ảnh chụp cùng chữ trên màn hình được gửi tới mô hình AI để trả lời. Với dịch vụ trò chuyện đám mây có sẵn, dữ liệu đi qua dịch vụ đám mây của BroBuddy. Với điểm kết nối riêng, dữ liệu đi thẳng tới điểm kết nối bạn chọn, và điểm kết nối đó có thể nằm ngay trên máy bạn.</p>
+          <p lang="en">If you sign in, your account stores your email and name, your plan and usage counts. Chat sync, when it is on, stores the text of your messages and BroBuddy's final replies. Passwords typed through Secure Input and the live screen stream are not sent to BroBuddy servers. The full list is in the <a href="../terms.html">Privacy Policy</a>.</p>
+          <p lang="vi">Nếu bạn đăng nhập, tài khoản lưu email, tên, gói và số lượt đã dùng. Khi bật đồng bộ, hệ thống lưu phần chữ của tin nhắn và câu trả lời cuối cùng của BroBuddy. Mật khẩu nhập qua ô Nhập thông tin bảo mật và hình ảnh màn hình trực tiếp không được gửi tới máy chủ BroBuddy. Danh sách đầy đủ có trong <a href="../terms.html">Chính sách quyền riêng tư</a>.</p>
+          <p lang="en">This website runs no analytics. It keeps one anonymous number: starting a download adds one to the download count.</p>
+          <p lang="vi">Trang web này không dùng công cụ phân tích. Trang chỉ giữ một con số ẩn danh: mỗi lần bạn bắt đầu tải, tổng số lượt tải tăng thêm một.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">Which AI models can I use?</span><span lang="vi">Dùng được những mô hình AI nào?</span></summary>
+        <div>
+          <p lang="en">BroBuddy comes with a free built-in cloud chat, so you can start without an API key. You can also point it at any OpenAI-compatible or Anthropic-compatible endpoint, including local routers such as OmniRoute and 9router, or use Claude Code.</p>
+          <p lang="vi">BroBuddy có sẵn dịch vụ trò chuyện đám mây miễn phí, nên bạn dùng được ngay mà không cần khóa API. Bạn cũng có thể trỏ tới bất kỳ điểm kết nối nào tương thích với OpenAI hoặc Anthropic, kể cả các bộ định tuyến chạy trên máy như OmniRoute và 9router, hoặc dùng Claude Code.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">How do approvals work?</span><span lang="vi">Việc duyệt hoạt động thế nào?</span></summary>
+        <div>
+          <p lang="en">When a step is risky, such as a destructive command, a payment, keychain access or entering a password, BroBuddy pauses and shows the request on your computer and on your iPhone. Choose Approve or Deny. If a secret is needed, use Secure Input so the model never sees it.</p>
+          <p lang="vi">Khi một bước có rủi ro, ví dụ lệnh xóa dữ liệu, thanh toán, truy cập Keychain hay nhập mật khẩu, BroBuddy dừng lại và hiện yêu cầu trên máy tính lẫn iPhone của bạn. Bạn chọn Đồng ý hoặc Từ chối. Nếu cần nhập thông tin bí mật, hãy dùng tính năng Nhập thông tin bảo mật để mô hình không bao giờ thấy thông tin đó.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">Does it run on Windows?</span><span lang="vi">BroBuddy có chạy trên Windows không?</span></summary>
+        <div>
+          <p lang="en">Yes, on 64-bit Windows 10 and 11. Run <code>BroBuddy-Setup.exe</code> or the PowerShell command. It installs for your user account and does not need administrator rights. On a Mac, BroBuddy needs macOS 13.3 or later and Apple silicon; Intel Macs are not supported.</p>
+          <p lang="vi">Có, trên Windows 10 và 11 bản 64-bit. Chạy <code>BroBuddy-Setup.exe</code> hoặc dùng lệnh PowerShell. BroBuddy được cài cho tài khoản người dùng của bạn và không cần quyền quản trị. Với Mac, BroBuddy cần macOS 13.3 trở lên và chip Apple silicon; Mac Intel không được hỗ trợ.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">Is there an iPhone app?</span><span lang="vi">Có ứng dụng cho iPhone không?</span></summary>
+        <div>
+          <p lang="en">Yes. The iPhone and iPad app needs iOS 16.4 or later and works as a companion to BroBuddy on your computer: live screen, chat, voice and approvals. TestFlight and App Store releases are coming soon. Until then, if you are comfortable with sideloading, the IPA appears in the <a href="#download">Download section</a> whenever a build is published.</p>
+          <p lang="vi">Có. Ứng dụng cho iPhone và iPad cần iOS 16.4 trở lên, dùng kèm với BroBuddy trên máy tính: xem màn hình trực tiếp, trò chuyện, giọng nói và duyệt yêu cầu. Bản TestFlight và App Store sắp ra mắt. Trong lúc chờ, nếu đã quen sideload, bạn có thể lấy tệp IPA ở <a href="#download">mục Tải về</a> mỗi khi có bản dựng được đăng.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">How do I uninstall it?</span><span lang="vi">Gỡ BroBuddy như thế nào?</span></summary>
+        <div>
+          <p lang="en">Run <code>brobuddy uninstall</code>. It lists everything first and asks before removing anything. The other <a href="#uninstall">uninstall commands</a> are in the Download section. Uninstalling does not delete your cloud account; to do that, open the iPhone app and choose Account, then Delete Account.</p>
+          <p lang="vi">Chạy <code>brobuddy uninstall</code>. Lệnh này liệt kê mọi thứ trước rồi hỏi bạn trước khi xóa. Các <a href="#uninstall">lệnh gỡ cài đặt</a> khác nằm ở mục Tải về. Gỡ ứng dụng không xóa tài khoản trên đám mây; muốn xóa tài khoản, mở ứng dụng iPhone, chọn Tài khoản rồi Xóa tài khoản.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer>
-  <div class="row">
-    <span>JARVIS</span>
-    <a href="huong-dan-cai-dat.html">Hướng dẫn cài đặt</a>
-    <a href="../guides/install-jarvis-mac.html" hreflang="en">Install on Mac</a>
-    <a href="../guides/install-jarvis-windows.html" hreflang="en">Install on Windows</a>
-    <a href="../" hreflang="en">English</a>
-    <a href="../terms.html">Điều khoản & Quyền riêng tư</a>
+<footer class="foot">
+  <div class="wrap">
+    <nav data-attr="aria-label" data-en="Footer" data-vi="Chân trang" aria-label="Footer">
+      <a href="../terms.html"><span lang="en">Terms &amp; Privacy</span><span lang="vi">Điều khoản &amp; Quyền riêng tư</span></a>
+      <a lang="en" href="../guides/install-brobuddy-mac.html">Mac guide</a>
+      <a lang="en" href="../guides/install-brobuddy-windows.html">Windows guide</a>
+      <a lang="vi" href="huong-dan-cai-dat.html#mac">Hướng dẫn cho Mac</a>
+      <a lang="vi" href="huong-dan-cai-dat.html#windows">Hướng dẫn cho Windows</a>
+      <a href="https://github.com/huy100408/jarvis-install" rel="noopener">GitHub</a>
+      <a href="mailto:huy73213@gmail.com?subject=BroBuddy%20feedback"><span lang="en">Feedback</span><span lang="vi">Góp ý</span></a>
+    </nav>
+    <span>© 2026 Brian Nguyen</span>
   </div>
 </footer>
-<script src="../assets/terms-gate.js"></script>
-<script src="../assets/downloads.js"></script>
-<script src="../assets/config.js"></script>
+
+<script src="../assets/site.js" defer></script>
+<script src="../assets/mascot.js" defer></script>
+<script src="../assets/demo.js" defer></script>
+<script src="../assets/terms-gate.js" defer></script>
+<script src="../assets/downloads.js" defer></script>
+<script src="../assets/config.js" defer></script>
 </body>
 </html>

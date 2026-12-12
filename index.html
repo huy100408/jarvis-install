@@ -1,1022 +1,573 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bilingual>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="google-site-verification" content="0eaT-yYGF56r9P5nDzxKtPU4tmOkKDHQwNYFPlMa94U" />
-<title>JARVIS — Autonomous AI Assistant for Mac & Windows</title>
-<meta name="description" content="JARVIS is an autonomous desktop AI assistant for Mac and Windows. It sees your screen, moves your cursor, executes terminal tools, answers out loud, and verifies sensitive actions via iPhone gatekeeper.">
-<meta name="keywords" content="JARVIS AI, autonomous AI assistant, desktop AI agent, Mac AI assistant, Windows AI assistant, computer vision AI, screen control AI, voice assistant desktop, local AI agent, open source jarvis">
-<meta name="author" content="JARVIS">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="google-site-verification" content="0eaT-yYGF56r9P5nDzxKtPU4tmOkKDHQwNYFPlMa94U">
+<title data-en="BroBuddy: the AI desktop companion that asks before it acts" data-vi="BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm">BroBuddy: the AI desktop companion that asks before it acts</title>
+<meta name="description" data-attr="content" data-en="BroBuddy is a local-first AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, and anything risky waits for your approval, on the desktop or from your iPhone." data-vi="BroBuddy là trợ lý AI chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình, thao tác bằng chuột, bàn phím và dòng lệnh, và mọi việc rủi ro đều chờ bạn duyệt trên máy tính hoặc từ iPhone." content="BroBuddy is a local-first AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, and anything risky waits for your approval, on the desktop or from your iPhone.">
+<meta name="author" content="Brian Nguyen">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://huy100408.github.io/jarvis-install/">
 <link rel="alternate" hreflang="en" href="https://huy100408.github.io/jarvis-install/">
 <link rel="alternate" hreflang="vi" href="https://huy100408.github.io/jarvis-install/vi/">
 <link rel="alternate" hreflang="x-default" href="https://huy100408.github.io/jarvis-install/">
-
-<!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="BroBuddy">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://huy100408.github.io/jarvis-install/">
-<meta property="og:title" content="JARVIS — Autonomous AI Assistant for Mac & Windows">
-<meta property="og:description" content="Your computer, at your command. Autonomous desktop AI assistant with screen vision, cursor control, voice, and iPhone gatekeeper security.">
-<meta property="og:image" content="https://huy100408.github.io/jarvis-install/assets/jarvis_hud.png">
+<meta property="og:title" data-attr="content" data-en="BroBuddy: the AI desktop companion that asks before it acts" data-vi="BroBuddy: trợ lý AI trên máy tính, luôn hỏi trước khi làm" content="BroBuddy: the AI desktop companion that asks before it acts">
+<meta property="og:description" data-attr="content" data-en="It sees your screen and works your Mac or PC. Anything risky waits for your yes, on the desktop or from your iPhone." data-vi="Nhìn màn hình và thao tác trên máy Mac hoặc PC của bạn. Việc gì rủi ro cũng chờ bạn đồng ý, trên máy tính hoặc từ iPhone." content="It sees your screen and works your Mac or PC. Anything risky waits for your yes, on the desktop or from your iPhone.">
+<meta property="og:image" content="https://huy100408.github.io/jarvis-install/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:site_name" content="JARVIS">
-
-<!-- Twitter -->
+<meta property="og:image:alt" content="BroBuddy mascot: a small character, half beige and half white, wearing navy headphones.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://huy100408.github.io/jarvis-install/">
-<meta name="twitter:title" content="JARVIS — Autonomous AI Assistant for Mac & Windows">
-<meta name="twitter:description" content="Your computer, at your command. Autonomous desktop AI assistant with screen vision, cursor control, voice, and iPhone gatekeeper security.">
-<meta name="twitter:image" content="https://huy100408.github.io/jarvis-install/assets/jarvis_hud.png">
-
-<!-- Structured Data (JSON-LD) for Google Rich Snippets -->
+<meta name="theme-color" content="#F2EAD7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A2B" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="BroBuddy">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://huy100408.github.io/jarvis-install/#software",
-      "name": "JARVIS",
-      "operatingSystem": "macOS 14+, Windows 10, Windows 11",
-      "applicationCategory": "UtilitiesApplication, ProductivityApplication",
-      "description": "Autonomous desktop AI assistant that observes your screen, operates the mouse and keyboard, executes CLI tools, speaks naturally, and guards sensitive actions with iPhone gatekeeper verification.",
-      "softwareVersion": "2026.11.12",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Free Tier",
-          "price": "0",
-          "priceCurrency": "VND",
-          "description": "5 cloud messages/day, standard local AI agent and telemetry"
-        },
-        {
-          "@type": "Offer",
-          "name": "Pro & Family Tier",
-          "price": "300000",
-          "priceCurrency": "VND",
-          "description": "Unlimited requests, family pool of 3,000 tasks/month for up to 5 members"
-        }
-      ],
-      "image": "https://huy100408.github.io/jarvis-install/assets/jarvis_hud.png",
-      "downloadUrl": "https://huy100408.github.io/jarvis-install/downloads/Jarvis.dmg"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://huy100408.github.io/jarvis-install/#website",
-      "url": "https://huy100408.github.io/jarvis-install/",
-      "name": "JARVIS Autonomous AI Assistant",
-      "description": "Official download and documentation portal for JARVIS Autonomous AI Assistant for Mac and Windows."
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://huy100408.github.io/jarvis-install/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is JARVIS?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "JARVIS is an autonomous AI desktop assistant designed for macOS and Windows. It sees your screen via computer vision, maneuvers the cursor and keyboard, runs system tools, and answers aloud in natural speech."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does JARVIS safely execute computer actions?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "JARVIS incorporates a Human-in-the-Loop (HITL) Security Gatekeeper. Any destructive shell command, payment, keychain access, or credential request automatically pauses execution and routes an approval prompt to your iPhone or iPad before proceeding."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I install JARVIS on Mac and Windows?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On macOS (Apple Silicon M-series), download the Jarvis.dmg installer or run 'curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash' in Terminal. On Windows 10/11, run the Jarvis-Setup.exe installer or execute 'irm https://huy100408.github.io/jarvis-install/install.ps1 | iex' in PowerShell."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does JARVIS require an API key to get started?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. JARVIS includes free built-in AI (DeepSeek V4.1 Flash), so there is nothing to install or link. Sign in with Google and start. The free plan includes 5 messages per day and 30 per month; Pro is unlimited. You can add your own provider key in Settings at any time."
-          }
-        }
-      ]
-    }
-  ]
+  "@type": "SoftwareApplication",
+  "name": "BroBuddy",
+  "url": "https://huy100408.github.io/jarvis-install/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13.3 or later (Apple silicon), Windows 10 (64-bit), Windows 11",
+  "inLanguage": ["en", "vi"],
+  "description": "A local-first AI desktop companion that sees the screen and acts with mouse, keyboard and shell behind a human approval gate, with an iPhone companion app.",
+  "author": {"@type": "Person", "name": "Brian Nguyen"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"},
+  "image": "https://huy100408.github.io/jarvis-install/assets/og.png",
+  "downloadUrl": "https://huy100408.github.io/jarvis-install/downloads/BroBuddy.dmg"
 }
 </script>
-<meta name="theme-color" content="#05070b">
-<link rel="icon" type="image/svg+xml" href="assets/jarvis-logo.svg">
-<link rel="icon" type="image/png" sizes="256x256" href="assets/jarvis-icon-256.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JARVIS">
-<meta name="format-detection" content="telephone=no">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{--accent:#38bdf8;--accent-rgb:56,189,248;--bg:#05070b;--fg:#eef1f5;--muted:#a3abb8;--dim:#6b7380;--panel:#0a0d13;--line:rgba(255,255,255,.09);--mono:'Geist Mono',ui-monospace,monospace}
-html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-html{scroll-behavior:smooth}
-*{box-sizing:border-box}
-section{scroll-margin-top:70px}
-a{color:var(--accent);text-decoration:none}
-a:hover{color:#fff}
-button{font-family:inherit}
-::selection{background:rgba(var(--accent-rgb),.35)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@keyframes jvBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes jvPulse{0%{box-shadow:0 0 0 0 rgba(var(--accent-rgb),.5)}100%{box-shadow:0 0 0 14px rgba(var(--accent-rgb),0)}}
-.mono{font-family:var(--mono)}
-.eyebrow{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.24em;color:var(--accent)}
-.h2{margin:0;font-size:clamp(32px,4.6vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-.lead{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
-.wrap{max-width:1160px;margin:0 auto}
-.cursor{animation:jvBlink 1s infinite;color:var(--accent)}
-.dots{display:flex;gap:7px;align-items:center}
-.dots i{width:11px;height:11px;border-radius:50%;display:block}
-.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:14px 16px}
-.navbar{display:flex;align-items:center;gap:24px;width:100%;max-width:1160px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(12,15,21,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.07)}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;letter-spacing:.32em;font-size:13px}
-.brand img{width:28px;height:28px;border-radius:7px;display:block}
-.navlinks{display:flex;gap:22px;margin-left:auto;font-size:14px;white-space:nowrap;align-items:center}
-.navlinks a{color:var(--muted)}
-.navlinks a:hover{color:#fff}
-.btn-white{padding:9px 18px;border-radius:999px;background:#fff;color:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
-.btn-white:hover{color:var(--bg);opacity:.9}
-@media (max-width:560px){.navlinks{display:none}.navbar{justify-content:space-between}}
-
-/* hero */
-.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(5,7,11,0) 0%,var(--bg) 70%);pointer-events:none;opacity:.6}
-.hero-text{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:960px;display:flex;flex-direction:column;align-items:center;gap:26px}
-.pill{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
-.pill b{font-weight:400;padding:2px 8px;border-radius:999px;background:rgba(var(--accent-rgb),.16);color:var(--accent)}
-.hero h1{margin:0;font-size:clamp(46px,8.4vw,112px);line-height:.95;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
-.hero p{margin:0;max-width:600px;font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:var(--muted);text-wrap:pretty}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn-accent{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;font-size:16px;box-shadow:0 10px 40px rgba(var(--accent-rgb),.35);transition:transform .2s}
-.btn-accent:hover{transform:translateY(-2px);color:var(--bg)}
-.btn-ghost{padding:15px 26px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--fg);font-weight:500;font-size:16px}
-.btn-ghost:hover{background:rgba(255,255,255,.06);color:#fff}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim)}
-.scroll-hint span{width:1px;height:38px;background:linear-gradient(var(--dim),transparent)}
-
-/* pinned reveal */
-.reveal{position:relative;height:240vh}
-.reveal-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1600px;padding:80px 24px 24px;overflow:hidden}
-.reveal-title{text-align:center;margin-bottom:36px;max-width:760px}
-.reveal-title .eyebrow{margin-bottom:12px}
-.reveal-win{width:min(1100px,100%,calc((100vh - 280px) * 1.4));transform-origin:50% 0%;will-change:transform;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.5),0 0 120px rgba(var(--accent-rgb),.12)}
-.reveal-win img{display:block;width:100%;height:auto}
-
-/* features */
-.features{position:relative;padding:60px 24px 0}
-.feat-wrap{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:40px;align-items:flex-start}
-.feat-vis{flex:1 1 360px;position:sticky;top:96px;z-index:2;height:min(72vh,580px);border-radius:24px;background:var(--panel);border:1px solid rgba(255,255,255,.08);overflow:hidden}
-.feat-vis>.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(var(--accent-rgb),.14),transparent 62%)}
-.vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;opacity:0;transform:translateY(30px) scale(.97);pointer-events:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
-.vis.on{opacity:1;transform:none;pointer-events:auto}
-.feat-steps{flex:1 1 300px;display:flex;flex-direction:column}
-.step{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.3;transition:opacity .5s}
-.step.on{opacity:1}
-.step .mono{font-size:13px;color:var(--accent)}
-.step h3{margin:0;font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.step p{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:440px}
-.feat-progress{position:absolute;left:24px;right:24px;bottom:18px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
-.feat-progress div{height:100%;width:0;background:var(--accent)}
-.chip{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
-.chip span{color:var(--accent)}
-
-/* themes */
-.themes{padding:140px 24px 60px}
-.theme-btn{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.1);color:var(--fg);font:500 14px Geist,sans-serif;cursor:pointer;transition:all .25s}
-.theme-btn[aria-pressed="true"]{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.55)}
-.theme-btn span{width:16px;height:16px;border-radius:50%}
-
-/* install */
-.install{padding:140px 24px 80px}
-.card{max-width:860px;margin:0 auto 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-.tabs{display:flex;gap:6px;padding:14px 16px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.06)}
-.tab{display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:-1px;border:none;border-bottom:2px solid transparent;background:transparent;color:#8a93a1;font:500 14px Geist,sans-serif;white-space:nowrap;cursor:pointer;transition:color .2s}
-.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--accent)}
-.tab span{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-.tab.done span{background:#30d158}
-.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
-.cmd{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:10px;background:#06080c;border:1px solid rgba(255,255,255,.07)}
-.cmd-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cmd-head span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
-.btn-copy-sm{padding:4px 10px;border-radius:6px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--muted);font:500 12px Geist,sans-serif;cursor:pointer}
-.btn-copy-sm:hover{color:#fff;border-color:rgba(255,255,255,.3)}
-.cmd code{font-family:var(--mono);font-size:13px;color:var(--fg);word-break:break-all}
-.terminal{max-width:860px;margin:0 auto;border-radius:16px;background:#080a0f;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 100px rgba(0,0,0,.6),0 0 100px rgba(var(--accent-rgb),.1);overflow:hidden}
-.dl-row{display:flex;flex-wrap:wrap;gap:16px;max-width:860px;margin:20px auto 0}
-.dl{flex:1 1 260px;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
-.dl:hover{border-color:rgba(255,255,255,.22);color:#fff}
-.dl b{font-weight:600;font-size:16px}
-.dl .sub{font-size:14px;color:var(--muted)}
-.dl .mono{font-size:11px;color:var(--dim);word-break:break-all}
-
-/* pricing */
-.plan{padding:30px;border-radius:20px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
-
-/* scroll reveals */
-.js [data-reveal]{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .6s,border-color .25s}
-.js [data-reveal].shown{opacity:1;transform:none}
-.js [data-intro]{opacity:0;transform:translateY(24px);filter:blur(8px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
-.js [data-intro].shown{opacity:1;transform:none;filter:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js [data-reveal],.js [data-intro]{opacity:1;transform:none;filter:none;transition:none}
-}
-
-/* ---- phones & tablets: native feel ---- */
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-a,button,summary,label{touch-action:manipulation}
-summary::-webkit-details-marker{display:none}
-nav{padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
-.hero{height:100svh}
-footer{padding-bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px))!important}
-.menu-btn{display:none;width:44px;height:44px;margin:-4px -4px -4px 0;border:0;border-radius:50%;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s}
-.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
-.menu-sheet{position:absolute;top:calc(100% - 4px);left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));padding:8px;border-radius:24px;background:rgba(12,15,21,.92);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;transform-origin:top center;animation:sheetIn .22s cubic-bezier(.2,.7,.2,1)}
-.menu-sheet[hidden]{display:none}
-.menu-sheet a{display:flex;align-items:center;min-height:52px;padding:0 18px;border-radius:16px;color:#fff;font-size:17px;font-weight:500}
-.menu-sheet a+a{border-top:1px solid rgba(255,255,255,.05)}
-.menu-sheet a:active{background:rgba(255,255,255,.07)}
-@keyframes sheetIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
-.dl-stat{margin:-8px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--dim)}
-.dl-stat b{font-weight:500;color:var(--fg)}
-.dl-count{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--accent)}
-.dl-count[hidden],.dl-stat[hidden]{display:none}
-@media (max-width:560px){
-  .scroll-hint{display:none}
-  .menu-btn{display:flex}
-  .navbar{gap:10px;padding:6px 8px 6px 16px}
-  .btn-white{margin-left:auto;padding:10px 16px}
-  .hero{min-height:620px}
-  .hero-text{gap:22px;padding:0 20px}
-  .cta-row{flex-direction:column;align-items:stretch;width:100%;max-width:360px}
-  .cta-row a{justify-content:center;text-align:center}
-  .reveal{height:170vh}
-  .reveal-pin{padding:84px 16px 16px}
-  .features,.themes,.install{padding-left:16px;padding-right:16px}
-  #pricing,#faq{padding-left:16px!important;padding-right:16px!important}
-  .themes{padding-top:100px}
-  .install{padding-top:100px}
-  .terminal,.card{border-radius:14px}
-}
-/* touch screens: real tap targets, readable labels, press feedback instead of hover */
-@media (pointer:coarse){
-  .btn-copy-sm{min-height:40px;min-width:64px;padding:8px 14px;font-size:13px}
-  #reqDone,#reqNext,#copyInstall,#copyInstallWin{min-height:44px;min-width:64px}
-  .brand{min-height:44px}
-  #reqTag{font-size:12px!important}
-  .theme-btn{min-height:44px;padding:10px 18px 10px 14px}
-  .tab{min-height:44px}
-  .btn-white{min-height:40px;display:inline-flex;align-items:center}
-  .navlinks a{padding:10px 0}
-  footer a{display:inline-flex;align-items:center;min-height:40px}
-  details summary{min-height:44px}
-  .cmd-head span,.dl .mono,.scroll-hint,.pill{font-size:12px}
-  .btn-accent,.btn-ghost,.btn-white,.theme-btn,.tab,.dl,.btn-copy-sm,.menu-btn,details summary{transition:transform .12s,opacity .12s,background-color .2s}
-  .btn-accent:active,.btn-ghost:active,.btn-white:active,.theme-btn:active,.dl:active,.btn-copy-sm:active,.menu-btn:active,#reqDone:active,#reqNext:active,#copyInstall:active,#copyInstallWin:active{transform:scale(.97);opacity:.85}
-}
-@media (hover:none){
-  .navlinks a:hover{color:var(--muted)}
-  .btn-accent:hover{transform:none;color:var(--bg)}
-  .btn-ghost:hover{background:transparent;color:var(--fg)}
-  .btn-white:hover{opacity:1}
-  .dl:hover{border-color:var(--line);color:var(--fg)}
-  .btn-copy-sm:hover{color:var(--muted);border-color:rgba(255,255,255,.12)}
-}
-</style>
 </head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
-<div style="position:relative;min-height:100vh;background:var(--bg);overflow-x:clip">
+<body id="top">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="vi">Chuyển tới nội dung</span></a>
 
-<nav>
-  <div class="navbar">
-    <a href="#top" class="brand"><img src="assets/jarvis-logo.svg" alt="JARVIS AI Logo">JARVIS</a>
-    <div class="navlinks">
-      <a href="#features">Features</a>
-      <a href="#themes">Themes</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/brand/icon-96.png" width="34" height="34" alt="">BroBuddy</a>
+    <nav class="nav-links" data-attr="aria-label" data-en="Sections" data-vi="Các mục" aria-label="Sections">
+      <a href="#demo"><span lang="en">How it guides</span><span lang="vi">Cách chỉ dẫn</span></a>
+      <a href="#features"><span lang="en">Features</span><span lang="vi">Tính năng</span></a>
+      <a href="#security"><span lang="en">Security</span><span lang="vi">Bảo mật</span></a>
+      <a href="#faq"><span lang="en">FAQ</span><span lang="vi">Hỏi đáp</span></a>
+    </nav>
+    <div class="lang" role="group" data-attr="aria-label" data-en="Language" data-vi="Ngôn ngữ" aria-label="Language">
+      <a href="./" data-set-lang="en" hreflang="en" aria-label="English">EN</a>
+      <a href="vi/" data-set-lang="vi" hreflang="vi" aria-label="Tiếng Việt">VI</a>
     </div>
-    <a href="#install" class="btn-white">Download</a>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuSheet"><span></span><span></span></button>
+    <a class="btn sm" href="#download"><span lang="en">Download</span><span lang="vi">Tải về</span></a>
   </div>
-  <div class="menu-sheet" id="menuSheet" hidden>
-    <a href="#features">Features</a>
-    <a href="#themes">Themes</a>
-    <a href="#install">Install</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
-    <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
-  </div>
-</nav>
-
-<header id="top" class="hero">
-  <canvas id="sphere" aria-hidden="true"></canvas>
-  <div class="hero-shade"></div>
-  <div class="hero-text" id="heroText">
-    <div class="pill" data-intro="0"><b>NEW</b><span id="buildBadge">Latest build for Apple Silicon</span></div>
-    <h1 data-intro="1">Your Mac,<br><span style="color:var(--dim)">at your command.</span></h1>
-    <p data-intro="2">JARVIS sees your screen, moves the cursor, runs the tools and answers out loud. It runs on your Mac, and anything sensitive waits for your approval on your iPhone.</p>
-    <div class="cta-row" data-intro="3">
-      <a href="downloads/Jarvis.dmg" download class="btn-accent">Download for Mac (.dmg) <span style="font-size:18px;line-height:1">↓</span></a>
-      <a href="downloads/Jarvis-Setup.exe" download class="btn-ghost">Download for Windows (.exe) <span style="font-size:18px;line-height:1">↓</span></a>
-      <a href="#features" class="btn-ghost">See how it works</a>
-    </div>
-    <p class="dl-stat" data-dl-box data-intro="5" hidden><b data-dl-total>0</b> downloads and counting</p>
-  </div>
-  <div class="scroll-hint" id="scrollHint">SCROLL<span></span></div>
 </header>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
 
-<section class="reveal" id="reveal">
-  <div class="reveal-pin">
-    <div class="reveal-title" id="revealTitle">
-      <p class="eyebrow">THE CONTROL SYSTEM</p>
-      <h2 class="h2">One window for your assistant, your screen, voice and telemetry.</h2>
-    </div>
-    <div class="reveal-win" id="revealWin">
-      <img src="assets/jarvis_hud.png" width="2040" height="1456" alt="JARVIS Autonomous Control System window">
-    </div>
-  </div>
-</section>
+<main id="main">
 
-<section id="features" class="features">
+<section class="hero" aria-labelledby="heroTitle">
   <div class="wrap">
-    <div data-reveal style="max-width:720px;margin-bottom:40px">
-      <p class="eyebrow" style="margin-bottom:12px">HOW IT WORKS</p>
-      <h2 class="h2">Ask once. JARVIS does the clicking.</h2>
+    <div class="hero-copy">
+      <p class="eyebrow"><span lang="en">Local-first AI companion for macOS and Windows</span><span lang="vi">Trợ lý AI chạy ngay trên máy, cho macOS và Windows</span></p>
+      <h1 id="heroTitle"><span lang="en">It sees your screen. It asks before it acts.</span><span lang="vi">Nhìn được màn&nbsp;hình. Luôn hỏi trước khi&nbsp;làm.</span></h1>
+      <p class="lead" lang="en">BroBuddy looks at your screen and works your Mac or PC with the mouse, keyboard, shell and apps. Anything risky stops and waits for your yes, on the desktop or from your iPhone.</p>
+      <p class="lead" lang="vi">BroBuddy nhìn màn hình rồi thao tác trên máy Mac hoặc PC của bạn bằng chuột, bàn phím, dòng lệnh và ứng dụng. Việc nào có rủi ro đều dừng lại chờ bạn đồng ý, ngay trên máy tính hoặc từ iPhone.</p>
+      <div class="cta">
+        <a class="btn" data-os="mac" href="downloads/BroBuddy.dmg" download><span lang="en">Download for Mac</span><span lang="vi">Tải cho Mac</span></a>
+        <a class="btn" data-os="win" href="downloads/BroBuddy-Setup.exe" download><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span></a>
+        <a class="btn" data-os="ios other js" href="#download"><span lang="en">See download options</span><span lang="vi">Xem các lựa chọn tải xuống</span></a>
+        <a class="btn ghost" href="#demo"><span lang="en">Watch it draw</span><span lang="vi">Xem BroBuddy vẽ chỉ dẫn</span></a>
+      </div>
+      <p class="small" lang="en">Free to download. macOS 13.3 or later on Apple silicon, or Windows 10/11 (64&#8209;bit). <a href="#download">All downloads</a></p>
+      <p class="small" lang="vi">Tải miễn phí. macOS 13.3 trở lên với chip Apple silicon, hoặc Windows 10/11 (64&#8209;bit). <a href="#download">Tất cả bản tải xuống</a></p>
     </div>
-    <div class="feat-wrap">
-      <div class="feat-vis" id="featVis" aria-hidden="true">
-        <div class="glow"></div>
 
-        <div class="vis on" data-vis="0" style="flex-direction:column;align-items:stretch;justify-content:center;gap:18px;padding:32px">
-          <div style="align-self:flex-end;max-width:80%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:rgba(255,255,255,.08);font-size:15px;line-height:1.45">What's the latest version of Expo?</div>
-          <div class="mono" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--accent)"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:jvPulse 1.4s infinite"></span>Searching the web</div>
-          <div style="max-width:88%;font-size:17px;line-height:1.5;color:#dfe4ea">The latest version of Expo is 54.0.30, the most recent stable release on npm.</div>
-          <div style="margin-top:20px;display:flex;align-items:center;gap:12px">
-            <div id="bars" style="display:flex;align-items:center;gap:3px;height:40px;padding:0 4px"></div>
-            <div style="flex:1;display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--dim);font-size:15px">
-              Ask Jarvis anything…
-              <span style="margin-left:auto;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:var(--muted)">↑</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="vis" data-vis="1" style="gap:28px;padding:32px">
-          <div style="position:relative;width:min(240px,46%);aspect-ratio:9/19.5;border-radius:36px;padding:8px;background:#1a1d24;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6)">
-            <div style="width:100%;height:100%;border-radius:29px;overflow:hidden;position:relative;background:#000">
-              <img src="assets/jarvis_hud.png" alt="JARVIS Mobile HUD Live Screen Vision" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:62% 50%">
-              <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:20px;border-radius:999px;background:#000"></div>
-              <div class="mono" style="position:absolute;left:10px;right:10px;bottom:12px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(10,12,16,.82);backdrop-filter:blur(8px);font-size:10px;color:#dfe4ea">
-                <span style="display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:#30d158"></span>LIVE</span><span>24 fps</span>
-              </div>
-            </div>
-          </div>
-          <div class="mono" style="display:flex;flex-direction:column;gap:10px;font-size:12px;color:var(--muted)">
-            <div class="chip">/ws/screen<br><span>JPEG · 10–30 fps</span></div>
-            <div class="chip">/ws/agent<br><span>logs · voice</span></div>
-            <div class="chip">LAN or<br><span>Tailscale</span></div>
-          </div>
-        </div>
-
-        <div class="vis" data-vis="2">
-          <div class="mono" style="width:100%;max-width:520px;border-radius:14px;background:#06080c;border:1px solid rgba(255,255,255,.09);overflow:hidden;font-size:13px;line-height:1.5">
-            <div style="display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span style="margin-left:10px;color:var(--dim);font-size:12px">jarvis-core · ReAct loop</span>
-            </div>
-            <div style="padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;color:#dfe4ea">
-              <span style="color:var(--dim)">OBSERVE</span><span>screenshot + accessibility tree</span>
-              <span style="color:var(--accent)">THINK</span><span>open Safari, search npm for expo</span>
-              <span style="color:#febc2e">ACT</span><span>click AXButton "Safari"</span>
-              <span style="color:#30d158">VERIFY</span><span>window focused ✓</span>
-              <span style="color:#febc2e">ACT</span><span>type "expo latest version" ⏎</span>
-              <span style="color:#30d158">VERIFY</span><span>results loaded ✓</span>
-              <span style="color:#c4a1ff">SPEAK</span><span>"Expo 54.0.30 is the latest."<span class="cursor">▍</span></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="vis" data-vis="3">
-          <div style="width:100%;max-width:400px;border-radius:22px;background:#14171d;border:1px solid rgba(255,255,255,.1);padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;align-items:center;justify-content:space-between">
-              <span style="display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px"><span style="width:8px;height:8px;border-radius:50%;background:#febc2e"></span>Approval required</span>
-              <span class="mono" style="font-size:12px;color:#febc2e">0:24</span>
-            </div>
-            <div style="height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden"><div style="width:62%;height:100%;background:#febc2e"></div></div>
-            <div style="font-size:14px;color:var(--muted);line-height:1.5">JARVIS paused before a destructive shell command.</div>
-            <div class="mono" style="padding:12px 14px;border-radius:10px;background:#06080c;font-size:13px;color:#ff8a80">sudo rm -rf ~/Library/Caches/old</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-weight:600;font-size:14px;text-align:center">
-              <div style="padding:12px;border-radius:12px;background:#30d158;color:#04150a">Approve</div>
-              <div style="padding:12px;border-radius:12px;background:rgba(255,255,255,.08)">Deny</div>
-              <div style="grid-column:1/3;padding:12px;border-radius:12px;border:1px solid rgba(var(--accent-rgb),.4);color:var(--accent)">Secure input ••••</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="feat-progress"><div id="featBar"></div></div>
+    <div class="stage" data-stage data-pose="normal">
+      <p class="stage-hint">
+        <span class="hint-move"><span lang="en">Move the pointer and BroBuddy follows. Click to say hi.</span><span lang="vi">Di chuột, BroBuddy sẽ đi theo. Bấm để chào.</span></span>
+        <span class="hint-tap"><span lang="en">Tap BroBuddy to say hi.</span><span lang="vi">Chạm vào BroBuddy để chào.</span></span>
+      </p>
+      <div class="mascot-home">
+        <button type="button" class="mascot" data-attr="aria-label" data-en="BroBuddy mascot. Press to make it wave." data-vi="Linh vật BroBuddy. Nhấn để BroBuddy vẫy tay." aria-label="BroBuddy mascot. Press to make it wave.">
+          <svg class="bb" data-pose="normal" viewBox="-10 0 220 230" width="220" height="230" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="bbHeadClip"><ellipse cx="100" cy="84" rx="62" ry="55"/></clipPath>
+              <clipPath id="bbBodyClip"><path d="M100 130c24 0 36 20 34 46-2 20-14 30-34 30s-32-10-34-30c-2-26 10-46 34-46z"/></clipPath>
+              <radialGradient id="bbShade" cx=".42" cy=".36" r=".72"><stop offset=".62" stop-color="#7A5A32" stop-opacity="0"/><stop offset="1" stop-color="#7A5A32" stop-opacity=".13"/></radialGradient>
+            </defs>
+            <ellipse class="bb-shadow" cx="100" cy="224" rx="40" ry="5"/>
+            <g class="bb-bob">
+              <rect class="bb-w" x="76" y="190" width="20" height="34" rx="10"/>
+              <rect class="bb-b" x="104" y="190" width="20" height="34" rx="10"/>
+              <rect class="bb-w" x="-8" y="0" width="16" height="40" rx="8" transform="translate(78 150) rotate(22)"/>
+              <g class="bb-arm-down"><rect class="bb-b" x="-8" y="0" width="16" height="40" rx="8" transform="translate(122 150) rotate(-22)"/></g>
+              <g clip-path="url(#bbBodyClip)">
+                <rect class="bb-b bb-flat" x="60" y="126" width="80" height="84"/>
+                <rect class="bb-w bb-flat" x="60" y="126" width="40" height="84"/>
+                <rect x="60" y="126" width="80" height="84" fill="url(#bbShade)"/>
+              </g>
+              <path class="bb-edge" d="M100 130c24 0 36 20 34 46-2 20-14 30-34 30s-32-10-34-30c-2-26 10-46 34-46z"/>
+              <g data-for="reading">
+                <path d="M77 161l23 6 23-6v27l-23 6-23-6z" fill="#2C3654"/>
+                <path d="M80 164l18 5v21l-18-5zM120 164l-18 5v21l18-5z" fill="#FBF8F1"/>
+                <path d="M84 172l10 2.7M84 178l10 2.7M106 174.7l10-2.7M106 180.7l10-2.7" fill="none" stroke="#8D97B3" stroke-width="1.6" stroke-linecap="round"/>
+                <circle class="bb-w" cx="77" cy="178" r="7.5"/><circle class="bb-b" cx="123" cy="178" r="7.5"/>
+              </g>
+              <g data-for="shield">
+                <path d="M100 137l29 9v23c0 19-13 30-29 37-16-7-29-18-29-37v-23z" fill="#2C3654" stroke="#FBF8F1" stroke-width="3" stroke-linejoin="round"/>
+                <path class="bb-sky" d="M87 171l9 9 18-20" stroke-width="5.5"/>
+                <circle class="bb-w" cx="71" cy="166" r="7.5"/><circle class="bb-b" cx="129" cy="166" r="7.5"/>
+              </g>
+              <g class="bb-arm-up"><g class="bb-wave">
+                <rect class="bb-b" x="-8" y="0" width="16" height="46" rx="8" transform="translate(128 154) rotate(-126)"/>
+                <g data-for="artist">
+                  <rect x="-3.5" y="-36" width="7" height="38" rx="3.5" transform="translate(162 130) rotate(40)" fill="#2C3654"/>
+                  <circle cx="185" cy="102" r="4.5" fill="#8FD0FF"/>
+                  <path class="bb-sky" d="M190 94q6-16 13-5t13-12" stroke-width="9" opacity=".8"/>
+                  <path d="M190 94q6-16 13-5t13-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                </g>
+              </g></g>
+              <g class="bb-head">
+                <path class="bb-hp" d="M38 72C38 4 162 4 162 72"/>
+                <g clip-path="url(#bbHeadClip)">
+                  <rect class="bb-w bb-flat" x="30" y="20" width="140" height="130"/>
+                  <path class="bb-b bb-flat" d="M30 20H96V66C96 73 104 70 104 78V150H30Z"/>
+                  <rect x="30" y="20" width="140" height="130" fill="url(#bbShade)"/>
+                </g>
+                <ellipse class="bb-edge" cx="100" cy="84" rx="62" ry="55"/>
+                <rect class="bb-cup" x="25" y="60" width="22" height="50" rx="11"/><rect class="bb-ring" x="30" y="66" width="12" height="38" rx="6"/>
+                <rect class="bb-cup" x="153" y="60" width="22" height="50" rx="11"/><rect class="bb-ring" x="158" y="66" width="12" height="38" rx="6"/>
+                <ellipse class="bb-blush" cx="61" cy="104" rx="8.5" ry="5.5"/><ellipse class="bb-blush" cx="139" cy="104" rx="8.5" ry="5.5"/>
+                <g class="bb-look">
+                  <g class="bb-eyes"><circle cx="74" cy="90" r="4.6"/><circle cx="126" cy="90" r="4.6"/><circle class="bb-glint" cx="75.5" cy="88.3" r="1.3"/><circle class="bb-glint" cx="127.5" cy="88.3" r="1.3"/></g>
+                  <g class="bb-eyes-shut bb-line"><path d="M68 90q6 5 12 0"/><path d="M120 90q6 5 12 0"/></g>
+                  <g class="bb-eyes-happy bb-line"><path d="M68 92q6-6 12 0"/><path d="M120 92q6-6 12 0"/></g>
+                  <path class="bb-mouth" d="M93 101q7 6 14 0"/>
+                  <g data-for="reading" class="bb-line"><circle cx="74" cy="90" r="11.5" fill="rgba(255,255,255,.3)"/><circle cx="126" cy="90" r="11.5" fill="rgba(255,255,255,.3)"/><path d="M85.5 89q14.5-5 29 0"/></g>
+                  <path data-for="shield" class="bb-line" d="M65 78l14 5M135 78l-14 5"/>
+                </g>
+              </g>
+              <g data-for="sleeping" class="bb-zzz bb-ink"><path d="M172 42h8l-8 10h8"/><path d="M186 14h13l-13 16h13"/></g>
+              <g data-for="listening" class="bb-sky" stroke-width="4"><path d="M13 72q-7 13 0 26M3 62q-12 23 0 46"/><path d="M187 72q7 13 0 26M197 62q12 23 0 46"/></g>
+            </g>
+          </svg>
+        </button>
       </div>
-
-      <div class="feat-steps" id="featSteps">
-        <div class="step on" data-step="0">
-          <span class="mono">01 · Voice and text</span>
-          <h3>Talk to it like a person.</h3>
-          <p>Push to talk or type. JARVIS answers in natural speech, searches the web when it needs to, and keeps every chat in the sidebar. Vietnamese speech uses the name you enter during setup.</p>
+      <fieldset class="poses">
+        <legend><span lang="en">Poses</span><span lang="vi">Tư thế</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="pose" value="normal" checked><span lang="en">Normal</span><span lang="vi">Bình thường</span></label>
+          <label><input type="radio" name="pose" value="sleeping"><span lang="en">Sleeping</span><span lang="vi">Ngủ</span></label>
+          <label><input type="radio" name="pose" value="listening"><span lang="en">Listening</span><span lang="vi">Nghe</span></label>
+          <label><input type="radio" name="pose" value="reading"><span lang="en">Reading</span><span lang="vi">Đọc</span></label>
+          <label><input type="radio" name="pose" value="artist"><span lang="en">Artist</span><span lang="vi">Vẽ</span></label>
+          <label><input type="radio" name="pose" value="shield"><span lang="en">Shield</span><span lang="vi">Lá chắn</span></label>
         </div>
-        <div class="step" data-step="1">
-          <span class="mono">02 · iPhone companion</span>
-          <h3>Your Mac screen, in your pocket.</h3>
-          <p>Watch the live screen from your iPhone or iPad over LAN or Tailscale. Tap and type on it directly, or hand JARVIS a task from the couch.</p>
-        </div>
-        <div class="step" data-step="2">
-          <span class="mono">03 · Autonomous agent</span>
-          <h3>It looks, acts, then checks its work.</h3>
-          <p>Each step reads the screen and accessibility tree, makes one move with the mouse, keyboard, shell or AppleScript, and verifies the result before the next.</p>
-        </div>
-        <div class="step" data-step="3">
-          <span class="mono">04 · Security gatekeeper</span>
-          <h3>Nothing sensitive happens without you.</h3>
-          <p>Passwords, payments, keychain access and destructive commands pause the agent and ask your iPhone first. Secrets you type with Secure Input go straight to the field, never to the model or the logs.</p>
-        </div>
-      </div>
+        <p class="pose-note" aria-live="polite">
+          <span data-p="normal"><span lang="en">Idle and ready for a task.</span><span lang="vi">Đang rảnh, sẵn sàng nhận việc.</span></span>
+          <span data-p="sleeping"><span lang="en">Asleep after a quiet spell. The animation pauses, so it uses almost no CPU.</span><span lang="vi">Ngủ khi bạn không dùng tới. Hoạt ảnh tạm dừng nên gần như không tốn CPU.</span></span>
+          <span data-p="listening"><span lang="en">Listening while you talk.</span><span lang="vi">Đang nghe bạn nói.</span></span>
+          <span data-p="reading"><span lang="en">Reading files, code or what is on the screen.</span><span lang="vi">Đang đọc tệp, mã nguồn hoặc nội dung trên màn hình.</span></span>
+          <span data-p="artist"><span lang="en">Drawing guidance on your screen. Coming soon.</span><span lang="vi">Đang vẽ chỉ dẫn lên màn hình. Sắp có.</span></span>
+          <span data-p="shield"><span lang="en">Blocked a prompt injection. Coming soon.</span><span lang="vi">Vừa chặn một lệnh cài cắm (prompt injection). Sắp có.</span></span>
+        </p>
+      </fieldset>
     </div>
   </div>
 </section>
 
-<section id="themes" class="themes">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-    <div data-reveal style="flex:1 1 360px;display:flex;flex-direction:column;gap:22px">
-      <p class="eyebrow">MAKE IT YOURS</p>
-      <h2 class="h2" style="font-size:clamp(32px,4.2vw,54px)">Five accents. Try one.</h2>
-      <p class="lead" style="max-width:440px">Pick a palette, choose how JARVIS addresses you, switch between dark and light. This page follows along.</p>
-      <div id="themeList" style="display:flex;flex-wrap:wrap;gap:10px"></div>
-    </div>
-    <div data-reveal style="flex:1.4 1 460px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 90px rgba(var(--accent-rgb),.14)">
-      <img src="assets/jarvis_theme.png" width="2040" height="1456" loading="lazy" alt="Theme and accent settings" style="display:block;width:100%;height:auto">
-    </div>
-  </div>
-</section>
-
-<section id="install" class="install">
+<section id="demo" data-demo aria-labelledby="demoTitle">
   <div class="wrap">
-    <div data-reveal style="text-align:center;max-width:720px;margin:0 auto 48px;display:flex;flex-direction:column;gap:16px;align-items:center">
-      <p class="eyebrow">INSTALL</p>
-      <h2 class="h2" style="font-size:clamp(36px,5vw,68px);letter-spacing:-.04em;line-height:1">One command. About two minutes.</h2>
-      <p class="lead" style="max-width:540px">Paste this into Terminal on an Apple Silicon Mac. It installs everything, starts the background services and opens Jarvis.app. AI is built in, so there is nothing else to set up.</p>
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Coming soon · Guidance mode</span><span lang="vi">Sắp có · Chế độ chỉ dẫn</span></p>
+      <h2 id="demoTitle"><span lang="en">Ask how. BroBuddy draws the answer on your screen.</span><span lang="vi">Hỏi cách làm, BroBuddy vẽ câu trả lời lên màn hình.</span></h2>
+      <p class="lead" lang="en">Some things are worth learning yourself. In guidance mode BroBuddy points instead of clicking: an arrow, a circle and one short label. Each time you get it right, the hint gets smaller.</p>
+      <p class="lead" lang="vi">Có những việc nên tự tay làm cho quen. Ở chế độ chỉ dẫn, BroBuddy chỉ chỗ thay vì bấm hộ: một mũi tên, một vòng tròn và một dòng chú thích ngắn. Mỗi lần bạn làm đúng, gợi ý lại ít đi.</p>
     </div>
-
-    <div data-reveal class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:18px 22px 0">
-        <span style="font-weight:600;font-size:16px">Before you install</span>
-        <span class="mono" style="font-size:12px;color:var(--dim)" id="reqCount">0 of 6 checked</span>
-      </div>
-      <div class="tabs" role="tablist" id="reqTabs"></div>
-      <div style="padding:22px;display:flex;flex-direction:column;gap:16px;min-height:220px" role="tabpanel">
-        <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
-          <span style="font-size:20px;font-weight:600;letter-spacing:-.01em" id="reqTitle"></span>
-          <span class="mono" style="font-size:11px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:rgba(var(--accent-rgb),.12);color:var(--accent)" id="reqTag"></span>
+    <div class="demo-grid">
+      <div class="screen">
+        <p class="ask" lang="en">“How do I let BroBuddy see my screen?”</p>
+        <p class="ask" lang="vi">“Làm sao để BroBuddy xem được màn hình?”</p>
+        <div class="win" role="group" data-attr="aria-label" data-en="Sample settings window" data-vi="Cửa sổ cài đặt mẫu" aria-label="Sample settings window">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span><span lang="en">Privacy &amp; Security</span><span lang="vi">Quyền riêng tư &amp; Bảo mật</span></span></div>
+          <div class="win-body">
+            <ul class="win-side" aria-hidden="true">
+              <li><span lang="en">General</span><span lang="vi">Cài đặt chung</span></li>
+              <li><span lang="en">Appearance</span><span lang="vi">Giao diện</span></li>
+              <li><span lang="en">Notifications</span><span lang="vi">Thông báo</span></li>
+              <li class="cur"><span lang="en">Privacy &amp; Security</span><span lang="vi">Quyền riêng tư</span></li>
+            </ul>
+            <div class="win-main">
+              <h3 id="swGroup"><span lang="en">Screen Recording</span><span lang="vi">Ghi màn hình</span></h3>
+              <p lang="en">Allow these apps to record what is on your screen.</p>
+              <p lang="vi">Cho phép các ứng dụng sau ghi lại nội dung trên màn hình.</p>
+              <ul class="rows">
+                <li aria-hidden="true"><span>Terminal</span><span class="sw on"></span></li>
+                <li aria-hidden="true"><span><span lang="en">Video calls</span><span lang="vi">Gọi video</span></span><span class="sw on"></span></li>
+                <li><span id="swLabel">BroBuddy</span><button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="swLabel swGroup" data-target></button></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <p style="margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:640px;text-wrap:pretty" id="reqBody"></p>
-        <div class="cmds" id="reqCmds"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:auto">
-          <button id="reqDone" style="display:flex;align-items:center;gap:10px;padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:transparent;color:var(--fg);font:500 14px Geist,sans-serif;cursor:pointer">
-            <span style="width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;background:rgba(255,255,255,.12);color:var(--bg)">✓</span><span>I have this</span>
-          </button>
-          <button id="reqNext" style="padding:9px 16px;border-radius:999px;border:none;background:#fff;color:var(--bg);font:600 14px Geist,sans-serif;cursor:pointer"></button>
+        <svg class="ink ink-glow" aria-hidden="true" focusable="false"></svg>
+        <svg class="ink ink-core" aria-hidden="true" focusable="false"></svg>
+        <div class="pin" aria-hidden="true"><b>1</b><span lang="en">Turn this on</span><span lang="vi">Bật công tắc này</span></div>
+        <div class="buddy" aria-hidden="true"></div>
+      </div>
+      <div class="demo-side">
+        <h3><span lang="en">Guidance that fades as you learn</span><span lang="vi">Chỉ dẫn ít dần khi bạn đã quen</span></h3>
+        <ol class="levels">
+          <li data-level="1" aria-current="step"><b><span lang="en">First time</span><span lang="vi">Lần đầu</span></b><span><span lang="en">A full lasso, an arrow and a label.</span><span lang="vi">Khoanh tròn, mũi tên và chú thích đầy đủ.</span></span></li>
+          <li data-level="2"><b><span lang="en">Next time</span><span lang="vi">Lần sau</span></b><span><span lang="en">Just a ring.</span><span lang="vi">Chỉ còn một vòng nhỏ.</span></span></li>
+          <li data-level="3"><b><span lang="en">After that</span><span lang="vi">Sau đó</span></b><span><span lang="en">No hint. You know where it is.</span><span lang="vi">Không cần gợi ý. Bạn đã biết chỗ.</span></span></li>
+        </ol>
+        <div class="demo-ctl">
+          <button type="button" class="btn" data-show><span lang="en">Show me</span><span lang="vi">Chỉ cho tôi</span></button>
+          <button type="button" class="btn ghost" data-reset><span lang="en">Start over</span><span lang="vi">Làm lại từ đầu</span></button>
         </div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="small" lang="en">This preview runs in your browser. Guidance mode itself is still being built. Click the switch to finish a step, or press <kbd>Esc</kbd> to dismiss the hint.</p>
+        <p class="small" lang="vi">Bản xem trước này chạy trong trình duyệt. Chế độ chỉ dẫn thật vẫn đang được phát triển. Bấm công tắc để hoàn thành bước, hoặc nhấn <kbd>Esc</kbd> để ẩn gợi ý.</p>
       </div>
-    </div>
-
-    <div data-reveal class="terminal" id="term">
-      <div style="display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06)">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="mono" style="margin:0 auto;color:var(--dim);font-size:12px">Terminal — zsh</span>
-      </div>
-      <div class="mono" style="padding:20px 22px 24px;font-size:13.5px;line-height:1.75;min-height:290px">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;padding:12px 12px 12px 16px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:16px">
-          <code style="flex:1 1 300px;color:var(--fg);word-break:break-all;font:inherit"><span style="color:var(--accent)">$ </span><span id="installCmd">curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</span></code>
-          <button id="copyInstall" style="padding:7px 14px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font:600 13px Geist,sans-serif;cursor:pointer">Copy</button>
-        </div>
-        <div id="termLines" aria-hidden="true"></div>
-        <span class="cursor" id="termCursor">▍</span>
-      </div>
-    </div>
-
-    <div class="dl-row">
-      <a data-reveal class="dl" id="dlMac" href="latest.json">
-        <b>Release archive</b>
-        <span class="sub" id="dlMacName">Latest release · .tar.gz</span>
-        <span class="mono" id="dlMacSha">sha256 checked by the installer</span>
-      </a>
-      <a data-reveal class="dl" id="dlDmg" href="downloads/Jarvis.dmg" download>
-        <b>Mac installer</b>
-        <span class="sub">Jarvis.dmg · drag Jarvis to Applications</span>
-        <span class="mono" id="dlDmgSha">sha256 checked on download</span>
-        <span class="dl-count" data-dl-count="mac" hidden></span>
-      </a>
-      <a data-reveal class="dl" id="dlIpa" href="downloads/Jarvis.ipa" download>
-        <b>iPhone &amp; iPad app</b>
-        <span class="sub">Jarvis.ipa · sideload with AltStore, SideStore or Sideloadly</span>
-        <span class="mono">Connect on port 20129</span>
-        <span class="dl-count" data-dl-count="ios" hidden></span>
-      </a>
-    </div>
-    <p class="mono" style="text-align:center;margin:22px 0 0;font-size:12px;color:var(--dim)">Already installed? Run <span style="color:var(--muted)">jarvis update</span></p>
-
-    <div id="windows" data-reveal style="scroll-margin-top:90px;text-align:center;max-width:720px;margin:96px auto 32px;display:flex;flex-direction:column;gap:14px;align-items:center">
-      <p class="eyebrow">WINDOWS</p>
-      <h2 class="h2" style="font-size:clamp(30px,4vw,52px)">Jarvis for Windows 10 and 11.</h2>
-      <p class="lead" style="max-width:580px">Download the installer and double-click it, or paste the command into PowerShell. It adds Python 3.12 if needed, installs Jarvis for your user account without administrator rights, and puts Jarvis in the Start Menu and on the desktop. AI is built in, so there is nothing else to install.</p>
-    </div>
-    <div data-reveal class="terminal">
-      <div style="display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.06)">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="mono" style="margin:0 auto;color:var(--dim);font-size:12px">Windows PowerShell</span>
-      </div>
-      <div class="mono" style="padding:20px 22px;font-size:13.5px;line-height:1.75">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;padding:12px 12px 12px 16px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)">
-          <code style="flex:1 1 300px;color:var(--fg);word-break:break-all;font:inherit"><span style="color:var(--accent)">PS&gt; </span><span id="installCmdWin">irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</span></code>
-          <button id="copyInstallWin" style="padding:7px 14px;border-radius:8px;border:none;background:var(--accent);color:var(--bg);font:600 13px Geist,sans-serif;cursor:pointer">Copy</button>
-        </div>
-      </div>
-    </div>
-    <div class="dl-row">
-      <a data-reveal class="dl" href="downloads/Jarvis-Setup.exe" download>
-        <b>Windows setup</b>
-        <span class="sub">Jarvis-Setup.exe · guided installer</span>
-        <span class="mono" id="dlExeSha">sha256 checked on download</span>
-        <span class="dl-count" data-dl-count="windows" hidden></span>
-      </a>
-      <a data-reveal class="dl" href="downloads/Install-Jarvis.cmd" download>
-        <b>Windows installer</b>
-        <span class="sub">Install-Jarvis.cmd · double-click to install</span>
-        <span class="mono" id="dlWinSha">sha256 checked by the installer</span>
-        <span class="dl-count" data-dl-count="windows_cmd" hidden></span>
-      </a>
-      <div data-reveal class="dl">
-        <b>Good to know</b>
-        <span class="sub">If Windows shows “Windows protected your PC”, choose More info, then Run anyway. <span data-plans-faq>Just sign in with Google and start chatting (Free: 5 messages a day, 30 a month. Pro: unlimited).</span> You can also use your own AI provider key in Settings. Jarvis opens in its own window and asks before any sensitive action.</span>
-        <span class="mono">Update with: jarvis update</span>
-      </div>
-    </div>
-
-    <div id="uninstall" data-reveal style="margin:64px auto 0;max-width:860px">
-      <h3 style="margin:0 0 8px;font-size:20px;color:#fff">Uninstall</h3>
-      <p class="lead" style="margin:0 0 18px;font-size:15px">Removes Jarvis completely: the app, background services, the <code>jarvis</code> command, logs, settings, sign-in and saved keys. It lists everything first and asks before removing anything. Add <code>--keep-data</code> (Mac) or <code>-KeepData</code> (Windows) to keep your settings for a later reinstall. Python and Homebrew stay installed.</p>
-      <div class="cmds">
-        <div class="cmd"><div class="cmd-head"><span>MAC · TERMINAL</span><button class="btn-copy-sm" data-copy="jarvis uninstall">Copy</button></div><code>jarvis uninstall</code></div>
-        <div class="cmd"><div class="cmd-head"><span>MAC · WITHOUT THE JARVIS COMMAND</span><button class="btn-copy-sm" data-copy="curl -fsSL https://huy100408.github.io/jarvis-install/uninstall.sh | bash">Copy</button></div><code>curl -fsSL https://huy100408.github.io/jarvis-install/uninstall.sh | bash</code></div>
-        <div class="cmd"><div class="cmd-head"><span>WINDOWS · POWERSHELL</span><button class="btn-copy-sm" data-copy="irm https://huy100408.github.io/jarvis-install/uninstall.ps1 | iex">Copy</button></div><code>irm https://huy100408.github.io/jarvis-install/uninstall.ps1 | iex</code></div>
-      </div>
-      <p class="lead" style="margin:14px 0 0;font-size:14px">On Windows you can also use Settings &gt; Apps &gt; Jarvis &gt; Uninstall, or type <code>jarvis uninstall</code>.</p>
     </div>
   </div>
 </section>
 
-<section id="pricing" style="padding:120px 24px 80px">
+<section id="features" aria-labelledby="featTitle">
   <div class="wrap">
-    <div data-reveal style="text-align:center;margin-bottom:44px">
-      <p class="eyebrow" style="margin-bottom:12px">PLANS</p>
-      <h2 data-plans-head class="h2" style="font-size:clamp(32px,4.2vw,54px)">Start free. Upgrade when it's doing real work.</h2>
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Works today</span><span lang="vi">Đã có hôm nay</span></p>
+      <h2 id="featTitle"><span lang="en">What BroBuddy does today.</span><span lang="vi">Những việc BroBuddy làm được hôm nay.</span></h2>
     </div>
-    <div data-pricing-grid data-pricing-plan style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;max-width:900px;margin:0 auto">
-      <div data-reveal class="plan">
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono" style="font-size:12px;letter-spacing:.14em;color:var(--muted)">FREE</span><span style="font-size:30px;font-weight:600;letter-spacing:-.02em">0đ</span></div>
-        <div style="font-size:20px;font-weight:600">5 cloud messages / day · 30 / month</div>
-        <div style="font-size:15px;line-height:1.55;color:var(--muted)">Standard Claude / local agent, web search, system telemetry.</div>
-        <a href="#install" class="btn-ghost" style="margin-top:auto;padding:13px;border-radius:12px;text-align:center;font-weight:600">Download free</a>
+    <div class="feat-top">
+      <div>
+        <img class="art" src="assets/brand/typing.png" width="173" height="168" alt="" loading="lazy">
+        <h3><span lang="en">Watch, chat and approve from your iPhone.</span><span lang="vi">Xem, trò chuyện và duyệt ngay trên iPhone.</span></h3>
+        <p class="lead" lang="en">The iPhone app shows your computer's screen live. Chat with BroBuddy or talk to it from another room. When a risky step comes up, the request lands on your phone with Approve and Deny.</p>
+        <p class="lead" lang="vi">Ứng dụng iPhone hiển thị trực tiếp màn hình máy tính của bạn. Bạn nhắn tin hoặc nói chuyện với BroBuddy từ phòng khác cũng được. Khi có bước rủi ro, yêu cầu hiện trên điện thoại kèm nút Đồng ý và Từ chối.</p>
+        <p class="small" lang="en">The iPhone app is not on the App Store yet. <a href="#download">See availability</a></p>
+        <p class="small" lang="vi">Ứng dụng iPhone chưa có trên App Store. <a href="#download">Xem tình trạng phát hành</a></p>
       </div>
-      <div data-reveal class="plan" style="background:linear-gradient(180deg,rgba(255,159,10,.08),var(--panel) 60%);border-color:rgba(255,159,10,.35)">
-        <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono" style="font-size:12px;letter-spacing:.14em;color:#ff9f0a">PRO &amp; FAMILY</span><span style="font-size:30px;font-weight:600;letter-spacing:-.02em;color:#ff9f0a">300.000đ</span></div>
-        <div style="font-size:20px;font-weight:600">Unlimited Requests</div>
-        <div style="font-size:15px;line-height:1.55;color:var(--muted)">Invite up to 5 family members (3,000 tasks/mo pool). Pro owner gets unlimited tasks.</div>
-        <a href="#install" style="margin-top:auto;padding:13px;border-radius:12px;background:#ff9f0a;text-align:center;color:#1a0f00;font-weight:600">Get Pro</a>
-        <div class="mono" style="font-size:12px;color:var(--dim);text-align:center">Install, sign in with Google, then upgrade in the app · MoMo · VietQR · Napas 247</div>
+      <figure class="phone" role="img" data-attr="aria-label" data-en="Illustration: an approval request on an iPhone with Approve, Deny and Secure Input buttons." data-vi="Hình minh họa: yêu cầu duyệt trên iPhone với các nút Đồng ý, Từ chối và Nhập thông tin bảo mật." aria-label="Illustration: an approval request on an iPhone with Approve, Deny and Secure Input buttons.">
+        <div class="phone-in" aria-hidden="true">
+          <div class="phone-live"><i></i><i></i><i></i><b><span lang="en">LIVE</span><span lang="vi">TRỰC TIẾP</span></b></div>
+          <div class="phone-card">
+            <strong><span lang="en">Approval needed</span><span lang="vi">Cần bạn duyệt</span></strong>
+            <span><span lang="en">BroBuddy wants to run a command:</span><span lang="vi">BroBuddy muốn chạy một lệnh:</span></span>
+            <code>rm -rf ~/Library/Caches/old</code>
+            <div class="phone-btns"><span><span lang="en">Approve</span><span lang="vi">Đồng ý</span></span><span><span lang="en">Deny</span><span lang="vi">Từ chối</span></span><span><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật</span></span></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+    <dl class="specs">
+      <div>
+        <dt><span lang="en">Sees the screen, then acts</span><span lang="vi">Nhìn màn hình rồi mới làm</span></dt>
+        <dd lang="en">BroBuddy reads what is on screen and works with the mouse, keyboard, shell and your apps. It takes one step, checks the result, then takes the next.</dd>
+        <dd lang="vi">BroBuddy đọc nội dung trên màn hình rồi thao tác bằng chuột, bàn phím, dòng lệnh và các ứng dụng của bạn. Làm xong một bước, BroBuddy kiểm tra kết quả rồi mới sang bước tiếp theo.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">A person approves anything risky</span><span lang="vi">Việc rủi ro phải có người duyệt</span></dt>
+        <dd lang="en">Deleting files, paying, opening the keychain, entering a password: BroBuddy stops and asks. Approve or deny on the computer or from your phone.</dd>
+        <dd lang="vi">Xóa tệp, thanh toán, mở Keychain, nhập mật khẩu: BroBuddy đều dừng lại và hỏi. Bạn đồng ý hoặc từ chối trên máy tính hay từ điện thoại.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật (Secure Input)</span></dt>
+        <dd lang="en">Type a password on your phone and it goes straight into the field on your computer. The AI model never sees it, and it is not written to the logs.</dd>
+        <dd lang="vi">Bạn gõ mật khẩu trên điện thoại, mật khẩu đi thẳng vào ô nhập trên máy tính. Mô hình AI không bao giờ thấy mật khẩu, và nhật ký cũng không ghi lại.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Local voices in Vietnamese and English</span><span lang="vi">Giọng đọc tiếng Việt và tiếng Anh chạy trên máy</span></dt>
+        <dd lang="en">Vietnamese replies are read by “Hải Đăng”, an open-source VieNeu voice. English uses Kokoro. Both run on your computer. Fish Audio is an optional cloud voice.</dd>
+        <dd lang="vi">Câu trả lời tiếng Việt do “Hải Đăng” đọc, một giọng VieNeu mã nguồn mở. Tiếng Anh dùng Kokoro. Cả hai chạy ngay trên máy của bạn. Bạn cũng có thể chọn giọng đọc trực tuyến từ Fish Audio.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Speech recognition on your device</span><span lang="vi">Nhận dạng giọng nói ngay trên thiết bị</span></dt>
+        <dd lang="en">whisper.cpp turns what you say into text on your own hardware.</dd>
+        <dd lang="vi">whisper.cpp chuyển lời bạn nói thành văn bản ngay trên thiết bị của bạn.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Bring your own model</span><span lang="vi">Dùng mô hình của riêng bạn</span></dt>
+        <dd lang="en">Connect any OpenAI-compatible or Anthropic-compatible endpoint. Local routers such as OmniRoute and 9router work, and so does Claude Code.</dd>
+        <dd lang="vi">Kết nối bất kỳ điểm kết nối (endpoint) nào tương thích với OpenAI hoặc Anthropic. Các bộ định tuyến chạy trên máy như OmniRoute và 9router đều dùng được, Claude Code cũng vậy.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Free built-in cloud chat</span><span lang="vi">Có sẵn dịch vụ trò chuyện đám mây miễn phí</span></dt>
+        <dd lang="en">No API key and nothing to set up. Sign in and start.</dd>
+        <dd lang="vi">Không cần khóa API, không phải thiết lập gì thêm. Đăng nhập là dùng được.</dd>
+      </div>
+      <div>
+        <dt><span lang="en">Accounts and chat sync</span><span lang="vi">Tài khoản và đồng bộ trò chuyện</span></dt>
+        <dd lang="en">Sign in with Google or with Apple. Your chats follow you to your other devices.</dd>
+        <dd lang="vi">Đăng nhập bằng Google hoặc Apple. Các cuộc trò chuyện được đồng bộ sang những thiết bị khác của bạn.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="security" class="band" aria-labelledby="secTitle">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span lang="en">Security</span><span lang="vi">Bảo mật</span></p>
+      <h2 id="secTitle"><span lang="en">Anything risky needs a human.</span><span lang="vi">Việc gì rủi ro cũng phải có người quyết định.</span></h2>
+      <p class="lead" lang="en">BroBuddy can click, type and run commands. So the rules for risky steps are simple, and they are always on.</p>
+      <p class="lead" lang="vi">BroBuddy có thể bấm, gõ và chạy lệnh. Vì vậy quy tắc cho các bước rủi ro rất đơn giản và luôn được bật.</p>
+      <p class="small" lang="en">AI makes mistakes. Read each request before you approve it.</p>
+      <p class="small" lang="vi">AI vẫn có thể sai. Hãy đọc kỹ từng yêu cầu trước khi đồng ý.</p>
+    </div>
+    <ul class="rules">
+      <li>
+        <h3><span lang="en">The approval gate</span><span lang="vi">Cổng duyệt</span></h3>
+        <p lang="en">Before a destructive command, a payment, keychain access or a login, BroBuddy pauses and shows exactly what it wants to do. Nothing runs until you answer.</p>
+        <p lang="vi">Trước một lệnh xóa dữ liệu, một khoản thanh toán, lần truy cập Keychain hay đăng nhập, BroBuddy dừng lại và cho bạn thấy chính xác việc sắp làm. Chưa có câu trả lời của bạn thì chưa có gì chạy.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Secure Input</span><span lang="vi">Nhập thông tin bảo mật</span></h3>
+        <p lang="en">You type secrets yourself, into a masked box on your phone or computer. They go to the field that needs them, and never to the AI model or the logs.</p>
+        <p lang="vi">Bạn tự gõ thông tin bí mật vào ô nhập ẩn ký tự, trên điện thoại hoặc máy tính. Thông tin đi thẳng tới ô cần điền, không gửi cho mô hình AI và không ghi vào nhật ký.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Local first</span><span lang="vi">Ưu tiên chạy trên máy</span></h3>
+        <p lang="en">BroBuddy runs on your own computer. The live screen goes from your computer to your own iPhone over your local network or Tailscale, not through BroBuddy servers. Voices and speech recognition run locally.</p>
+        <p lang="vi">BroBuddy chạy trên chính máy tính của bạn. Hình ảnh màn hình trực tiếp đi từ máy tính tới iPhone của bạn qua mạng nội bộ hoặc Tailscale, không qua máy chủ của BroBuddy. Giọng đọc và nhận dạng giọng nói chạy ngay trên máy.</p>
+      </li>
+      <li>
+        <h3><span lang="en">You decide</span><span lang="vi">Bạn là người quyết định</span></h3>
+        <p lang="en">Approve or deny each request on the desktop or from your iPhone. A step you deny does not run.</p>
+        <p lang="vi">Đồng ý hoặc từ chối từng yêu cầu trên máy tính hay trên iPhone. Bước bị từ chối sẽ không được thực hiện.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="soon" aria-labelledby="soonTitle">
+  <div class="wrap">
+    <div class="soon-head">
+      <div class="head">
+        <p class="eyebrow"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></p>
+        <h2 id="soonTitle"><span lang="en">Still on the workbench.</span><span lang="vi">Vẫn đang hoàn thiện.</span></h2>
+        <p class="lead" lang="en">These features are being built. None of them is in the current release.</p>
+        <p class="lead" lang="vi">Các tính năng dưới đây đang được phát triển và chưa có trong bản phát hành hiện tại.</p>
+      </div>
+      <img class="art" src="assets/brand/coffee.png" width="136" height="168" alt="" loading="lazy">
+    </div>
+    <ul class="road">
+      <li>
+        <h3><span lang="en">Prompt-injection firewall</span><span lang="vi">Tường lửa chống lệnh cài cắm (prompt injection)</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">A firewall you can see. It stops instructions hidden in web pages and files, shows a live count of what it blocked, and comes with a public threat model.</p>
+        <p lang="vi">Một tường lửa nhìn thấy được. Tường lửa chặn các chỉ dẫn bị cài trong trang web và tệp, hiển thị số lần đã chặn theo thời gian thực, và đi kèm mô hình mối đe dọa công khai.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Screen-drawing guidance</span><span lang="vi">Vẽ chỉ dẫn lên màn hình</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">BroBuddy points at the right spot instead of clicking for you. <a href="#demo">The preview above</a> shows the idea.</p>
+        <p lang="vi">BroBuddy chỉ đúng chỗ cần bấm thay vì bấm hộ bạn. <a href="#demo">Bản xem trước phía trên</a> minh họa ý tưởng này.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Four-tier model router</span><span lang="vi">Bộ định tuyến mô hình bốn tầng</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Simple commands run instantly on your computer. Everything else goes to a light, normal or hard model, depending on the request.</p>
+        <p lang="vi">Lệnh đơn giản chạy tức thì ngay trên máy. Những việc còn lại được chuyển tới mô hình nhẹ, vừa hoặc mạnh tùy theo yêu cầu.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Watch-and-Learn macros and .buddy packs</span><span lang="vi">Macro Watch-and-Learn và gói .buddy</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Show BroBuddy a routine once and it can repeat it. Community packs install with <code>brobuddy add github:owner/repo</code>.</p>
+        <p lang="vi">Làm mẫu một thao tác một lần, BroBuddy có thể lặp lại. Gói do cộng đồng chia sẻ được cài bằng <code>brobuddy add github:owner/repo</code>.</p>
+      </li>
+      <li>
+        <h3><span lang="en">Ambient helpers</span><span lang="vi">Trợ giúp theo ngữ cảnh</span> <span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span></h3>
+        <p lang="en">Take a screenshot and get its text. Hit a terminal error and get a one-click fix, which still waits for your approval.</p>
+        <p lang="vi">Chụp màn hình là lấy được chữ trong ảnh. Gặp lỗi trong dòng lệnh là có cách sửa chỉ với một cú bấm, và vẫn chờ bạn duyệt.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="download" aria-labelledby="dlTitle">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow"><span lang="en">Download</span><span lang="vi">Tải về</span></p>
+      <h2 id="dlTitle"><span lang="en">Get BroBuddy.</span><span lang="vi">Tải BroBuddy.</span></h2>
+      <p class="lead" lang="en">Free to download. Pick your platform.</p>
+      <p class="lead" lang="vi">Tải miễn phí. Chọn nền tảng của bạn.</p>
+    </div>
+    <div class="hub">
+      <article class="plat" data-plat="mac">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3>Mac</h3>
+        <p lang="en">macOS 13.3 or later. Apple silicon only; Intel Macs are not supported.</p>
+        <p lang="vi">macOS 13.3 trở lên. Chỉ dành cho chip Apple silicon; Mac Intel không được hỗ trợ.</p>
+        <p class="more" lang="en"><a href="guides/install-brobuddy-mac.html">Mac install guide</a></p>
+        <p class="more" lang="vi"><a href="vi/huong-dan-cai-dat.html#mac">Hướng dẫn cài trên Mac</a></p>
+        <a class="btn ghost" href="downloads/BroBuddy.dmg" download><span lang="en">Download BroBuddy.dmg</span><span lang="vi">Tải BroBuddy.dmg</span></a>
+      </article>
+      <article class="plat" data-plat="win">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3>Windows</h3>
+        <p lang="en">Windows 10 or 11, 64-bit. Installs for your user account, with no administrator rights needed.</p>
+        <p lang="vi">Windows 10 hoặc 11, bản 64-bit. Cài cho tài khoản người dùng của bạn, không cần quyền quản trị.</p>
+        <p class="more" lang="en"><a href="guides/install-brobuddy-windows.html">Windows install guide</a> · <a class="nw" href="downloads/Install-BroBuddy.cmd" download>Install-BroBuddy.cmd</a></p>
+        <p class="more" lang="vi"><a href="vi/huong-dan-cai-dat.html#windows">Hướng dẫn cài trên Windows</a> · <a class="nw" href="downloads/Install-BroBuddy.cmd" download>Install-BroBuddy.cmd</a></p>
+        <a class="btn ghost" href="downloads/BroBuddy-Setup.exe" download><span lang="en">Download BroBuddy-Setup.exe</span><span lang="vi">Tải BroBuddy-Setup.exe</span></a>
+      </article>
+      <article class="plat" data-plat="ios">
+        <span class="you"><span lang="en">Your device</span><span lang="vi">Thiết bị của bạn</span></span>
+        <h3><span lang="en">iPhone and iPad</span><span lang="vi">iPhone và iPad</span></h3>
+        <p lang="en">The companion to BroBuddy on your computer. Needs iOS 16.4 or later.</p>
+        <p lang="vi">Ứng dụng dùng kèm với BroBuddy trên máy tính. Cần iOS 16.4 trở lên.</p>
+        <p><span class="soon"><span lang="en">Coming soon</span><span lang="vi">Sắp có</span></span> <span lang="en">TestFlight and the App Store.</span><span lang="vi">TestFlight và App Store.</span></p>
+        <p class="more" data-dl-ipa lang="en"><a href="downloads/BroBuddy.ipa" download>Sideload the IPA</a> (advanced: needs AltStore, SideStore or Sideloadly)</p>
+        <p class="more" data-dl-ipa lang="vi"><a href="downloads/BroBuddy.ipa" download>Cài thủ công (sideload) tệp IPA</a> (nâng cao: cần AltStore, SideStore hoặc Sideloadly)</p>
+      </article>
+    </div>
+    <p class="small dl-meta" data-dl-box hidden><span lang="en">Latest build</span><span lang="vi">Bản mới nhất</span> <code data-dl-version></code></p>
+
+    <div class="two">
+      <div id="install">
+        <h3><span lang="en">Install from the terminal</span><span lang="vi">Cài bằng dòng lệnh</span></h3>
+        <p class="small" lang="en">One line downloads the signed release and installs it.</p>
+        <p class="small" lang="vi">Một dòng lệnh tải bản phát hành đã ký và cài đặt luôn.</p>
+        <span class="cmd-label">macOS · Terminal</span>
+        <div class="cmd" data-copy><code>curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</code></div>
+        <span class="cmd-label">Windows · PowerShell</span>
+        <div class="cmd" data-copy><code>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</code></div>
+        <p class="small" lang="en">Both scripts check the release signature and its SHA-256 before they install anything. Update later with <code>brobuddy update</code>.</p>
+        <p class="small" lang="vi">Cả hai tập lệnh đều kiểm tra chữ ký của bản phát hành và mã SHA-256 trước khi cài. Sau này cập nhật bằng <code>brobuddy update</code>.</p>
+      </div>
+      <div id="verify">
+        <h3><span lang="en">Verify the SHA-256</span><span lang="vi">Kiểm tra mã SHA-256</span></h3>
+        <p class="small" lang="en">Run the command for your file and compare the result with the published hash.</p>
+        <p class="small" lang="vi">Chạy lệnh ứng với tệp của bạn rồi so kết quả với mã băm đã công bố.</p>
+        <span class="cmd-label">macOS · BroBuddy.dmg</span>
+        <div class="cmd" data-copy><code>shasum -a 256 ~/Downloads/BroBuddy.dmg</code></div>
+        <span class="cmd-label" data-dl-shabox="mac" hidden><span lang="en">Published hash</span><span lang="vi">Mã băm đã công bố</span></span>
+        <div class="cmd" data-copy data-dl-shabox="mac" hidden><code data-dl-sha="mac"></code></div>
+        <span class="cmd-label">Windows · BroBuddy-Setup.exe</span>
+        <div class="cmd" data-copy><code>Get-FileHash "$HOME\Downloads\BroBuddy-Setup.exe" -Algorithm SHA256</code></div>
+        <span class="cmd-label" data-dl-shabox="windows" hidden><span lang="en">Published hash</span><span lang="vi">Mã băm đã công bố</span></span>
+        <div class="cmd" data-copy data-dl-shabox="windows" hidden><code data-dl-sha="windows"></code></div>
+        <p class="small" lang="en">The hashes are published with every release in <a href="latest-mac.json">latest-mac.json</a> (<code>dmg_sha256</code>) and <a href="latest-windows.json">latest-windows.json</a> (<code>exe_sha256</code>).</p>
+        <p class="small" lang="vi">Mã băm được công bố theo từng bản phát hành trong <a href="latest-mac.json">latest-mac.json</a> (<code>dmg_sha256</code>) và <a href="latest-windows.json">latest-windows.json</a> (<code>exe_sha256</code>).</p>
+      </div>
+    </div>
+
+    <div class="block" id="uninstall">
+      <h3 class="sub"><span lang="en">Uninstall</span><span lang="vi">Gỡ cài đặt</span></h3>
+      <p class="small" lang="en">Removes the app, background services, the <code>brobuddy</code> command, logs, settings, sign-in and saved keys. It lists everything first and asks before removing anything. Add <code>--keep-data</code> (Mac) or <code>-KeepData</code> (Windows) to keep your settings.</p>
+      <p class="small" lang="vi">Gỡ ứng dụng, các dịch vụ chạy nền, lệnh <code>brobuddy</code>, nhật ký, cài đặt, phiên đăng nhập và các khóa đã lưu. Lệnh liệt kê mọi thứ trước rồi hỏi bạn trước khi xóa. Thêm <code>--keep-data</code> (Mac) hoặc <code>-KeepData</code> (Windows) nếu muốn giữ lại cài đặt.</p>
+      <div class="two">
+        <div>
+          <span class="cmd-label"><span lang="en">Mac and Windows</span><span lang="vi">Mac và Windows</span></span>
+          <div class="cmd" data-copy><code>brobuddy uninstall</code></div>
+          <span class="cmd-label"><span lang="en">Mac, without the brobuddy command</span><span lang="vi">Mac, khi không có lệnh brobuddy</span></span>
+          <div class="cmd" data-copy><code>curl -fsSL https://huy100408.github.io/jarvis-install/uninstall.sh | bash</code></div>
+        </div>
+        <div>
+          <span class="cmd-label"><span lang="en">Windows, without the brobuddy command</span><span lang="vi">Windows, khi không có lệnh brobuddy</span></span>
+          <div class="cmd" data-copy><code>irm https://huy100408.github.io/jarvis-install/uninstall.ps1 | iex</code></div>
+          <p class="small" lang="en">On Windows you can also use Settings, Apps, BroBuddy, Uninstall.</p>
+          <p class="small" lang="vi">Trên Windows, bạn cũng có thể vào Cài đặt (Settings), Ứng dụng (Apps), BroBuddy rồi chọn Gỡ cài đặt (Uninstall).</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding:100px 24px 60px">
-  <div class="wrap" style="max-width:860px;margin:0 auto">
-    <div data-reveal style="text-align:center;margin-bottom:44px">
-      <p class="eyebrow" style="margin-bottom:12px">FREQUENTLY ASKED QUESTIONS</p>
-      <h2 class="h2" style="font-size:clamp(32px,4.2vw,54px)">Everything you need to know.</h2>
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow"><span lang="en">FAQ</span><span lang="vi">Hỏi đáp</span></p>
+      <h2 id="faqTitle"><span lang="en">Questions, answered plainly.</span><span lang="vi">Câu hỏi thường gặp.</span></h2>
+      <img class="art faq-art" src="assets/brand/working.png" width="218" height="164" alt="" loading="lazy">
     </div>
-    <div data-reveal style="display:flex;flex-direction:column;gap:14px">
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">What is JARVIS?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">JARVIS is an autonomous AI desktop assistant designed for macOS and Windows. It combines screen vision, mouse and keyboard automation, local terminal tools, and natural voice conversations into a single desktop application.</p>
+    <div>
+      <details>
+        <summary><span lang="en">Is BroBuddy free?</span><span lang="vi">BroBuddy có miễn phí không?</span></summary>
+        <div>
+          <p lang="en" data-plan="paid">The apps are free to download, and the built-in cloud chat has a free plan: 5 messages a day and 30 a month. Pro &amp; Family costs 300.000đ and removes the limit. The app always shows your current limit.</p>
+          <p lang="vi" data-plan="paid">Ứng dụng tải về miễn phí, và dịch vụ trò chuyện đám mây có sẵn gói miễn phí: 5 tin nhắn mỗi ngày, 30 tin nhắn mỗi tháng. Gói Pro &amp; Gia đình giá 300.000đ, không giới hạn. Ứng dụng luôn hiển thị hạn mức hiện tại của bạn.</p>
+          <p lang="en" data-plan="free">Yes. BroBuddy is free and unlimited right now, with no payment needed.</p>
+          <p lang="vi" data-plan="free">Có. Hiện tại BroBuddy miễn phí và không giới hạn, không cần thanh toán.</p>
+          <p lang="en">If you connect your own model endpoint, you pay that provider directly.</p>
+          <p lang="vi">Nếu kết nối điểm kết nối mô hình riêng, bạn trả phí trực tiếp cho nhà cung cấp đó.</p>
+        </div>
       </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">How does JARVIS safely execute computer actions?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">JARVIS incorporates a Human-in-the-Loop (HITL) Security Gatekeeper. Any destructive shell command, payment, keychain access, or credential request automatically pauses execution and routes an approval prompt to your iPhone or iPad before proceeding.</p>
+      <details>
+        <summary><span lang="en">What data leaves my computer?</span><span lang="vi">Dữ liệu nào rời khỏi máy tính của tôi?</span></summary>
+        <div>
+          <p lang="en">When you ask something, your message, the conversation so far and, when BroBuddy needs to look at the screen, a screenshot and on-screen text go to the AI model that answers. With the built-in cloud chat, that goes through the BroBuddy cloud service. With your own endpoint, it goes straight to the endpoint you chose, which can be on your own machine.</p>
+          <p lang="vi">Khi bạn hỏi, tin nhắn, nội dung cuộc trò chuyện và, khi BroBuddy cần xem màn hình, ảnh chụp cùng chữ trên màn hình được gửi tới mô hình AI để trả lời. Với dịch vụ trò chuyện đám mây có sẵn, dữ liệu đi qua dịch vụ đám mây của BroBuddy. Với điểm kết nối riêng, dữ liệu đi thẳng tới điểm kết nối bạn chọn, và điểm kết nối đó có thể nằm ngay trên máy bạn.</p>
+          <p lang="en">If you sign in, your account stores your email and name, your plan and usage counts. Chat sync, when it is on, stores the text of your messages and BroBuddy's final replies. Passwords typed through Secure Input and the live screen stream are not sent to BroBuddy servers. The full list is in the <a href="terms.html">Privacy Policy</a>.</p>
+          <p lang="vi">Nếu bạn đăng nhập, tài khoản lưu email, tên, gói và số lượt đã dùng. Khi bật đồng bộ, hệ thống lưu phần chữ của tin nhắn và câu trả lời cuối cùng của BroBuddy. Mật khẩu nhập qua ô Nhập thông tin bảo mật và hình ảnh màn hình trực tiếp không được gửi tới máy chủ BroBuddy. Danh sách đầy đủ có trong <a href="terms.html">Chính sách quyền riêng tư</a>.</p>
+          <p lang="en">This website runs no analytics. It keeps one anonymous number: starting a download adds one to the download count.</p>
+          <p lang="vi">Trang web này không dùng công cụ phân tích. Trang chỉ giữ một con số ẩn danh: mỗi lần bạn bắt đầu tải, tổng số lượt tải tăng thêm một.</p>
+        </div>
       </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">How do I install JARVIS on Mac and Windows?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">On macOS (Apple Silicon M-series), download the <code>Jarvis.dmg</code> installer or paste <code>curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash</code> into Terminal. On Windows 10 and 11, run <code>Jarvis-Setup.exe</code> or execute <code>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</code> in PowerShell.</p>
+      <details>
+        <summary><span lang="en">Which AI models can I use?</span><span lang="vi">Dùng được những mô hình AI nào?</span></summary>
+        <div>
+          <p lang="en">BroBuddy comes with a free built-in cloud chat, so you can start without an API key. You can also point it at any OpenAI-compatible or Anthropic-compatible endpoint, including local routers such as OmniRoute and 9router, or use Claude Code.</p>
+          <p lang="vi">BroBuddy có sẵn dịch vụ trò chuyện đám mây miễn phí, nên bạn dùng được ngay mà không cần khóa API. Bạn cũng có thể trỏ tới bất kỳ điểm kết nối nào tương thích với OpenAI hoặc Anthropic, kể cả các bộ định tuyến chạy trên máy như OmniRoute và 9router, hoặc dùng Claude Code.</p>
+        </div>
       </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">Does JARVIS require an API key to get started?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">No. JARVIS includes free built-in AI (DeepSeek V4.1 Flash), so there is nothing to install or link. Sign in with Google and start. <span data-plans-faq>The free plan is 5 messages a day and 30 a month; Pro is unlimited.</span> You can add your own provider key (Anthropic Claude, OpenAI) in Settings at any time.</p>
+      <details>
+        <summary><span lang="en">How do approvals work?</span><span lang="vi">Việc duyệt hoạt động thế nào?</span></summary>
+        <div>
+          <p lang="en">When a step is risky, such as a destructive command, a payment, keychain access or entering a password, BroBuddy pauses and shows the request on your computer and on your iPhone. Choose Approve or Deny. If a secret is needed, use Secure Input so the model never sees it.</p>
+          <p lang="vi">Khi một bước có rủi ro, ví dụ lệnh xóa dữ liệu, thanh toán, truy cập Keychain hay nhập mật khẩu, BroBuddy dừng lại và hiện yêu cầu trên máy tính lẫn iPhone của bạn. Bạn chọn Đồng ý hoặc Từ chối. Nếu cần nhập thông tin bí mật, hãy dùng tính năng Nhập thông tin bảo mật để mô hình không bao giờ thấy thông tin đó.</p>
+        </div>
       </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">How does Vietnamese voice work?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">Choose Vietnamese during setup and enter your name. JARVIS uses that name in Vietnamese assistant replies and speech instead of an English honorific. On a Mac, Vietnamese replies are spoken offline by the free, open-source VieNeu-TTS voice "Hải Đăng"; years, dates, times and prices are read out as Vietnamese words. Optional Camoufox web access and a curated set of read-only public APIs can supply current information without provider keys; fetched content is treated as untrusted data.</p>
+      <details>
+        <summary><span lang="en">Does it run on Windows?</span><span lang="vi">BroBuddy có chạy trên Windows không?</span></summary>
+        <div>
+          <p lang="en">Yes, on 64-bit Windows 10 and 11. Run <code>BroBuddy-Setup.exe</code> or the PowerShell command. It installs for your user account and does not need administrator rights. On a Mac, BroBuddy needs macOS 13.3 or later and Apple silicon; Intel Macs are not supported.</p>
+          <p lang="vi">Có, trên Windows 10 và 11 bản 64-bit. Chạy <code>BroBuddy-Setup.exe</code> hoặc dùng lệnh PowerShell. BroBuddy được cài cho tài khoản người dùng của bạn và không cần quyền quản trị. Với Mac, BroBuddy cần macOS 13.3 trở lên và chip Apple silicon; Mac Intel không được hỗ trợ.</p>
+        </div>
       </details>
-      <details style="padding:22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer">
-        <summary style="font-size:18px;font-weight:600;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center">Can I control my desktop from my iPhone?<span style="color:var(--accent);font-size:20px">+</span></summary>
-        <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:var(--muted)">Yes. You can sideload the JARVIS iOS app (<code>Jarvis.ipa</code>) to view the live desktop screen at 24 fps, dispatch voice commands, approve security prompts, and operate your computer remotely over LAN or Tailscale.</p>
+      <details>
+        <summary><span lang="en">Is there an iPhone app?</span><span lang="vi">Có ứng dụng cho iPhone không?</span></summary>
+        <div>
+          <p lang="en">Yes. The iPhone and iPad app needs iOS 16.4 or later and works as a companion to BroBuddy on your computer: live screen, chat, voice and approvals. TestFlight and App Store releases are coming soon. Until then, if you are comfortable with sideloading, the IPA appears in the <a href="#download">Download section</a> whenever a build is published.</p>
+          <p lang="vi">Có. Ứng dụng cho iPhone và iPad cần iOS 16.4 trở lên, dùng kèm với BroBuddy trên máy tính: xem màn hình trực tiếp, trò chuyện, giọng nói và duyệt yêu cầu. Bản TestFlight và App Store sắp ra mắt. Trong lúc chờ, nếu đã quen sideload, bạn có thể lấy tệp IPA ở <a href="#download">mục Tải về</a> mỗi khi có bản dựng được đăng.</p>
+        </div>
+      </details>
+      <details>
+        <summary><span lang="en">How do I uninstall it?</span><span lang="vi">Gỡ BroBuddy như thế nào?</span></summary>
+        <div>
+          <p lang="en">Run <code>brobuddy uninstall</code>. It lists everything first and asks before removing anything. The other <a href="#uninstall">uninstall commands</a> are in the Download section. Uninstalling does not delete your cloud account; to do that, open the iPhone app and choose Account, then Delete Account.</p>
+          <p lang="vi">Chạy <code>brobuddy uninstall</code>. Lệnh này liệt kê mọi thứ trước rồi hỏi bạn trước khi xóa. Các <a href="#uninstall">lệnh gỡ cài đặt</a> khác nằm ở mục Tải về. Gỡ ứng dụng không xóa tài khoản trên đám mây; muốn xóa tài khoản, mở ứng dụng iPhone, chọn Tài khoản rồi Xóa tài khoản.</p>
+        </div>
       </details>
     </div>
   </div>
 </section>
 
-<section style="position:relative;padding:160px 24px 120px;text-align:center;overflow:hidden">
-  <div style="position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-40%);background:radial-gradient(circle,rgba(var(--accent-rgb),.18),transparent 60%);pointer-events:none"></div>
-  <div data-reveal style="position:relative;display:flex;flex-direction:column;align-items:center;gap:28px">
-    <h2 style="margin:0;font-size:clamp(44px,7vw,96px);font-weight:600;letter-spacing:-.045em;line-height:.95"><span id="greeting">Good evening.</span><br><span style="color:var(--dim)">How can I help?</span></h2>
-    <a href="#install" class="btn-accent" style="padding:16px 30px;font-size:17px;box-shadow:0 10px 50px rgba(var(--accent-rgb),.4)">Download JARVIS</a>
-  </div>
-</section>
+</main>
 
-<footer style="border-top:1px solid rgba(255,255,255,.06);padding:28px 24px">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:13px;color:var(--dim)">
-    <span style="letter-spacing:.28em;color:var(--muted)">JARVIS</span>
-    <span style="display:flex;flex-wrap:wrap;gap:8px 18px">
-      <a href="guides/install-jarvis-mac.html" style="color:var(--muted)">Install on Mac</a>
-      <a href="guides/install-jarvis-windows.html" style="color:var(--muted)">Install on Windows</a>
-      <a href="vi/" hreflang="vi" lang="vi" style="color:var(--muted)">Tiếng Việt</a>
-      <a href="vi/huong-dan-cai-dat.html" hreflang="vi" lang="vi" style="color:var(--muted)">Hướng dẫn cài đặt</a>
-      <a href="terms.html" style="color:var(--muted)">Terms & Privacy</a>
-    </span>
-    <span id="footVersion">Self-hosted on your Mac or Windows PC</span>
+<footer class="foot">
+  <div class="wrap">
+    <nav data-attr="aria-label" data-en="Footer" data-vi="Chân trang" aria-label="Footer">
+      <a href="terms.html"><span lang="en">Terms &amp; Privacy</span><span lang="vi">Điều khoản &amp; Quyền riêng tư</span></a>
+      <a lang="en" href="guides/install-brobuddy-mac.html">Mac guide</a>
+      <a lang="en" href="guides/install-brobuddy-windows.html">Windows guide</a>
+      <a lang="vi" href="vi/huong-dan-cai-dat.html#mac">Hướng dẫn cho Mac</a>
+      <a lang="vi" href="vi/huong-dan-cai-dat.html#windows">Hướng dẫn cho Windows</a>
+      <a href="https://github.com/huy100408/jarvis-install" rel="noopener">GitHub</a>
+      <a href="mailto:huy73213@gmail.com?subject=BroBuddy%20feedback"><span lang="en">Feedback</span><span lang="vi">Góp ý</span></a>
+    </nav>
+    <span>© 2026 Brian Nguyen</span>
   </div>
 </footer>
-</div>
 
-<script>
-(() => {
-  const INSTALL = 'curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash';
-  const THEMES = [
-    { name: 'Cyan Arc', hex: '#38bdf8' },
-    { name: 'Apple Titanium', hex: '#d9dce3' },
-    { name: 'Mark VII', hex: '#ff453a' },
-    { name: 'Obsidian', hex: '#a78bfa' },
-    { name: 'Matrix Emerald', hex: '#30d158' }
-  ];
-  const REQS = [
-    { name: 'Mac', title: 'Apple Silicon Mac', tag: 'REQUIRED',
-      body: 'JARVIS runs only on Macs with an M-series chip. The installer stops if it detects an Intel Mac. If the check below prints arm64, you are good.',
-      cmds: [['CHECK', 'uname -m']] },
-    { name: 'Homebrew', title: 'Homebrew', tag: 'REQUIRED IF PYTHON OR NODE IS MISSING',
-      body: 'The installer uses Homebrew to fetch Python 3.12 and Node.js when they are not already on your Mac. If you already have both, you can skip this.',
-      cmds: [['CHECK', 'brew --version'], ['INSTALL', '/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"']] },
-    { name: 'Python 3.12', title: 'Python 3.12', tag: 'AUTO-INSTALLED',
-      body: 'Runs the agent and the local server. If Homebrew is present, the installer adds it for you. You can also install it yourself ahead of time.',
-      cmds: [['CHECK', 'python3.12 --version'], ['INSTALL', 'brew install python@3.12']] },
-    { name: 'Node.js', title: 'Node.js', tag: 'AUTO-INSTALLED',
-      body: 'Runs the AI bridge on port 20128. Same as Python: the installer adds it through Homebrew if it is missing.',
-      cmds: [['CHECK', 'node --version'], ['INSTALL', 'brew install node']] },
-    { name: 'Permissions', title: 'Screen Recording & Accessibility', tag: 'AFTER INSTALL',
-      body: 'JARVIS needs to see the screen and control the mouse and keyboard. Turn on both for Jarvis in System Settings → Privacy & Security when macOS asks.',
-      cmds: [['OPEN SCREEN RECORDING', 'open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"'], ['OPEN ACCESSIBILITY', 'open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"']] },
-    { name: 'iPhone', title: 'iPhone companion', tag: 'OPTIONAL',
-      body: 'To use your iPhone or iPad, sideload Jarvis.ipa with AltStore, SideStore or Sideloadly. Your phone and Mac need the same network or Tailscale. In the app, enter your Mac’s IP with port 20129 and your auth token.',
-      cmds: [['FIND YOUR MAC’S IP', 'ipconfig getifaddr en0']] }
-  ];
-  let sha = '';
-  const term = () => [
-    ['Downloading JARVIS...', '#a3abb8'],
-    [sha ? `Verifying sha256 ${sha.slice(0, 8)}…${sha.slice(-7)}  ✓` : 'Verifying sha256  ✓', '#a3abb8'],
-    ['Installing jarvis-core, jarvis-server, jarvis-bridge', '#a3abb8'],
-    ['Bridge listening on 127.0.0.1:20128', '#a3abb8'],
-    ['Server listening on 0.0.0.0:20129', '#a3abb8'],
-    ['Installed /Applications/Jarvis.app', '#a3abb8'],
-    ['✓ JARVIS is ready. Opening Jarvis.app', 'ACCENT']
-  ];
-
-  const $ = s => document.querySelector(s);
-  const $$ = s => [...document.querySelectorAll(s)];
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const rgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const store = {
-    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
-  };
-
-  // ---- copy ----
-  async function copyText(text) {
-    try { await navigator.clipboard.writeText(text); return true; } catch {}
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand('copy'); } catch {}
-    ta.remove(); return ok;
-  }
-  function flash(btn, ok, ms = 1600) {
-    const old = btn.dataset.label || (btn.dataset.label = btn.textContent);
-    btn.textContent = ok ? 'Copied' : 'Press ⌘C';
-    clearTimeout(btn._t); btn._t = setTimeout(() => (btn.textContent = old), ms);
-  }
-  document.querySelectorAll('[data-copy]').forEach(btn =>
-    btn.addEventListener('click', async () => flash(btn, await copyText(btn.dataset.copy))));
-  $('#copyInstallWin').addEventListener('click', async e => {
-    try { await navigator.clipboard.writeText($('#installCmdWin').textContent); } catch (err) { return; }
-    e.target.textContent = 'Copied';
-    setTimeout(() => { e.target.textContent = 'Copy'; }, 1800);
-  });
-  fetch('latest-windows.json', { cache: 'no-store' }).then(r => r.json()).then(w => {
-    if (w.sha256) $('#dlWinSha').textContent = `sha256 ${w.sha256.slice(0, 8)}…${w.sha256.slice(-7)}`;
-    if (w.exe_sha256) $('#dlExeSha').textContent = `sha256 ${w.exe_sha256.slice(0, 8)}…${w.exe_sha256.slice(-7)}`;
-  }).catch(() => {});
-  fetch('latest-mac.json', { cache: 'no-store' }).then(r => r.json()).then(m => {
-    if (m.dmg_sha256) $('#dlDmgSha').textContent = `sha256 ${m.dmg_sha256.slice(0, 8)}…${m.dmg_sha256.slice(-7)}`;
-  }).catch(() => {});
-  $('#copyInstall').addEventListener('click', async e => {
-    const btn = e.currentTarget, ok = await copyText(INSTALL);
-    if (!ok) getSelection().selectAllChildren($('#installCmd'));
-    flash(btn, ok, 1800);
-  });
-
-  // ---- theme ----
-  let theme = store.get('jarvis-accent');
-  if (!THEMES.some(t => t.name === theme)) theme = THEMES[0].name;
-  const hex = () => THEMES.find(t => t.name === theme).hex;
-  const themeList = $('#themeList');
-  THEMES.forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'theme-btn';
-    b.innerHTML = `<span style="background:${t.hex};box-shadow:0 0 10px ${t.hex}"></span>${t.name}`;
-    b.addEventListener('click', () => { theme = t.name; store.set('jarvis-accent', theme); applyTheme(); });
-    themeList.appendChild(b);
-  });
-  function applyTheme() {
-    const h = hex(), s = document.documentElement.style;
-    s.setProperty('--accent', h); s.setProperty('--accent-rgb', rgb(h).join(','));
-    [...themeList.children].forEach((b, i) => b.setAttribute('aria-pressed', THEMES[i].name === theme));
-    $$('[data-accent-line]').forEach(el => (el.style.color = h));
-  }
-  applyTheme();
-
-  // ---- requirements ----
-  let ri = 0; const done = {};
-  const tabs = $('#reqTabs');
-  REQS.forEach((r, i) => {
-    const b = document.createElement('button');
-    b.className = 'tab'; b.setAttribute('role', 'tab');
-    b.innerHTML = `<span></span>${r.name}`;
-    b.addEventListener('click', () => { ri = i; renderReq(); });
-    tabs.appendChild(b);
-  });
-  function renderReq() {
-    const r = REQS[ri];
-    [...tabs.children].forEach((b, i) => { b.setAttribute('aria-selected', i === ri); b.classList.toggle('done', !!done[i]); });
-    $('#reqTitle').textContent = r.title; $('#reqTag').textContent = r.tag; $('#reqBody').textContent = r.body;
-    const box = $('#reqCmds'); box.textContent = '';
-    r.cmds.forEach(([label, cmd]) => {
-      const el = document.createElement('div'); el.className = 'cmd';
-      el.innerHTML = '<div class="cmd-head"><span></span><button class="btn-copy-sm">Copy</button></div><code></code>';
-      el.querySelector('span').textContent = label; el.querySelector('code').textContent = cmd;
-      const btn = el.querySelector('button');
-      btn.addEventListener('click', async () => flash(btn, await copyText(cmd)));
-      box.appendChild(el);
-    });
-    $('#reqCount').textContent = `${REQS.filter((_, i) => done[i]).length} of ${REQS.length} checked`;
-    const db = $('#reqDone'), on = !!done[ri];
-    db.style.background = on ? 'rgba(48,209,88,.12)' : 'transparent';
-    db.firstElementChild.style.background = on ? '#30d158' : 'rgba(255,255,255,.12)';
-    db.lastElementChild.textContent = on ? 'Checked' : 'I have this';
-    db.setAttribute('aria-pressed', on);
-    $('#reqNext').textContent = ri < REQS.length - 1 ? `Next: ${REQS[ri + 1].name} →` : 'Go to install ↓';
-  }
-  $('#reqDone').addEventListener('click', () => { done[ri] = !done[ri]; renderReq(); });
-  $('#reqNext').addEventListener('click', () => {
-    done[ri] = true;
-    if (ri === REQS.length - 1) {
-      const el = $('#term');
-      scrollTo({ top: el.getBoundingClientRect().top + scrollY - 120, behavior: reduced ? 'auto' : 'smooth' });
-    } else ri++;
-    renderReq();
-  });
-  renderReq();
-
-  // ---- live release info ----
-  fetch('latest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(info => {
-    if (!info.file || !info.version) return;
-    sha = info.sha256 || '';
-    const short = info.version.split('-')[0];
-    const date = short.split('.').slice(0, 3).join('.');
-    $('#dlMac').href = info.file;
-    $('#dlMac').setAttribute('download', '');
-    $('#dlMacName').textContent = `jarvis-${short} · .tar.gz`;
-    if (sha) $('#dlMacSha').textContent = `sha256 ${sha.slice(0, 8)}…${sha.slice(-7)}`;
-    $('#buildBadge').textContent = `Build ${date} for Apple Silicon`;
-    $('#footVersion').textContent = `Self-hosted on your Mac or Windows PC · v${short}`;
-  }).catch(() => {});
-  fetch('downloads/Jarvis.ipa', { method: 'HEAD' }).then(r => { if (!r.ok) throw 0; }).catch(() => {
-    const a = $('#dlIpa'); a.removeAttribute('href'); a.removeAttribute('download');
-    a.style.opacity = .55; a.style.cursor = 'default';
-    a.querySelector('.mono').textContent = 'Coming soon';
-  });
-
-  // ---- greeting ----
-  const hr = new Date().getHours();
-  $('#greeting').textContent = hr < 5 || hr >= 18 ? 'Good evening.' : hr < 12 ? 'Good morning.' : 'Good afternoon.';
-
-  // ---- intro + reveals ----
-  $$('[data-intro]').forEach(el => setTimeout(() => el.classList.add('shown'), reduced ? 0 : 200 + el.dataset.intro * 130));
-  const reveals = $$('[data-reveal]');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('shown'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -10% 0px' });
-    reveals.forEach(el => io.observe(el));
-  } else reveals.forEach(el => el.classList.add('shown'));
-
-  // ---- voice bars ----
-  const barEls = [];
-  for (let i = 0; i < 12; i++) {
-    const b = document.createElement('span');
-    b.style.cssText = 'width:3px;border-radius:2px;background:var(--accent);height:6px';
-    $('#bars').appendChild(b); barEls.push(b);
-  }
-
-  // ---- sphere ----
-  const N = 900, pts = [];
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
-    pts.push([Math.cos(th) * r, y, Math.sin(th) * r, Math.random()]);
-  }
-  const canvas = $('#sphere'), ctx = canvas.getContext('2d');
-  function drawSphere(t, hp) {
-    const dpr = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight;
-    if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-    const [r, g, b] = rgb(hex());
-    const R = Math.min(w, h) * (0.34 + hp * 0.5), cx = w / 2, cy = h * 0.5 + hp * h * 0.1;
-    const grd = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.5);
-    grd.addColorStop(0, `rgba(${r},${g},${b},${0.16 * (1 - hp)})`); grd.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
-    const ay = t * 0.12 + hp * 2.2, ax = 0.35 + Math.sin(t * 0.2) * 0.08;
-    const cyA = Math.cos(ay), syA = Math.sin(ay), cxA = Math.cos(ax), sxA = Math.sin(ax), spread = 1 + hp * 0.9;
-    for (const p of pts) {
-      const br = 1 + Math.sin(t * 1.6 + p[3] * 12) * 0.02 + p[3] * hp * 0.8;
-      const x = p[0] * br, y = p[1] * br, z = p[2] * br;
-      const x1 = x * cyA - z * syA, z1 = x * syA + z * cyA;
-      const y2 = y * cxA - z1 * sxA, z2 = y * sxA + z1 * cxA;
-      const s = 2.6 / (2.6 + z2), depth = (1 - z2) / 2;
-      ctx.fillStyle = `rgba(${r},${g},${b},${(0.15 + depth * 0.85) * (1 - hp * 0.85)})`;
-      const sz = 0.6 + depth * 1.4;
-      ctx.fillRect(cx + x1 * R * s * spread - sz / 2, cy + y2 * R * s * spread - sz / 2, sz, sz);
-    }
-  }
-
-  // ---- terminal ----
-  let termN = 0, termStarted = false;
-  function startTerm() {
-    termStarted = true;
-    const lines = $('#termLines');
-    const tick = () => {
-      const all = term();
-      if (termN >= all.length) { $('#termCursor').style.display = 'none'; return; }
-      const [text, color] = all[termN++];
-      const d = document.createElement('div');
-      d.style.whiteSpace = 'pre-wrap'; d.textContent = text;
-      if (color === 'ACCENT') { d.dataset.accentLine = ''; d.style.color = hex(); } else d.style.color = color;
-      lines.appendChild(d);
-      setTimeout(tick, reduced ? 0 : 520);
-    };
-    setTimeout(tick, reduced ? 0 : 700);
-  }
-
-  // ---- frame loop ----
-  const sm = { hero: 0, reveal: 0, feat: 0 };
-  const L = (k, v, f = 0.12) => (sm[k] += (v - sm[k]) * (reduced ? 1 : f));
-  const hero = $('#top'), heroText = $('#heroText'), hint = $('#scrollHint');
-  const rvSec = $('#reveal'), win = $('#revealWin'), rTitle = $('#revealTitle');
-  const steps = $$('[data-step]'), vis = $$('[data-vis]'), fv = $('#featVis'), fs = $('#featSteps'), bar = $('#featBar');
-  let active = 0, stacked = null;
-  const t0 = performance.now();
-  function frame() {
-    const vh = innerHeight, t = (performance.now() - t0) / 1000;
-    const hrc = hero.getBoundingClientRect();
-    const hp = L('hero', clamp(-hrc.top / hrc.height));
-    heroText.style.transform = `translateY(${hp * -120}px) scale(${1 - hp * 0.08})`;
-    heroText.style.opacity = 1 - ease(clamp(hp * 1.6));
-    hint.style.opacity = 1 - clamp(hp * 4);
-    if (hrc.bottom > 0) drawSphere(reduced ? 0 : t, hp);
-
-    const rv = rvSec.getBoundingClientRect();
-    const rp = L('reveal', clamp((vh - rv.top) / rv.height), 0.1);
-    const k = ease(clamp((rp - 0.15) / 0.5));
-    win.style.transform = `rotateX(${(1 - k) * 32}deg) scale(${0.78 + k * 0.22}) translateY(${(1 - k) * 80}px)`;
-    win.style.opacity = clamp(0.2 + k * 1.2);
-    rTitle.style.opacity = clamp((rp - 0.08) * 5) * (1 - clamp((rp - 0.82) * 6));
-    rTitle.style.transform = `translateY(${(1 - clamp((rp - 0.08) * 4)) * 30}px)`;
-
-    const st = fs.offsetTop > fv.offsetTop + 10;
-    if (st !== stacked) {
-      stacked = st;
-      fv.style.height = st ? 'min(44vh,400px)' : 'min(72vh,580px)';
-      fv.style.top = st ? '76px' : '96px';
-      steps.forEach(s => { s.style.minHeight = st ? '70vh' : '78vh'; s.style.justifyContent = st ? 'flex-end' : 'center'; s.style.paddingBottom = st ? '8vh' : '0'; });
-    }
-    const th = stacked ? 0.85 : 0.55;
-    let a = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * th) a = i; });
-    if (a !== active) {
-      active = a;
-      steps.forEach((s, i) => s.classList.toggle('on', i === a));
-      vis.forEach((v, i) => {
-        v.classList.toggle('on', i === a);
-        v.style.transform = i === a ? '' : `translateY(${i < a ? -30 : 30}px) scale(.97)`;
-      });
-    }
-    const f0 = steps[0].getBoundingClientRect().top, f1 = steps[steps.length - 1].getBoundingClientRect().bottom;
-    bar.style.width = L('feat', clamp((vh * th - f0) / (f1 - f0))) * 100 + '%';
-    if (active === 0) barEls.forEach((b, i) => {
-      const amp = reduced ? 0.4 : Math.abs(Math.sin(t * 5 + i * 0.7) * Math.cos(t * 2.3 + i * 0.4));
-      b.style.height = 6 + amp * 30 + 'px'; b.style.opacity = 0.45 + amp * 0.55;
-    });
-
-    if (!termStarted && $('#term').getBoundingClientRect().top < vh * 0.7) startTerm();
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
-<script>
-// Phone menu: opens a sheet under the nav bar; closes on link tap, outside tap, Esc or scroll.
-(function () {
-  var btn = document.getElementById('menuBtn'), sheet = document.getElementById('menuSheet');
-  if (!btn || !sheet) return;
-  function set(open) {
-    sheet.hidden = !open;
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  }
-  btn.addEventListener('click', function () { set(sheet.hidden); });
-  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('click', function (e) { if (!sheet.hidden && !e.target.closest('nav')) set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { set(false); btn.focus(); } });
-  var y0 = 0;
-  addEventListener('scroll', function () { if (!sheet.hidden && Math.abs(scrollY - y0) > 80) set(false); if (sheet.hidden) y0 = scrollY; }, { passive: true });
-  matchMedia('(min-width:561px)').addEventListener('change', function (m) { if (m.matches) set(false); });
-
-  // In-page links: the install terminal grows while the page scrolls past it, so a plain
-  // anchor jump can land short. Scroll, then re-aim once the scroll settles.
-  var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
-    var target = a.getAttribute('href') === '#top' ? document.getElementById('top') : document.querySelector(a.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    history.pushState(null, '', a.getAttribute('href'));
-    var tries = 0;
-    (function go() {
-      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
-      var last = -1, still = 0, t = setInterval(function () {
-        still = Math.abs(scrollY - last) < 1 ? still + 1 : 0; last = scrollY;
-        if (still < 3) return;
-        clearInterval(t);
-        var off = target.getBoundingClientRect().top - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
-        if (Math.abs(off) > 4 && ++tries < 4) go();
-      }, 60);
-    })();
-  });
-})();
-</script>
-<script src="assets/terms-gate.js"></script>
-<script src="assets/downloads.js"></script>
-<script src="assets/config.js"></script>
+<script src="assets/site.js" defer></script>
+<script src="assets/mascot.js" defer></script>
+<script src="assets/demo.js" defer></script>
+<script src="assets/terms-gate.js" defer></script>
+<script src="assets/downloads.js" defer></script>
+<script src="assets/config.js" defer></script>
 </body>
 </html>

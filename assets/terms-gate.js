@@ -1,20 +1,25 @@
 // Download gate: before any <a download> link starts a download, show the Terms of Service
 // and Privacy Policy (terms.md at the site root) and require the visitor to accept them.
 // Pages with <div id="termsDoc"> just render the terms (terms.html).
+// The dialog and the rendered terms are styled by site.css (.tg, .tg-body, .legal).
 (function () {
   'use strict';
-  var KEY = 'jarvis.termsAccepted';
+  var KEY = 'brobuddy.termsAccepted';
   var root = new URL('../', document.currentScript.src);
-  var vi = (document.documentElement.lang || '').slice(0, 2) === 'vi';
-  var T = vi ? {
-    eyebrow: 'TRƯỚC KHI TẢI XUỐNG', title: 'Điều khoản dịch vụ và Chính sách quyền riêng tư',
-    check: 'Tôi đã đọc và đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư.',
-    ok: 'Đồng ý và tải xuống', cancel: 'Hủy', fail: 'Không tải được điều khoản. Hãy thử lại.'
-  } : {
-    eyebrow: 'BEFORE YOU DOWNLOAD', title: 'Terms of Service and Privacy Policy',
-    check: 'I have read and agree to the Terms of Service and Privacy Policy.',
-    ok: 'Agree and download', cancel: 'Cancel', fail: 'Could not load the terms. Please try again.'
+  // Read at use time, so the dialog follows the page's language switch.
+  var TEXT = {
+    vi: {
+      eyebrow: 'TRƯỚC KHI TẢI XUỐNG', title: 'Điều khoản dịch vụ và Chính sách quyền riêng tư',
+      check: 'Tôi đã đọc và đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư.',
+      ok: 'Đồng ý và tải xuống', cancel: 'Hủy', fail: 'Không tải được điều khoản. Hãy thử lại.'
+    },
+    en: {
+      eyebrow: 'BEFORE YOU DOWNLOAD', title: 'Terms of Service and Privacy Policy',
+      check: 'I have read and agree to the Terms of Service and Privacy Policy.',
+      ok: 'Agree and download', cancel: 'Cancel', fail: 'Could not load the terms. Please try again.'
+    }
   };
+  function T() { return TEXT[(document.documentElement.lang || '').slice(0, 2) === 'vi' ? 'vi' : 'en']; }
   var store = {
     get: function () { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } },
     set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
@@ -59,30 +64,9 @@
 
   var doc = document.getElementById('termsDoc');
   if (doc) {
-    terms.then(function (t) { doc.textContent = ''; render(t.md, doc); }, function () { doc.textContent = T.fail; });
+    terms.then(function (t) { doc.textContent = ''; render(t.md, doc); }, function () { doc.textContent = T().fail; });
     return;
   }
-
-  var css = document.createElement('style');
-  css.textContent =
-    '.tg{position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - 32px));height:min(88vh,860px);max-width:none;max-height:none;padding:0;' +
-    'border:1px solid rgba(255,255,255,.14);border-radius:14px;background:#0a0d13;color:#e8edf3;display:flex;flex-direction:column;overflow:hidden;font-family:Geist,system-ui,sans-serif}' +
-    '.tg:not([open]){display:none}.tg::backdrop{background:rgba(2,4,8,.85)}' +
-    '.tg header{padding:20px 24px 12px;border-bottom:1px solid rgba(255,255,255,.08)}' +
-    '.tg header p{margin:0 0 4px;font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.16em;color:#7ee7ff}' +
-    '.tg header h2{margin:0;font-size:20px;line-height:1.3}' +
-    '.tg-body{flex:1;overflow:auto;padding:8px 24px 16px;font-size:14px;line-height:1.6;color:#c4ccd6}' +
-    '.tg-body p,.tg-body li{font-size:14px;line-height:1.6;color:#c4ccd6;margin:0 0 10px}' +
-    '.tg-body h2{font-size:18px;color:#fff;margin:12px 0 10px}.tg-body h3{font-size:15px;color:#fff;margin:20px 0 6px}' +
-    '.tg-body a{color:#7ee7ff}.tg-body ul{padding-left:20px}.tg-ver{font:12px "Geist Mono",ui-monospace,monospace;color:#8892a0}' +
-    '.tg footer{padding:14px 24px 18px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-wrap:wrap;gap:12px;align-items:center}' +
-    '.tg label{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#e8edf3;cursor:pointer}' +
-    '.tg input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#7ee7ff}' +
-    '.tg button{min-height:44px;padding:0 20px;border-radius:10px;font:600 14px Geist,system-ui,sans-serif;cursor:pointer}' +
-    '.tg .tg-ok{border:0;background:#fff;color:#05070b;margin-left:auto}.tg .tg-ok:disabled{opacity:.4;cursor:not-allowed}' +
-    '.tg .tg-no{border:1px solid rgba(255,255,255,.2);background:transparent;color:#e8edf3}' +
-    '.tg button:focus-visible,.tg input:focus-visible{outline:2px solid #7ee7ff;outline-offset:2px}';
-  document.head.appendChild(css);
 
   function startDownload(link) {
     var a = document.createElement('a');
@@ -95,14 +79,14 @@
     dlg.className = 'tg';
     dlg.setAttribute('aria-labelledby', 'tgTitle');
     var head = document.createElement('header'), eb = document.createElement('p'), h = document.createElement('h2');
-    eb.textContent = T.eyebrow; h.id = 'tgTitle'; h.textContent = T.title;
+    eb.textContent = T().eyebrow; h.id = 'tgTitle'; h.textContent = T().title;
     head.append(eb, h);
     var body = document.createElement('div'); body.className = 'tg-body'; body.tabIndex = 0; body.textContent = '…';
     var foot = document.createElement('footer'), label = document.createElement('label'), check = document.createElement('input');
-    check.type = 'checkbox'; label.append(check, document.createTextNode(' ' + T.check));
+    check.type = 'checkbox'; label.append(check, document.createTextNode(' ' + T().check));
     var no = document.createElement('button'), ok = document.createElement('button');
     no.type = ok.type = 'button'; no.className = 'tg-no'; ok.className = 'tg-ok';
-    no.textContent = T.cancel; ok.textContent = T.ok; ok.disabled = true;
+    no.textContent = T().cancel; ok.textContent = T().ok; ok.disabled = true;
     foot.append(label, no, ok);
     dlg.append(head, body, foot);
     document.body.appendChild(dlg);
@@ -116,7 +100,7 @@
     terms.then(function (t) {
       version = t.version; body.textContent = ''; render(t.md, body);
       ok.disabled = !(check.checked && version);
-    }, function () { body.textContent = T.fail; });
+    }, function () { body.textContent = T().fail; });
     dlg.showModal();
     check.focus();
   }

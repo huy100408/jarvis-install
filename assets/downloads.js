@@ -5,12 +5,44 @@
   'use strict';
   var URL_ = 'https://okltmpxuhjkdfudnoiis.supabase.co', KEY = 'sb_publishable_092FdlsfnmdUpdKMlalydQ_kfIjr4U8';
   var H = { apikey: KEY, Authorization: 'Bearer ' + KEY };
-  var PLATFORM = { 'Jarvis.dmg': 'mac', 'Jarvis-Setup.exe': 'windows', 'Install-Jarvis.cmd': 'windows_cmd', 'Jarvis.ipa': 'ios' };
-  var lang = (document.documentElement.lang || 'en').slice(0, 2) === 'vi' ? 'vi-VN' : 'en-US';
+  var PLATFORM = { 'BroBuddy.dmg': 'mac', 'BroBuddy-Setup.exe': 'windows', 'Install-BroBuddy.cmd': 'windows_cmd', 'BroBuddy.ipa': 'ios' };
   var counts = null;
+  var root = new URL('../', document.currentScript.src);   // site root, also from vi/ and guides/
+  function all(sel, fn) { document.querySelectorAll(sel).forEach(fn); }
+
+  // Release pointers written by scripts/build_release.py:
+  //   latest.json {version, file, sha256}, latest-mac.json {dmg_sha256}, latest-windows.json {sha256, exe_sha256}
+  function pointer(name, fn) {
+    fetch(new URL(name, root), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) fn(j); })
+      .catch(function () {});
+  }
+  function sha(platform, value) {
+    if (!/^[0-9a-f]{64}$/i.test(value || '')) return;
+    all('[data-dl-sha="' + platform + '"]', function (el) { el.textContent = value; });
+    all('[data-dl-shabox="' + platform + '"]', function (el) { el.hidden = false; });
+  }
+  pointer('latest.json', function (j) {
+    if (!j.version) return;
+    all('[data-dl-version]', function (el) {
+      el.textContent = String(j.version).split('-')[0];
+      var box = el.closest('[data-dl-box]'); if (box) box.hidden = false;
+    });
+  });
+  pointer('latest-mac.json', function (j) { sha('mac', j.dmg_sha256); });
+  pointer('latest-windows.json', function (j) { sha('windows', j.exe_sha256); });
+  // The IPA is only listed while a build is published.
+  if (document.querySelector('[data-dl-ipa]')) {
+    all('[data-dl-ipa]', function (el) { el.hidden = true; });
+    fetch(new URL('downloads/BroBuddy.ipa', root), { method: 'HEAD' })
+      .then(function (r) { if (r.ok) all('[data-dl-ipa]', function (el) { el.hidden = false; }); })
+      .catch(function () {});
+  }
 
   function paint() {
     if (!counts) return;
+    var lang = (document.documentElement.lang || 'en').slice(0, 2) === 'vi' ? 'vi-VN' : 'en-US';
     var total = 0;
     for (var k in counts) total += counts[k];
     document.querySelectorAll('[data-dl-total]').forEach(function (el) {
@@ -33,6 +65,7 @@
       paint();
     })
     .catch(function () {});   // offline or blocked: the page just shows no counter
+  document.addEventListener('brobuddy:lang', paint);
 
   // Bubble phase: the terms gate (capture phase) cancels the first click until the terms
   // are accepted, then starts the download with its own click, which lands here.
