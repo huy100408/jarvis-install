@@ -1,5 +1,6 @@
 {
- "version": "2026.12.07.1512-ee2272e4",
- "file": "releases/jarvis-2026.12.07.1512-ee2272e4.tar.gz",
- "sha256": "504807b0bb826db758baacf444ae64239efc2cc2b3436b608435870a814a7a43"
+ "version": "2026.12.13.0839-3f23a0f5",
+ "file": "releases/brobuddy-2026.12.13.0839-3f23a0f5.tar.gz",
+ "sha256": "34037ac429b18a63ad9932b64000a40ca9e1b98afc91927293f7b28b9fc85c27",
+ "commit": "3f23a0f5f499aa25cafa04ac0ec2be7b3e513c50"
 }

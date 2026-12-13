@@ -1,6 +1,7 @@
 {
- "version": "2026.12.07.1512-ee2272e4-win",
- "file": "releases/jarvis-windows-2026.12.07.1512-ee2272e4-win.zip",
- "sha256": "21c0c71bec9efe41cfbd5a97e94f91d2eafb3dd1f5bb891cf6a4ca2f53b6a525",
- "exe_sha256": "1e87092eb9fc43aed94cbd878208f963bf5744868ba0497c97dcc9e04318b994"
+ "version": "2026.12.13.0839-3f23a0f5-win",
+ "file": "releases/brobuddy-windows-2026.12.13.0839-3f23a0f5-win.zip",
+ "sha256": "2900bfe4c2dafa3cdccbea1d4ee710ff190cde23168fee2a74c4eb6639d8eef5",
+ "commit": "3f23a0f5f499aa25cafa04ac0ec2be7b3e513c50",
+ "exe_sha256": "0310169533348d2d0a3504bfd9119ca8eadfbe646cfa665b3d6bb442f427aca1"
 }
