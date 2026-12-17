@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="0eaT-yYGF56r9P5nDzxKtPU4tmOkKDHQwNYFPlMa94U">
 <title data-en="BroBuddy — Your Cute Local-First AI Desktop Companion" data-vi="BroBuddy — Trợ lý AI dễ thương, chạy ngay trên máy tính của bạn">BroBuddy — Your Cute Local-First AI Desktop Companion</title>
-<meta name="description" data-attr="content" data-en="BroBuddy is a local-first AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, and anything risky waits for your approval, on the desktop or from your iPhone." data-vi="BroBuddy là trợ lý AI chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình, thao tác bằng chuột, bàn phím và dòng lệnh, và mọi việc rủi ro đều chờ bạn duyệt trên máy tính hoặc từ iPhone." content="BroBuddy is a local-first AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, and anything risky waits for your approval, on the desktop or from your iPhone.">
+<meta name="description" data-attr="content" data-en="BroBuddy is a free, open-source AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, runs on your own AI, and anything risky waits for your approval, on the desktop or from your iPhone." data-vi="BroBuddy là trợ lý AI miễn phí, mã nguồn mở, chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình, thao tác bằng chuột, bàn phím và dòng lệnh, dùng AI của riêng bạn, và mọi việc rủi ro đều chờ bạn duyệt trên máy tính hoặc từ iPhone." content="BroBuddy is a free, open-source AI companion for macOS and Windows. It sees your screen and works with mouse, keyboard and shell, runs on your own AI, and anything risky waits for your approval, on the desktop or from your iPhone.">
 <meta name="author" content="Brian Nguyen">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://huy100408.github.io/jarvis-install/">
@@ -43,15 +43,17 @@
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "macOS 13.3 or later (Apple silicon), Windows 10 (64-bit), Windows 11",
   "inLanguage": ["en", "vi"],
-  "description": "A local-first AI desktop companion that sees the screen and acts with mouse, keyboard and shell behind a human approval gate, with an iPhone companion app.",
+  "description": "A free, open-source AI desktop companion that sees the screen and acts with mouse, keyboard and shell behind a human approval gate, on your own AI, with an iPhone companion app.",
   "author": {"@type": "Person", "name": "Brian Nguyen"},
-  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "VND"},
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "sameAs": ["https://github.com/huy100408/brobuddy"],
   "image": "https://huy100408.github.io/jarvis-install/assets/og.png",
   "downloadUrl": "https://huy100408.github.io/jarvis-install/downloads/BroBuddy.dmg"
 }
 </script>
-  <script type="module" crossorigin src="./app/main-DQQH5ZaA.js"></script>
-  <link rel="stylesheet" crossorigin href="./app/main-DLZSZnIz.css">
+  <script type="module" crossorigin src="./app/main-0AuHGTCn.js"></script>
+  <link rel="stylesheet" crossorigin href="./app/main-CzPc0b-I.css">
 </head>
 <body id="top">
 <a class="skip" href="#download"><span lang="en">Skip to downloads</span><span lang="vi">Chuyển tới phần tải về</span></a>
@@ -106,8 +108,8 @@
   <section class="act" id="act-hero">
     <div class="say at-bl">
       <h1><span class="sr">BroBuddy. </span><span lang="en">Asks before it acts.</span><span lang="vi">Luôn hỏi trước khi làm.</span></h1>
-      <p class="cap" lang="en">A local-first AI companion for Mac and Windows. It sees your screen and acts only after you approve. Vietnamese and English voices, bring your own model.</p>
-      <p class="cap" lang="vi">Trợ lý AI chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình và chỉ thao tác sau khi bạn duyệt. Giọng đọc tiếng Việt và tiếng Anh, dùng được mô hình của riêng bạn.</p>
+      <p class="cap" lang="en">A free, open-source AI companion for Mac and Windows. It sees your screen and acts only after you approve. Vietnamese and English voices, and it runs on your own AI.</p>
+      <p class="cap" lang="vi">Trợ lý AI miễn phí, mã nguồn mở, chạy ngay trên máy Mac và Windows. BroBuddy nhìn màn hình và chỉ thao tác sau khi bạn duyệt. Giọng đọc tiếng Việt và tiếng Anh, chạy bằng AI của riêng bạn.</p>
       <button type="button" class="chip hear" id="hear" data-attr="title" data-en="A short greeting, spoken by your browser's built-in voice" data-vi="Một lời chào ngắn, đọc bằng giọng có sẵn của trình duyệt" title="A short greeting, spoken by your browser's built-in voice"><i aria-hidden="true"></i><span lang="en">Hear BroBuddy</span><span lang="vi">Nghe BroBuddy nói</span></button>
     </div>
   </section>
@@ -159,8 +161,9 @@
   <section class="act" id="act-iphone">
     <div class="say at-bl">
       <h2><span lang="en">Your password stays yours.</span><span lang="vi">Mật khẩu chỉ bạn biết.</span></h2>
-      <p class="cap" lang="en">Secure Input: type it on your iPhone and it goes straight into the Mac. The AI never sees it. Live screen, chat, voice and approvals from the phone work today.</p>
-      <p class="cap" lang="vi">Secure Input: gõ trên iPhone, mật khẩu đi thẳng vào máy Mac. AI không bao giờ nhìn thấy. Xem màn hình trực tiếp, trò chuyện, giọng nói và duyệt từ điện thoại đã dùng được hôm nay.</p>
+      <p class="cap" lang="en">Secure Input: type it on your iPhone and it goes straight into the Mac. The AI never sees it. Chat in the cloud, or pair with your laptop for its live screen, voice and approvals.</p>
+      <p class="cap" lang="vi">Secure Input: gõ trên iPhone, mật khẩu đi thẳng vào máy Mac. AI không bao giờ nhìn thấy. Trò chuyện trên đám mây, hoặc ghép đôi với laptop để xem màn hình trực tiếp, nói chuyện và duyệt việc.</p>
+      <a class="chip" href="https://apps.apple.com/app/id6844074715" rel="noopener"><span lang="en">Get it on the App Store</span><span lang="vi">Tải trên App Store</span></a>
     </div>
     <p class="tag" id="tag-secure"><span lang="en">Straight to the Mac. The AI is blindfolded.</span><span lang="vi">Đi thẳng vào máy Mac. AI đã bịt mắt.</span></p>
   </section>
@@ -214,14 +217,50 @@
     </div>
   </section>
 
+  <section class="oss" id="open-source" aria-labelledby="oss-h">
+    <div class="oss-in">
+      <p class="oss-k"><span lang="en">Open source</span><span lang="vi">Mã nguồn mở</span></p>
+      <h2 id="oss-h"><span lang="en">Free, open, and yours.</span><span lang="vi">Miễn phí, mã nguồn mở, của bạn.</span></h2>
+      <p class="oss-lead" lang="en">BroBuddy is MIT licensed. Read the code, change it, or build it yourself.</p>
+      <p class="oss-lead" lang="vi">BroBuddy phát hành theo giấy phép MIT. Bạn có thể đọc, sửa hoặc tự biên dịch mã nguồn.</p>
+      <ul class="oss-cards">
+        <li>
+          <h3><span lang="en">Runs on your own AI</span><span lang="vi">Chạy bằng AI của bạn</span></h3>
+          <p lang="en">Claude Code, Codex, Ollama, LM Studio, or your own API key. Use the model you already have.</p>
+          <p lang="vi">Claude Code, Codex, Ollama, LM Studio, hoặc khóa API của riêng bạn. Dùng mô hình bạn đã có.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Stays on your computer</span><span lang="vi">Dữ liệu ở lại trên máy bạn</span></h3>
+          <p lang="en">Nothing leaves your computer except the AI you choose. No account, no cloud, no tracking.</p>
+          <p lang="vi">Không dữ liệu nào rời khỏi máy tính, trừ AI do bạn chọn. Không cần tài khoản, không dùng đám mây, không theo dõi.</p>
+        </li>
+        <li>
+          <h3><span lang="en">Made to be read</span><span lang="vi">Mã nguồn minh bạch</span></h3>
+          <p lang="en">Approvals, the firewall and the code behind them are all public, so you can check what BroBuddy really does.</p>
+          <p lang="vi">Phần duyệt việc, tường lửa và mã nguồn phía sau đều công khai, để bạn tự kiểm tra BroBuddy thật sự làm gì.</p>
+        </li>
+      </ul>
+      <div class="oss-src">
+        <p class="fin-k"><span lang="en">Build from source</span><span lang="vi">Tự biên dịch</span></p>
+        <span class="cmd" data-copy><code>git clone https://github.com/huy100408/brobuddy.git</code></span>
+        <p class="oss-note" lang="en">You need Xcode with Swift 6, Python 3.12 and Node. The steps for macOS are in the README.</p>
+        <p class="oss-note" lang="vi">Cần Xcode (Swift 6), Python 3.12 và Node. Các bước cho macOS nằm trong README.</p>
+      </div>
+      <p class="oss-go">
+        <a class="chip" href="https://github.com/huy100408/brobuddy"><span lang="en">View on GitHub</span><span lang="vi">Xem trên GitHub</span></a>
+        <a class="chip" href="https://github.com/huy100408/brobuddy#build-from-source"><span lang="en">Build from source</span><span lang="vi">Hướng dẫn biên dịch</span></a>
+      </p>
+    </div>
+  </section>
+
   <section class="act" id="act-download">
     <div class="say at-fin">
       <svg class="fin-art" viewBox="0 0 160 170" aria-hidden="true"><path d="M60 98h40l-6-20H66z" fill="#CFE8FF"/><circle cx="80" cy="42" r="34" fill="#fff" stroke="#1F85FF" stroke-width="4"/><path d="M74 22h12v18h10L80 58 64 40h10z" fill="#1F85FF"/><rect x="63" y="62" width="34" height="6" rx="3" fill="#1F85FF"/><rect x="34" y="100" width="92" height="62" rx="10" fill="#1F85FF"/><rect x="40" y="100" width="80" height="8" rx="4" fill="#0B3C9E"/><rect x="74" y="104" width="12" height="58" fill="#fff"/></svg>
       <h2><span lang="en">Download BroBuddy</span><span lang="vi">Tải BroBuddy</span></h2>
       <div class="fin">
-        <p class="cap" lang="en">Free for Mac and Windows. Bring your own model; your files stay on your computer.</p>
-        <p class="cap" lang="vi">Miễn phí cho Mac và Windows. Dùng mô hình AI của riêng bạn; tệp của bạn vẫn nằm trên máy.</p>
-        <p class="fin-meta"><span data-dl-box hidden><span lang="en">Latest version</span><span lang="vi">Phiên bản mới nhất</span> <b data-dl-version></b></span> <span data-dl-box hidden><b data-dl-total></b> <span lang="en">downloads so far</span><span lang="vi">lượt tải</span></span></p>
+        <p class="cap" lang="en">Free and open source for Mac and Windows. It runs on your own AI, and nothing leaves your computer except the AI you choose.</p>
+        <p class="cap" lang="vi">Miễn phí và mã nguồn mở cho Mac và Windows. Chạy bằng AI của riêng bạn, và không có gì rời khỏi máy tính ngoài AI bạn chọn.</p>
+        <p class="fin-meta"><span data-dl-box hidden><span lang="en">Latest version</span><span lang="vi">Phiên bản mới nhất</span> <b data-dl-version></b></span></p>
         <div class="fin-get" role="group" data-attr="aria-label" data-en="Downloads" data-vi="Tải về" aria-label="Downloads">
           <a class="fin-btn os-mac" href="downloads/BroBuddy.dmg" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>
@@ -231,10 +270,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l8-1.2v7.2H3zM13 4l8-1.2v8.7h-8zM3 13h8v7.2l-8-1.2zM13 13h8v8.7L13 20.5z"/></svg>
             <span><b><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span></b><small>Windows 10/11 · <span class="nw">64-bit</span> · .exe</small></span>
           </a>
-          <div class="fin-btn off os-ios">
+          <a class="fin-btn os-ios" href="https://apps.apple.com/app/id6844074715" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-            <span><b><span lang="en">iPhone Companion</span><span lang="vi">Ứng dụng iPhone</span></b><small><span lang="en">App Store: coming soon</span><span lang="vi">App Store: sắp ra mắt</span></small><a class="alt" data-dl-ipa href="downloads/BroBuddy.ipa" download><span lang="en">Sideload the IPA</span><span lang="vi">Cài thủ công tệp IPA</span></a></span>
-          </div>
+            <span><b><span lang="en">BroBuddy for iPhone</span><span lang="vi">BroBuddy cho iPhone</span></b><small><span lang="en">App Store · iPhone and iPad</span><span lang="vi">App Store · iPhone và iPad</span></small></span>
+          </a>
         </div>
         <div class="fin-cli">
           <p class="fin-k os-mac"><span lang="en">Or install from Terminal</span><span lang="vi">Hoặc cài bằng Terminal</span></p>
@@ -244,7 +283,7 @@
           <span class="cmd os-win" data-copy><code>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</code></span>
           <span class="sha os-win" data-copy data-dl-shabox="windows" hidden><abbr>SHA-256</abbr> <code data-dl-sha="windows"></code></span>
         </div>
-        <p class="fin-links"><a lang="en" href="guides/install-brobuddy-mac.html">Mac guide</a><a lang="en" href="guides/install-brobuddy-windows.html">Windows guide</a><a lang="vi" href="vi/huong-dan-cai-dat.html#mac">Hướng dẫn cho Mac</a><a lang="vi" href="vi/huong-dan-cai-dat.html#windows">Hướng dẫn cho Windows</a><a href="terms.html"><span lang="en">Terms &amp; Privacy</span><span lang="vi">Điều khoản &amp; Quyền riêng tư</span></a></p>
+        <p class="fin-links"><a lang="en" href="guides/install-brobuddy-mac.html">Mac guide</a><a lang="en" href="guides/install-brobuddy-windows.html">Windows guide</a><a lang="vi" href="vi/huong-dan-cai-dat.html#mac">Hướng dẫn cho Mac</a><a lang="vi" href="vi/huong-dan-cai-dat.html#windows">Hướng dẫn cho Windows</a><a href="https://github.com/huy100408/brobuddy"><span lang="en">Source on GitHub</span><span lang="vi">Mã nguồn trên GitHub</span></a><a href="terms.html"><span lang="en">Terms &amp; Privacy</span><span lang="vi">Điều khoản &amp; Quyền riêng tư</span></a></p>
       </div>
     </div>
   </section>
@@ -262,11 +301,12 @@
   </section>
 
   <footer class="foot">
-    <p><span lang="en">Built by Brian Nguyen, a&nbsp;14‑year‑old student</span><span lang="vi">Xây dựng bởi Brian Nguyễn, học sinh 14 tuổi</span> · © 2026 Brian Nguyen</p>
+    <p><span lang="en">Built by Brian Nguyen, a&nbsp;14‑year‑old student</span><span lang="vi">Xây dựng bởi Brian Nguyễn, học sinh 14 tuổi</span> · © 2026 Brian Nguyen · MIT</p>
     <nav data-attr="aria-label" data-en="Footer" data-vi="Chân trang" aria-label="Footer">
       <a href="terms.html"><span lang="en">Terms &amp; Privacy</span><span lang="vi">Điều khoản &amp; Quyền riêng tư</span></a>
       <a href="mailto:huy73213@gmail.com?subject=BroBuddy%20feedback"><span lang="en">Feedback</span><span lang="vi">Góp ý</span></a>
-      <a href="https://github.com/huy100408">GitHub</a>
+      <a href="#open-source"><span lang="en">Open source</span><span lang="vi">Mã nguồn mở</span></a>
+      <a href="https://github.com/huy100408/brobuddy">GitHub</a>
     </nav>
   </footer>
 </main>
@@ -311,9 +351,12 @@
         <span class="sha" data-copy data-dl-shabox="windows" hidden><abbr>SHA-256</abbr> <code data-dl-sha="windows"></code></span>
       </li>
       <li>
-        <span class="file off"><span lang="en">iPhone Companion</span><span lang="vi">Ứng dụng iPhone</span></span>
-        <span class="req"><span lang="en">App Store: coming soon</span><span lang="vi">App Store: sắp ra mắt</span></span>
-        <a class="alt" data-dl-ipa href="downloads/BroBuddy.ipa" download><span lang="en">Sideload the IPA</span><span lang="vi">Cài thủ công tệp IPA</span></a>
+        <a class="file" href="https://apps.apple.com/app/id6844074715" rel="noopener"><span lang="en">BroBuddy for iPhone</span><span lang="vi">BroBuddy cho iPhone</span></a>
+        <span class="req"><span lang="en">App Store · iPhone and iPad</span><span lang="vi">App Store · iPhone và iPad</span></span>
+      </li>
+      <li>
+        <a class="file" href="https://github.com/huy100408/brobuddy"><span lang="en">Source code</span><span lang="vi">Mã nguồn</span></a>
+        <span class="req"><span lang="en">MIT License · build it yourself</span><span lang="vi">Giấy phép MIT · tự biên dịch</span></span>
       </li>
       <li class="os-mac">
         <span class="req"><span lang="en">Mac · install from Terminal</span><span lang="vi">Mac · cài bằng Terminal</span></span>
@@ -339,7 +382,7 @@
   <div class="dock-bar">
     <a class="get os-mac" href="downloads/BroBuddy.dmg" download><span lang="en">Download for Mac</span><span lang="vi">Tải cho Mac</span></a>
     <a class="get os-win" href="downloads/BroBuddy-Setup.exe" download><span lang="en">Download for Windows</span><span lang="vi">Tải cho Windows</span></a>
-    <span class="get off os-ios"><span lang="en">App Store: coming soon</span><span lang="vi">App Store: sắp ra mắt</span></span>
+    <a class="get os-ios" href="https://apps.apple.com/app/id6844074715" rel="noopener">App Store</a>
     <button type="button" class="more demo" aria-expanded="false" aria-controls="dock-demo"><span lang="en">Demo</span><span lang="vi">Demo</span></button>
     <button type="button" class="more" aria-expanded="false" aria-controls="dock-all"><span lang="en">More</span><span lang="vi">Thêm</span></button>
   </div>

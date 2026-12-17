@@ -2,7 +2,7 @@
 # Remove BroBuddy from this Mac completely.
 #   curl -fsSL https://huy100408.github.io/jarvis-install/uninstall.sh | bash
 #   brobuddy uninstall [--yes] [--keep-data] [--dry-run]
-# --keep-data  keep settings, sign-in and Keychain items (reinstall picks them up)
+# --keep-data  keep settings and Keychain items (reinstall picks them up)
 # --dry-run    only list what would be removed
 # Python and Homebrew are left alone: other apps may use them.
 # Also removes what an install from before the rename (JARVIS) left behind.
@@ -53,6 +53,7 @@ PROGRAM+=(
   "${HOME}/Library/LaunchAgents/com.brobuddy.core.plist"
   "${HOME}/Library/LaunchAgents/com.${LEGACY}.server.plist"
   "${HOME}/Library/LaunchAgents/com.${LEGACY}.core.plist"
+  # Left by older versions (retired token bridge).
   "${HOME}/Library/LaunchAgents/com.${LEGACY}.bridge.plist"
   "/tmp/brobuddy_server.log"
   "/tmp/${LEGACY}_bridge.log"
@@ -69,6 +70,7 @@ DATA=(
   "${HOME}/.config/${LEGACY}"
   "${HOME}/Library/Preferences/${BUNDLE_ID}.plist"
 )
+# google-session and local.jarvis.bridge were written by older versions (account sign-in, token bridge).
 KEYCHAIN=(com.jarvis.companion.auth com.jarvis.provider-settings com.jarvis.google-session com.jarvis.discord local.jarvis.bridge)
 
 TARGETS=("${PROGRAM[@]}")
@@ -83,7 +85,7 @@ for p in "${TARGETS[@]}"; do
 done
 $found || echo "  (no BroBuddy files found)"
 if $KEEP; then
-  echo "Keeping settings, sign-in and Keychain items (--keep-data)."
+  echo "Keeping settings and Keychain items (--keep-data)."
 else
   echo "  Keychain items: ${KEYCHAIN[*]}"
   echo "  Privacy permissions granted to the BroBuddy app"

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hướng dẫn cài đặt BroBuddy trên Mac và Windows</title>
-<meta name="description" content="Cách cài BroBuddy trên Mac (macOS 13.3 trở lên, chip Apple silicon) và Windows 10/11 64-bit: tải bộ cài, cấp quyền, đăng nhập, cập nhật và gỡ cài đặt.">
+<meta name="description" content="Cách cài BroBuddy trên Mac (macOS 13.3 trở lên, chip Apple silicon) và Windows 10/11 64-bit: tải bộ cài, cấp quyền, chọn AI, cập nhật và gỡ cài đặt.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://huy100408.github.io/jarvis-install/vi/huong-dan-cai-dat.html">
 <link rel="alternate" hreflang="vi" href="https://huy100408.github.io/jarvis-install/vi/huong-dan-cai-dat.html">
@@ -26,7 +26,7 @@
     {"@type": "HowToStep", "name": "Tải bộ cài", "text": "Tải BroBuddy.dmg cho Mac hoặc BroBuddy-Setup.exe cho Windows từ trang BroBuddy."},
     {"@type": "HowToStep", "name": "Chạy bộ cài", "text": "Mở bộ cài và làm theo hướng dẫn. Hoặc dùng lệnh cài đặt trong Terminal (Mac) hay PowerShell (Windows)."},
     {"@type": "HowToStep", "name": "Cấp quyền", "text": "Trên Mac, bật Ghi màn hình và Trợ năng cho BroBuddy trong Cài đặt hệ thống, Quyền riêng tư & Bảo mật."},
-    {"@type": "HowToStep", "name": "Đăng nhập", "text": "Đăng nhập bằng Google hoặc Apple và bắt đầu dùng BroBuddy."}
+    {"@type": "HowToStep", "name": "Chọn AI", "text": "Chọn Claude Code, Codex, Ollama, LM Studio hoặc khóa API của riêng bạn trong phần Cài đặt rồi bắt đầu dùng BroBuddy."}
   ]
 }
 </script>
@@ -62,7 +62,7 @@
     <p class="eyebrow">Hướng dẫn</p>
     <img class="doc-art" src="../assets/brand/typing.png" width="173" height="168" alt="">
     <h1>Hướng dẫn cài đặt BroBuddy trên Mac và Windows</h1>
-    <p class="lead">BroBuddy nhìn màn hình, thao tác trên máy tính bằng chuột, bàn phím và dòng lệnh, và luôn hỏi trước khi làm việc gì có rủi ro. Cài đặt chỉ mất vài phút. Bạn không cần khóa API vì đã có sẵn dịch vụ trò chuyện đám mây miễn phí.</p>
+    <p class="lead">BroBuddy nhìn màn hình, thao tác trên máy tính bằng chuột, bàn phím và dòng lệnh, và luôn hỏi trước khi làm việc gì có rủi ro. Cài đặt chỉ mất vài phút. BroBuddy miễn phí, mã nguồn mở, không có tài khoản và chạy bằng AI của riêng bạn.</p>
 
     <h2 id="mac">Cài BroBuddy trên Mac</h2>
     <h3>Yêu cầu</h3>
@@ -103,16 +103,16 @@
     <div class="cmd" data-copy><code>irm https://huy100408.github.io/jarvis-install/install.ps1 | iex</code></div>
     <p>Trình cài đặt tự thêm Python 3.12 nếu máy chưa có. Nếu thích nhấp đúp, tệp <a href="../downloads/Install-BroBuddy.cmd" download>Install-BroBuddy.cmd</a> làm đúng việc đó.</p>
 
-    <h2 id="dang-nhap">Đăng nhập và bắt đầu</h2>
+    <h2 id="chon-ai">Chọn AI và bắt đầu</h2>
     <ol>
-      <li>Mở BroBuddy và đăng nhập bằng tài khoản Google hoặc Apple.</li>
+      <li>Mở BroBuddy.</li>
       <li>Gõ hoặc nói, ví dụ: “Mở Safari và tìm thời tiết hôm nay”.</li>
-      <li>Dịch vụ trò chuyện đám mây có sẵn dùng miễn phí để bắt đầu, và ứng dụng luôn hiển thị hạn mức hiện tại. Bạn cũng có thể kết nối điểm kết nối (endpoint) riêng tương thích với OpenAI hoặc Anthropic trong phần Cài đặt.</li>
+      <li>Chọn AI của bạn trong phần Cài đặt. BroBuddy không có tài khoản: nó chạy bằng AI mà bạn đang dùng. Chọn <strong>Claude Code</strong> hoặc <strong>Codex</strong> (công cụ dòng lệnh chính thức, dùng gói đăng ký của bạn), <strong>Ollama</strong> hoặc <strong>LM Studio</strong> (mô hình chạy ngay trên máy tính), hoặc dán khóa API của riêng bạn cho dịch vụ tương thích với OpenAI hoặc Anthropic.</li>
     </ol>
     <div class="note"><p>Mật khẩu, thanh toán, truy cập Keychain và lệnh xóa dữ liệu luôn khiến BroBuddy dừng lại và chờ bạn duyệt.</p></div>
 
     <h2 id="iphone">Dùng iPhone làm thiết bị đồng hành</h2>
-    <p>Ứng dụng cho iPhone và iPad (iOS 16.4 trở lên) hiển thị trực tiếp màn hình máy tính, cho phép trò chuyện, nói và duyệt yêu cầu. Bản TestFlight và App Store sắp ra mắt. Điện thoại và máy tính cần cùng mạng hoặc cùng Tailscale; ghép nối bằng mã 6 chữ số hoặc mã QR mà BroBuddy hiển thị trên máy tính.</p>
+    <p>Ứng dụng cho iPhone và iPad (iOS 16.4 trở lên, <a href="https://apps.apple.com/app/id6844074715" rel="noopener">trên App Store</a>) có thể trò chuyện qua đám mây mà không cần máy tính, hoặc ghép đôi với máy tính để xem màn hình trực tiếp, nói và duyệt yêu cầu. Khi ghép đôi, điện thoại và máy tính cần cùng mạng hoặc cùng Tailscale; ghép nối bằng mã 6 chữ số hoặc mã QR mà BroBuddy hiển thị trên máy tính.</p>
 
     <h2 id="cap-nhat">Cập nhật BroBuddy</h2>
     <p>Mở Terminal (Mac) hoặc PowerShell (Windows) và chạy:</p>

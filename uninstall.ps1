@@ -2,7 +2,7 @@
 # In PowerShell:  irm https://huy100408.github.io/jarvis-install/uninstall.ps1 | iex
 # With options:   & ([scriptblock]::Create((irm https://huy100408.github.io/jarvis-install/uninstall.ps1))) -Yes -KeepData
 # Or:             brobuddy uninstall [-Yes] [-KeepData] [-DryRun]
-#   -KeepData  keep settings, sign-in and saved credentials (a reinstall picks them up)
+#   -KeepData  keep settings and saved credentials (a reinstall picks them up)
 #   -DryRun    only list what would be removed
 # Python 3.12 is left installed: other apps may use it.
 # Windows PowerShell 5.1 compatible; keep this file ASCII only.
@@ -53,6 +53,7 @@
     $credentials = @()
     foreach ($line in @(cmdkey /list 2>$null)) {
         # Match on the value, not the label: cmdkey labels are translated.
+        # Includes items older versions wrote (account sign-in, token bridge).
         if ($line -match '(?:^|\s)(\S*(?:com\.jarvis|local\.jarvis)\S*)\s*$') {
             $credentials += ($Matches[1] -replace '^.*target=', '')
         }
@@ -69,7 +70,7 @@
     foreach ($p in $present) { Write-Host "  $p" }
     if (Test-Path -LiteralPath $uninstallKey) { Write-Host '  BroBuddy entry in Settings > Apps' }
     if ($keep) {
-        Write-Host 'Keeping settings, sign-in and saved credentials (-KeepData).'
+        Write-Host 'Keeping settings and saved credentials (-KeepData).'
     } elseif ($credentials.Count -gt 0) {
         Write-Host "  $($credentials.Count) saved BroBuddy credential(s) in Credential Manager"
     }
@@ -88,6 +89,7 @@
     Get-CimInstance Win32_Process -Filter "Name = 'python.exe' OR Name = 'pythonw.exe'" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -and ($_.CommandLine -like '*brobuddy_server*' -or $_.CommandLine -like '*jarvis_server*') } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    # Token bridge left running by an older install.
     Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -and $_.CommandLine -like '*jarvis-bridge*' -and $_.CommandLine -like '*cli.js*' } |
         ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }

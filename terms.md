@@ -1,7 +1,7 @@
-Version: 2026-12-12.2
+Version: 2026-12-13.1
 # BroBuddy Terms of Service and Privacy Policy
 
-These terms apply to every version of BroBuddy: the Mac app, the Windows app, the iPhone and iPad app, the command-line tools, the cloud service behind them and the download website. Please read them before you install or use BroBuddy. By choosing **I Agree**, or by downloading, installing or using BroBuddy, you accept these terms. If you do not agree, do not download or use BroBuddy.
+These terms apply to the BroBuddy desktop software: the Mac app, the Windows app, the local server and command-line tools that run on your own computer, and the download website. (The iPhone and iPad app has its own terms, shown inside that app.) BroBuddy is free, open-source software released under the MIT License. By choosing **I Agree**, or by downloading, installing or using BroBuddy, you accept these terms. If you do not agree, do not download or use BroBuddy.
 
 ## Part 1: Terms of Service
 
@@ -12,7 +12,9 @@ BroBuddy is an AI assistant that runs on your own computer. When you ask it to, 
 - move the mouse, type on the keyboard and open apps;
 - run shell commands, scripts and AppleScript;
 - search the web, read and write files, and answer you out loud;
-- stream your computer's screen to your own iPhone or iPad over your local network or Tailscale.
+- stream your computer's screen to your own iPhone or iPad over your local network or Tailscale, if you turn that on.
+
+BroBuddy does not include an AI model. You bring your own: Claude Code or Codex CLI (through their official command-line tools and your own subscription), Ollama, LM Studio, or an AI provider with your own API key.
 
 Sensitive actions, such as entering passwords, payments, keychain access and destructive commands, pause and wait for your approval. You can approve or deny each one.
 
@@ -27,20 +29,13 @@ Sensitive actions, such as entering passwords, payments, keychain access and des
 
 You must be at least 16 years old, or have permission from a parent or guardian who accepts these terms for you. You must have the right to control every computer and device you connect to BroBuddy.
 
-## 4. Accounts
+## 4. No accounts
 
-- You sign in with your Apple or Google account, or continue as a guest where the app allows it.
-- You can delete your account at any time in the iPhone app: Account, then Delete Account. This permanently deletes your account and everything stored with it in our cloud (profile, plan and usage, family membership, synchronized chats, saved keys and payment records). Contact us (see section 15) if you cannot use the app.
-- Keep your account and devices secure. You are responsible for activity on your account.
-- One account is for one person. Do not share, sell or transfer it, except through the Family feature described below.
+The desktop software has no accounts, no sign-in and no BroBuddy cloud. Nothing you do in it is tied to an identity, and there is nothing for us to delete or ban. Your AI tools may have their own accounts (for example your Claude, ChatGPT or Fish Audio account); those are between you and them.
 
-## 5. Plans and payments
+## 5. Cost
 
-- **Free:** 5 cloud messages per day and 30 per month. Limits may change; the app always shows your current limit.
-- **Pro & Family:** 300.000đ. Pro gives the owner unlimited requests for the period shown in the app when you pay. The owner can invite up to 5 family members, who share a pool of 3,000 tasks per month. The owner is responsible for the members they invite.
-- You pay by bank transfer, using the payment details and transfer reference shown in the desktop app. The iPhone app does not sell plans or take payments. We check each payment and turn on Pro after it is confirmed. A payment with a wrong amount or reference may take longer to confirm or may be rejected.
-- Payments are not refundable, except when we could not turn on Pro for a confirmed payment, or where the law requires a refund. If something went wrong with a payment, contact us (see section 15).
-- If you use your own AI provider key, that provider bills you directly under its own terms. We do not see or control those charges.
+BroBuddy is free. There are no plans, no payments and no paid features. If you connect an AI tool or provider that charges you (a subscription or an API key), that company bills you directly under its own terms. We do not see or control those charges.
 
 ## 6. Acceptable use
 
@@ -48,24 +43,22 @@ You must not:
 - use BroBuddy for anything illegal, or to harm, harass, spy on or defraud anyone;
 - control, watch or access a computer or device that you are not allowed to;
 - create or spread malware, spam, or content that breaks the law;
-- get around usage limits, payments or bans, or abuse the free plan with multiple accounts;
-- attack, overload, reverse engineer or resell the BroBuddy cloud service;
 - remove or change the approval gate in order to harm yourself or others.
 
-## 7. Suspension and bans
+## 7. Open-source license
 
-We may limit, suspend or ban an account that breaks these terms, makes fraudulent payments, or uses a modified copy of BroBuddy to get around limits. Where we can, we tell you the reason in the app. You can stop using BroBuddy at any time and uninstall it.
+BroBuddy's source code is available at https://github.com/huy100408/brobuddy under the MIT License (Copyright (c) 2026 Brian Nguyen (huy100408)). The license lets you use, copy, modify and share the code. It does not give you the right to present a modified copy as the official BroBuddy, or to use the BroBuddy name and mascot to suggest that we made or approve it. Third-party components keep their own licenses, listed in THIRD_PARTY_NOTICES.md. We cannot limit, suspend or ban anyone: the software runs on your computer.
 
 ## 8. Third-party services
 
-BroBuddy works with services run by other companies, including Google (sign-in), Supabase (accounts), AI model providers (such as Anthropic, OpenAI, Google and the AI gateway behind the free cloud chat), voice services (such as Fish Audio), weather, maps and location services (such as Open-Meteo, ipinfo.io and ArcGIS), and GitHub (downloads and updates). Those services have their own terms and privacy policies. We are not responsible for them, and they may change or stop working.
+BroBuddy can work with services run by other companies, depending on what you turn on: the AI tool or provider you choose (such as Anthropic, OpenAI, Google, Ollama or LM Studio), voice services (such as Fish Audio, if you add your own key), weather, maps and location services (such as Open-Meteo, ipinfo.io and ArcGIS), and GitHub (downloads and update checks). Those services have their own terms and privacy policies. We are not responsible for them, and they may change or stop working.
 
 ## 9. Software, updates and integrity checks
 
-- We give you a personal, non-exclusive, non-transferable right to install and use BroBuddy on devices you own or control. We keep all other rights to BroBuddy, its name, logo and design.
-- The Mac app checks for updates when it starts and tells you when a newer version is published. It never installs an update without your action; you download it from the official site and open it yourself. You can also run **brobuddy update** yourself.
-- BroBuddy checks that its own files have not been changed. If they have, it may send us an integrity report (see Part 2).
-- Some downloads are not signed by Apple or Microsoft, so your system may warn you before opening them. Only download BroBuddy from the official site: https://huy100408.github.io/jarvis-install/
+- You may install and use BroBuddy on devices you own or control, under the MIT License.
+- The Mac app checks for updates when it starts and tells you when a newer version is published. It never installs an update without your action; you download it from the official site and open it yourself. You can also run **brobuddy update** yourself. Updates are signed and checked before they are installed.
+- BroBuddy checks that its own files have not been changed. The result stays on your computer.
+- Some downloads are not signed by Apple or Microsoft, so your system may warn you before opening them. Only download BroBuddy from the official site, https://huy100408.github.io/jarvis-install/ , or build it yourself from the source.
 
 ## 10. No warranty
 
@@ -73,11 +66,11 @@ BroBuddy is provided **"as is"** and **"as available"**. To the fullest extent t
 
 ## 11. Limitation of liability
 
-To the fullest extent the law allows, we are not liable for indirect, incidental or consequential damages, or for lost data, files, profits or business, that come from using or not being able to use BroBuddy, including actions BroBuddy took on your instructions or with your approval. Our total liability for any claim is limited to the amount you paid us in the 3 months before the claim. Nothing in these terms limits rights that the law does not allow us to limit.
+To the fullest extent the law allows, we are not liable for indirect, incidental or consequential damages, or for lost data, files, profits or business, that come from using or not being able to use BroBuddy, including actions BroBuddy took on your instructions or with your approval. Because BroBuddy is free, our total liability for any claim is limited to zero, except where the law does not allow us to limit it. Nothing in these terms limits rights that the law does not allow us to limit.
 
 ## 12. Ending these terms
 
-You can stop at any time by uninstalling BroBuddy (**brobuddy uninstall**) and asking us to delete your account. We can end or suspend your access as described in section 7, or stop offering BroBuddy. Sections 2, 10, 11 and 14 continue to apply after these terms end.
+You can stop at any time by uninstalling BroBuddy (**brobuddy uninstall**). Sections 2, 10, 11 and 14 continue to apply after these terms end. We may stop publishing BroBuddy at any time; copies you already have, and the source code, stay yours under the MIT License.
 
 ## 13. Changes to these terms
 
@@ -89,48 +82,33 @@ These terms are governed by the laws of Vietnam. We will first try to settle any
 
 ## 15. Contact
 
-Questions, payment problems, account deletion or privacy requests: open an issue at https://github.com/huy100408/jarvis-install/issues or use the contact option in the app. Do not post passwords, payment details or other private information in a public issue.
+Questions, bugs and privacy requests: open an issue at https://github.com/huy100408/brobuddy/issues. Security problems: see SECURITY.md in the repository. Do not post passwords, API keys or other private information in a public issue.
 
 ## Part 2: Privacy Policy
 
 ## 16. The short version
 
-- Most of BroBuddy runs on your own computer. When cloud synchronization is enabled for your signed-in account, the cloud also stores the synchronized text history described below.
-- Our cloud stores what is needed to run your account: your Google email and name, your plan, usage counts, family membership, payment records, integrity reports and, when sync is enabled, your account-linked chat history.
-- Chat synchronization includes your messages and BroBuddy's final text replies. It does not include passwords, credentials, tokens, approval secrets, raw screen data, tool output or attachments by default.
-- When you use AI features, your message, and sometimes a screenshot, is sent to an AI provider to get an answer.
-- We do not sell your data and we do not show ads.
+- BroBuddy on your computer runs locally. It has no accounts and no BroBuddy cloud, and we do not collect, store or sell your data.
+- We run no server that receives your messages, screenshots, files or usage. We do not show ads and we do not use analytics or telemetry.
+- When you use AI features, your message, and sometimes a screenshot, goes to the AI tool or provider **you** chose. With a local model (Ollama or LM Studio), it stays on your computer.
 
 ## 17. What stays on your device
 
-- Your local chat cache, settings, your chosen name and theme. If you sign in and enable synchronization, the approved chat text is also copied to your account cloud so your other signed-in devices can read it.
-- AI provider keys you add yourself. On Mac they are kept in the macOS Keychain, and on iPhone in the iPhone Keychain. The Fish Audio key is the one exception: when you are signed in, it is also stored in your account (see section 18).
-- Screen recordings and the live screen stream. The stream goes from your computer to your own iPhone or iPad, over your local network or Tailscale, not through our servers.
+- Your chats, settings, your chosen name and theme, and BroBuddy's memory and logs.
+- AI provider keys you add yourself. On Mac they are kept in the macOS Keychain.
+- Screen recordings and the live screen stream. The stream goes from your computer to your own iPhone or iPad, over your local network or Tailscale, and only if you turn remote access on.
 - Passwords and other secrets you type in the **Secure Input** box. They go straight to the field that needs them and are never sent to the AI model or written to logs.
 
 ## 18. What we store in our cloud
 
-When you sign in, our account service (hosted on Supabase) stores:
-- the email and name from the Apple or Google account you sign in with (with Sign in with Apple you can hide your email; we then only see an Apple relay address);
-- your plan, Pro expiry date, and whether your account is banned and why;
-- usage counts, such as cloud messages used today and this month, and family task counts;
-- your family group, invite codes and members, if you use Family;
-- payment records: amount, bank transfer reference, status and the date it was checked. We do not receive your bank login or card details;
-- integrity reports: your app version and the names of any BroBuddy files that were changed.
-- your Fish Audio API key, if you save one while signed in, so your other signed-in devices can use it. It is encrypted at rest with a key we hold. Other users cannot read it, and only your signed-in account can retrieve it through the app. Removing the key in Settings deletes it from your account. Other provider keys are not stored in our cloud.
-
-- chat synchronization data: the text of user messages and final BroBuddy assistant replies, together with thread titles and sync metadata, when synchronization is enabled. We exclude credentials, approval secrets, tokens, raw screen data, tool output and attachments from this sync projection by default. Deleting a synced chat sends a cloud tombstone so an offline device does not restore it; the tombstone is retained with the account's sync data. Use the account's cloud-history deletion control, or contact us under section 15, to request deletion of cloud chat history.
-
-Our cloud chat service keeps short technical logs (for example, your account ID and whether a request succeeded or was refused). It does not save the content of your messages except for the account-linked synchronized chat history described above.
+Nothing. The desktop software has no BroBuddy cloud account, no cloud chat history, no usage counters and no payment records. The only thing we publish is the download website, which is hosted on GitHub Pages (see section 19).
 
 ## 19. What is sent to other services when you use BroBuddy
 
-- **AI providers.** Your messages, the conversation so far, and, when BroBuddy needs to look at the screen, screenshots and on-screen text are sent to an AI model to produce an answer. With the free cloud chat, this goes through our cloud service to our AI gateway. With your own key, it goes straight to the provider you chose.
-- **Voice.** On Mac, speech recognition uses Apple's speech services. If you use a cloud voice service for spoken replies, the text of the reply is sent to it.
+- **Your AI.** Your messages, the conversation so far, and, when BroBuddy needs to look at the screen, screenshots and on-screen text are sent to the AI tool or provider you chose. Claude Code and Codex CLI send them to Anthropic or OpenAI under your own account. A provider with your API key receives them directly. Ollama and LM Studio keep them on your computer. Read that company's privacy policy before you choose it.
+- **Voice.** On Mac, speech recognition can use Apple's speech services, or the offline Whisper model that BroBuddy downloads. If you use a cloud voice service for spoken replies (Fish Audio, with your own key), the text of the reply is sent to it.
 - **Web, weather, maps and location.** Web searches, weather lookups, maps and approximate location from your IP address are sent to the services that answer them.
-- **Sign-in.** Apple or Google handles sign-in and shares your email (or an Apple relay address) and name with us.
-- **Vietnamese voice.** When replies are spoken in Vietnamese on iPhone without your computer, the text of the reply is sent, with your sign-in token, to the BroBuddy voice server we run to read it aloud. It is not stored after the audio is made.
-- **Downloads and updates** come from GitHub, which can see your IP address.
+- **Downloads and updates** come from GitHub, which can see your IP address. The Mac app asks GitHub Pages for the latest version number when it starts.
 
 Each of these services handles your data under its own privacy policy.
 
@@ -139,29 +117,29 @@ Each of these services handles your data under its own privacy policy.
 - **Screen Recording** (Mac) and screen capture, so BroBuddy can see what is on the screen.
 - **Accessibility** (Mac), so it can move the mouse and type.
 - **Microphone and Speech Recognition**, only when you use voice input.
-- **Local network** (iPhone and iPad), to connect to your computer.
+- **Local network**, to connect to your iPhone or iPad if you pair them.
 
 You can turn these off in your system settings. Some features stop working without them.
 
 ## 21. Why we use your data
 
-We use your data only to run BroBuddy: to sign you in, apply your plan and limits, confirm payments, run Family, prevent abuse and fraud, check app integrity, fix problems, and meet legal duties. We do not use it for advertising, and we do not sell or rent it.
+We do not use your data, because we do not receive it. On your own computer, BroBuddy uses what you give it only to do the tasks you ask for.
 
 ## 22. How long we keep it
 
-We keep account data while your account exists. Synced cloud chat is retained with that account unless you delete it or request deletion. Deleting a synced thread propagates a tombstone so stale offline copies do not come back. Payment records may be kept longer where the law requires it. Data on your device stays until you delete it or uninstall BroBuddy. **brobuddy uninstall** removes the app, logs, settings, sign-in and saved keys from that computer; it does not by itself delete cloud account data.
+We keep nothing. Data on your device stays until you delete it or uninstall BroBuddy. **brobuddy uninstall** removes the app, logs, settings and saved keys from that computer. Data held by the AI tool or provider you chose follows that company's retention rules.
 
 ## 23. Your rights
 
-You can ask us to show, correct or delete your personal data, to withdraw your consent, or to stop using your data, including your rights under Vietnam's Decree 13/2023/ND-CP on personal data protection. Withdrawing consent or deleting your account means you can no longer use the cloud features. You can delete your account yourself in the iPhone app (Account, then Delete Account). For any other request, contact us (see section 15).
+Because we hold no personal data about you, there is nothing for us to show, correct or delete. Your rights under Vietnam's Decree 13/2023/ND-CP on personal data protection, and under the laws where you live, apply to the companies that do hold your data, such as your AI provider. You can ask us anything about this policy (see section 15).
 
 ## 24. Security
 
-We protect your data with access controls on our database, encrypted connections, approval for sensitive actions, and Secure Input for secrets. No system is perfectly secure. If we learn of a breach that affects you, we will tell you as the law requires.
+We protect your data with approval for sensitive actions, Secure Input for secrets, a local server that only your computer can reach by default, and signed updates. No system is perfectly secure. The security design is described in SECURITY.md in the source repository.
 
 ## 25. Children
 
-BroBuddy is not meant for children under 16 without a parent's or guardian's permission. If you believe a child has given us data without permission, contact us and we will delete it.
+BroBuddy is not meant for children under 16 without a parent's or guardian's permission. We collect no data from anyone, including children.
 
 ## 26. Changes to this policy
 

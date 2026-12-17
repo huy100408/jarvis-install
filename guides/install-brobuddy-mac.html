@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How to install BroBuddy on a Mac (Apple silicon)</title>
-<meta name="description" content="Step-by-step guide to installing BroBuddy on an Apple silicon Mac with macOS 13.3 or later: download the DMG or use one Terminal command, grant Screen Recording and Accessibility, then sign in.">
+<meta name="description" content="Step-by-step guide to installing BroBuddy on an Apple silicon Mac with macOS 13.3 or later: download the DMG or use one Terminal command, grant Screen Recording and Accessibility, then choose your AI.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://huy100408.github.io/jarvis-install/guides/install-brobuddy-mac.html">
 <link rel="alternate" hreflang="en" href="https://huy100408.github.io/jarvis-install/guides/install-brobuddy-mac.html">
@@ -25,7 +25,7 @@
     {"@type": "HowToStep", "name": "Check your Mac", "text": "Run uname -m in Terminal. It must print arm64. macOS must be 13.3 or later."},
     {"@type": "HowToStep", "name": "Install", "text": "Open BroBuddy.dmg and drag BroBuddy to Applications, or run curl -fsSL https://huy100408.github.io/jarvis-install/install.sh | bash in Terminal."},
     {"@type": "HowToStep", "name": "Grant permissions", "text": "Turn on Screen Recording and Accessibility for BroBuddy in System Settings, Privacy & Security."},
-    {"@type": "HowToStep", "name": "Sign in", "text": "Open BroBuddy and sign in with Google or with Apple."}
+    {"@type": "HowToStep", "name": "Choose your AI", "text": "Open BroBuddy and pick Claude Code, Codex, Ollama, LM Studio or your own API key in Settings."}
   ]
 }
 </script>
@@ -60,7 +60,7 @@
     <p class="eyebrow">Guide · Mac</p>
     <img class="doc-art" src="../assets/brand/typing.png" width="173" height="168" alt="">
     <h1>How to install BroBuddy on a Mac</h1>
-    <p class="lead">BroBuddy sees your screen and works your Mac with the mouse, keyboard and shell, and it asks before anything risky. Installing takes a few minutes. You do not need an API key: a free cloud chat is built in.</p>
+    <p class="lead">BroBuddy sees your screen and works your Mac with the mouse, keyboard and shell, and it asks before anything risky. Installing takes a few minutes. BroBuddy is free and open source, has no accounts, and runs on your own AI.</p>
 
     <h2>1. Check that your Mac is supported</h2>
     <p>BroBuddy needs <strong>macOS 13.3 or later</strong> and an <strong>Apple silicon</strong> (M-series) chip. Intel Macs are not supported, and the installer stops if it finds one. Open Terminal and run:</p>
@@ -91,16 +91,16 @@
     <div class="cmd" data-copy><code>open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"</code></div>
     <div class="cmd" data-copy><code>open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"</code></div>
 
-    <h2>4. Sign in and give it a task</h2>
+    <h2>4. Choose your AI and give it a task</h2>
     <ol>
-      <li>Sign in with Google or with Apple. The built-in cloud chat is free to start, and the app shows your current limit. You can also connect your own OpenAI-compatible or Anthropic-compatible endpoint in Settings.</li>
+      <li>Choose your AI in Settings. BroBuddy has no accounts: it runs on the AI you already use. Pick <strong>Claude Code</strong> or <strong>Codex</strong> (their official command-line tools, with your own subscription), <strong>Ollama</strong> or <strong>LM Studio</strong> (models on your computer), or paste your own API key for an OpenAI-compatible or Anthropic-compatible service.</li>
       <li>Type or talk. For example: “Open Safari and find today's weather.”</li>
       <li>BroBuddy reads the screen, takes one step, checks the result, then continues.</li>
     </ol>
     <div class="note"><p>Passwords, payments, keychain access and destructive commands always pause BroBuddy and wait for your approval.</p></div>
 
     <h2>Optional: your iPhone as a companion</h2>
-    <p>The iPhone and iPad app (iOS 16.4 or later) shows your Mac's screen live and lets you chat, talk and approve requests. TestFlight and App Store releases are coming soon. Your phone and Mac need to be on the same network or on Tailscale; pair them with the 6-digit code or QR code that BroBuddy shows on the Mac.</p>
+    <p>The iPhone and iPad app (iOS 16.4 or later, <a href="https://apps.apple.com/app/id6844074715" rel="noopener">on the App Store</a>) can chat in the cloud on its own, or pair with your Mac to show its screen live, talk and approve requests. To pair, your phone and Mac need to be on the same network or on Tailscale; pair them with the 6-digit code or QR code that BroBuddy shows on the Mac.</p>
 
     <h2>Update or uninstall</h2>
     <div class="cmd" data-copy><code>brobuddy update</code></div>
