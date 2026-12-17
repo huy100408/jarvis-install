@@ -60,6 +60,9 @@ PROGRAM+=(
   "${HOME}/Library/Caches/${BUNDLE_ID}"
   "${HOME}/Library/HTTPStorages/${BUNDLE_ID}"
   "${HOME}/Library/Saved Application State/${BUNDLE_ID}.savedState"
+  # Retired account database: removed even with --keep-data (nothing reads it any more).
+  "${HOME}/.brobuddy/accounts.db"
+  "${HOME}/.${LEGACY}/accounts.db"
 )
 DATA=(
   "${SUPPORTS[@]}"

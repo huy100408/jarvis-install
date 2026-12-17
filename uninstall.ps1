@@ -41,6 +41,8 @@
     }
 
     $profileDir = $env:USERPROFILE
+    # Retired account database: removed even with -KeepData (nothing reads it any more).
+    foreach ($d in @('.brobuddy', '.jarvis')) { $program += (Join-Path (Join-Path $profileDir $d) 'accounts.db') }
     $data = @(
         (Join-Path $profileDir '.brobuddy'),
         (Join-Path $profileDir 'Library\Application Support\BroBuddy'),

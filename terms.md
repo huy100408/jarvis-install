@@ -47,7 +47,7 @@ You must not:
 
 ## 7. Open-source license
 
-BroBuddy's source code is available at https://github.com/huy100408/brobuddy under the MIT License (Copyright (c) 2026 Brian Nguyen (huy100408)). The license lets you use, copy, modify and share the code. It does not give you the right to present a modified copy as the official BroBuddy, or to use the BroBuddy name and mascot to suggest that we made or approve it. Third-party components keep their own licenses, listed in THIRD_PARTY_NOTICES.md. We cannot limit, suspend or ban anyone: the software runs on your computer.
+BroBuddy's source code is available at https://github.com/huy100408/brobuddy under the MIT License (Copyright (c) 2026 Brian Nguyen (huy100408)). The license lets you use, copy, modify and share the code. It does not give you the right to present a modified copy as the official BroBuddy, or to use the BroBuddy name and mascot to suggest that we made or approve it. Third-party components keep their own licenses, listed in THIRD_PARTY_NOTICES.md. The software license is the MIT License alone: these terms (including the acceptable-use rules in section 6) cover how you use the BroBuddy app and download website, and add no conditions to the MIT License grant for the source code. We cannot limit, suspend or ban anyone: the software runs on your computer.
 
 ## 8. Third-party services
 
