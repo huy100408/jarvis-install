@@ -1,7 +1,7 @@
 {
- "version": "2026.12.18.1525-0296bad7-win",
- "file": "releases/brobuddy-windows-2026.12.18.1525-0296bad7-win.zip",
- "sha256": "e2288d885d9306463c8f5c1a94b60f6130af920cc67466f7f2f93db557eeca33",
- "commit": "0296bad72f0ed0de44339a4ffe2d63f415e3cee3",
+ "version": "2026.12.18.1653-755c38cd-win",
+ "file": "releases/brobuddy-windows-2026.12.18.1653-755c38cd-win.zip",
+ "sha256": "860077f5f592b4bc5fdaacd062d1f8b9e8c35001cabdd1cde558f2c58ecdaa4b",
+ "commit": "755c38cda7863d3847028a6e263b36a08342aeee",
  "exe_sha256": "e5cedb4c045a336c5f26d13a0523de67e66865bcb24f4978e46f6c869ce0e093"
 }
