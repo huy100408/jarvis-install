@@ -1,6 +1,6 @@
 {
- "version": "2026.12.23.0936-80c51c28",
- "file": "releases/brobuddy-2026.12.23.0936-80c51c28.tar.gz",
- "sha256": "c03c86806c18eb823f98679997ae31dd98f36de854950d1fd212711f212b9bbd",
- "commit": "80c51c2804b8c2164062991b5d5b843255ae339b"
+ "version": "2026.12.23.1309-c4c7cc85",
+ "file": "releases/brobuddy-2026.12.23.1309-c4c7cc85.tar.gz",
+ "sha256": "b7b441f09e2c081b739c7ead66ab227c8034dd967f22e7883b0671d7a4584426",
+ "commit": "c4c7cc854d07eaa2e3ce710c3cbca9703e337591"
 }
